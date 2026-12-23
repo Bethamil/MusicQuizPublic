@@ -2,6 +2,7 @@
   "name": "plaat-voor-je-kop",
   "version": "0.1.0",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "description": "Kerst-muziekquiz: tv-scherm, telefoons en quizmaster-afstandsbediening",
   "scripts": {

@@ -126,3 +126,9 @@ Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `
 - `npm run demo`, dan `http://localhost:2001/demo`: de quiz speelt zichzelf, met tv, afstandsbediening en vier telefoons naast elkaar. Alle decenniumstijlen staan op `http://localhost:2001/stijl`.
 - `node dev/robots.js` terwijl het spel draait: drie computerspelers doen mee, handig om te oefenen als quizmaster.
 - `npm test`: de automatische tests.
+
+## Licentie
+
+© 2026 Giant Robot. Je mag deze quiz gratis gebruiken, aanpassen en delen, zolang het **niet commercieel** is. Thuis spelen met familie en vrienden mag dus gewoon; verkopen of er betaalde quizavonden mee geven niet. De precieze voorwaarden staan in [LICENSE.md](LICENSE.md) (PolyForm Noncommercial 1.0.0).
+
+De licentie geldt voor ons eigen werk. Muziek, clips, hoezen en geciteerde songteksten zijn van hun eigen makers. De gebruikte software, lettertypes, foto's van texturen (ambientCG, CC0) en het model voor het uitknippen (Google MediaPipe, Apache 2.0) hebben hun eigen licentie.

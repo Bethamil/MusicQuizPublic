@@ -1,6 +1,6 @@
 # Bronnen bij de vragenpakketten
 
-Nagezocht op 22 december 2026 (pakket 5 en 6 op 23 december): antwoord, jaartallen en achtergrondverhaal. De twaalf liedteksten van Zing door komen van lrclib.net.
+Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december): antwoord, jaartallen en achtergrondverhaal. De veertien liedteksten van Zing door komen van lrclib.net.
 
 ## 1-vinyl
 
@@ -259,3 +259,42 @@ Nagezocht op 22 december 2026 (pakket 5 en 6 op 23 december): antwoord, jaartall
 - `6-mms`: https://en.wikipedia.org/wiki/Van_Halen , https://en.wikipedia.org/wiki/Ain't_Talkin'_'bout_Love
 - `6-germanotta`: https://en.wikipedia.org/wiki/Lady_Gaga , https://en.wikipedia.org/wiki/Just_Dance_(song)
 - `6-weeps`: https://en.wikipedia.org/wiki/While_My_Guitar_Gently_Weeps , https://en.wikipedia.org/wiki/The_Beatles_(album) , https://www.songfacts.com/facts/the-beatles/while-my-guitar-gently-weeps
+
+## 7-ruimte
+
+- `7-tonight`: https://en.wikipedia.org/wiki/Tonight,_Tonight_(The_Smashing_Pumpkins_song)
+- `7-intergalactic`: https://en.wikipedia.org/wiki/Intergalactic_(song)
+- `7-larger`: https://en.wikipedia.org/wiki/Larger_than_Life_(Backstreet_Boys_song)
+- `7-countingstars`: https://en.wikipedia.org/wiki/Counting_Stars
+- `7-zoninjehart`: https://nl.wikipedia.org/wiki/Laat_de_zon_in_je_hart , https://www.vrt.be/vrtnws/nl/2021/10/13/willy-sommers-biografie/
+- `7-sunshine`: https://en.wikipedia.org/wiki/Walking_on_Sunshine_(Katrina_and_the_Waves_song)
+- `7-september`: https://en.wikipedia.org/wiki/September_(Earth,_Wind_%26_Fire_song)
+- `7-blackhole`: https://en.wikipedia.org/wiki/Supermassive_Black_Hole_(song)
+- `7-bluesky`: https://en.wikipedia.org/wiki/Mr._Blue_Sky
+- `7-moonlight`: https://en.wikipedia.org/wiki/Moonlight_Shadow
+- `7-moontan`: https://en.wikipedia.org/wiki/Moontan , https://en.wikipedia.org/wiki/Golden_Earring_discography
+- `7-starson45`: https://en.wikipedia.org/wiki/Stars_on_45_(song) , https://en.wikipedia.org/wiki/Stars_on_45
+- `7-stiekem`: https://nl.wikipedia.org/wiki/Stiekem , https://nl.wikipedia.org/wiki/Maan_(zangeres)
+- `7-hardwell`: https://en.wikipedia.org/wiki/Hardwell
+- `7-planet`: https://en.wikipedia.org/wiki/How_to_Measure_a_Planet%3F , https://en.wikipedia.org/wiki/The_Gathering_(band)
+- `7-j1969`: https://en.wikipedia.org/wiki/Aquarius/Let_the_Sunshine_In , https://en.wikipedia.org/wiki/In_the_Year_2525 , https://en.wikipedia.org/wiki/Space_Oddity
+- `7-j1996`: https://en.wikipedia.org/wiki/Spaceman_(Babylon_Zoo_song) , https://en.wikipedia.org/wiki/Female_of_the_Species , https://en.wikipedia.org/wiki/Cosmic_Girl_(song)
+- `7-j2010`: https://en.wikipedia.org/wiki/Satellite_(Lena_Meyer-Landrut_song) , https://en.wikipedia.org/wiki/Airplanes_(song) , https://en.wikipedia.org/wiki/Written_in_the_Stars_(Tinie_Tempah_song)
+- `7-v1`: https://en.wikipedia.org/wiki/Blue_Moon_(1934_song) , https://en.wikipedia.org/wiki/Rocket_Man_(song) , https://en.wikipedia.org/wiki/Walking_on_the_Moon , https://en.wikipedia.org/wiki/The_Whole_of_the_Moon
+- `7-v2`: https://en.wikipedia.org/wiki/Man_on_the_Moon_(R.E.M._song) , https://en.wikipedia.org/wiki/Drops_of_Jupiter_(Tell_Me) , https://en.wikipedia.org/wiki/Starships_(song) , https://en.wikipedia.org/wiki/Levitating_(song)
+- `7-boston`: https://en.wikipedia.org/wiki/Boston_(album)
+- `7-spheres`: https://en.wikipedia.org/wiki/Music_of_the_Spheres_(Coldplay_album) , https://en.wikipedia.org/wiki/My_Universe_(song)
+- `7-ringo`: https://en.wikipedia.org/wiki/Ringo_Starr
+- `7-mars`: https://en.wikipedia.org/wiki/Bruno_Mars
+- `7-may`: https://en.wikipedia.org/wiki/Brian_May
+- `7-dancing`: https://en.wikipedia.org/wiki/Dancing_in_the_Moonlight
+- `7-nosunshine`: https://en.wikipedia.org/wiki/Ain't_No_Sunshine
+- `7-blinded`: https://en.wikipedia.org/wiki/Blinded_by_the_Light
+- `7-astronomy`: https://en.wikipedia.org/wiki/Astronomy_(Blue_Öyster_Cult_song) , https://www.loudersound.com/features/metallica-the-story-behind-every-garage-inc-cover-version
+- `7-interstellar`: https://en.wikipedia.org/wiki/Interstellar_(soundtrack)
+- `7-odyssey`: https://en.wikipedia.org/wiki/Also_sprach_Zarathustra
+- `7-cantina`: https://en.wikipedia.org/wiki/Star_Wars_(soundtrack)
+- `7-walle`: https://en.wikipedia.org/wiki/WALL-E
+- `7-voyager`: https://en.wikipedia.org/wiki/Voyager_Golden_Record , https://science.nasa.gov/resource/chuck-berry-and-carl-sagan/
+- `7-universe`: https://en.wikipedia.org/wiki/Across_the_Universe , https://www.jpl.nasa.gov/news/nasa-and-the-beatles-celebrate-anniversaries-by-beaming-song-across-the-universe-into-deep-space
+- `7-mib`: https://en.wikipedia.org/wiki/Men_in_Black_(song)

@@ -52,10 +52,10 @@ Dit gaat makkelijk mis; `controle.mjs` vergelijkt de titels bij Apple. Geen `jaa
 
 **wie**: vier kaarten van moeilijk naar makkelijk; ze gaan een voor een open. Elke kaart heeft een `icon` en hooguit een paar woorden. De eerste mag niet meteen alles verklappen, bij de vierde moet de helft het weten. Samen passen ze maar op één artiest. Leg in `story` de kaarten uit. Kies een icoon dat bestaat in `public/tv/icons.js` (`grep -oE '^  [a-z]+:' public/tv/icons.js`). Gebruik `jaarNa`.
 
-**origineel**: laat de cover horen, vraag naar de eerste artiest of de schrijver, en wees daar precies in. Let op bekende versies die zelf ook covers zijn. `jaar` is van de cover, `jaarNa` van het origineel. De onthulling speelt het origineel.
+**origineel**: cover en origineel staan allebei in de Top 2000. Zulke paren zijn schaars, dus zoek ze als eerste; vind je er te weinig, maak de ronde dan korter. Laat de cover horen, vraag naar de eerste artiest of de schrijver, en wees daar precies in. Let op bekende versies die zelf ook covers zijn. `jaar` is van de cover, `jaarNa` van het origineel. De onthulling speelt het origineel.
 
-**film**: film of serie. Zingt het nummer de titel, gebruik dan `bed`.
+**film**: film of serie, met een nummer uit de Top 2000; filmmuziek zonder notering valt dus af. Zingt het nummer de titel, gebruik dan `bed`.
 
-**kerst**: het verhaal achter een kerstplaat.
+**kerst**: het verhaal achter een kerstplaat uit de Top 2000. Dat zijn er maar een paar, en de meeste zijn al gebruikt.
 
 **inzet**: `stake` is het onderwerp dat spelers zien voordat ze inzetten. Kort en eerlijk, zonder het antwoord te verklappen. De vragen mogen iets moeilijker zijn, maar er moet iets te beredeneren vallen.

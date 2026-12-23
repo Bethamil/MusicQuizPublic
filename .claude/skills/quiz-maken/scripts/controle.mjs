@@ -4,7 +4,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { clipInfo } from './zoek.mjs';
+import { clipInfo, top2000 } from './zoek.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../../../..'), PACKS = path.join(ROOT, 'content/packs');
 const { check, soort } = await import(pathToFileURL(path.join(ROOT, 'server/packs.js')).href);
@@ -90,6 +90,17 @@ if (!args.includes('--offline')) {
       console.log(`  ${q.id}  ${x}  ${naam}  [${t.collectionName}]`);
       if (/karaoke|tribute|made famous|re-?recorded|\blive\b/i.test(naam + ' ' + t.collectionName)) let_op(`${q.id}: ${naam} [${t.collectionName}] lijkt niet de originele opname`);
     }
+    // Elk nummer staat in de Top 2000. Vergelijken zonder toevoegingen als (Albumversie) of - Remastered; bij duo's is één naam genoeg.
+    try {
+      const plat = s => norm(s.replace(/['’]n /gi, 'een ')).replace(/ /g, ''), titels = s => [s, s.replace(/\(.*?\)|\[.*?\]/g, ''), s.replace(/ - .*/, '')].map(plat).filter(Boolean);
+      const namen = s => [s, ...s.split(/\s*(?:&|,|\/|\bfeat\b\.?|\bft\b\.?|\band\b|\ben\b|\bx\b|\bmet\b)\s*/i)].map(x => plat(x.replace(/^(the|dj) /i, '').replace(/\./g, ''))).filter(Boolean);
+      const lijst = (await top2000()).map(x => ({ t: titels(x.titel), a: namen(x.artiest) }));
+      for (const q of Q) for (const x of media(q).filter(x => typeof x === 'number')) {
+        const t = info.get(x); if (!t) continue;
+        const tt = titels(t.trackName), aa = namen(t.artistName);
+        if (!lijst.some(l => l.t.some(y => tt.includes(y)) && l.a.some(y => aa.includes(y)))) fout(`${q.id}: ${t.artistName}, ${t.trackName} staat niet in de Top 2000`);
+      }
+    } catch (e) { let_op('Top 2000 niet bereikbaar, nummers niet vergeleken: ' + e.message); }
     for (const q of Q.filter(q => q.type === 'order')) q.shuffle.forEach((n, i) => {
       const t = info.get(q.media.tracks[i]), a = kaal(t?.trackName ?? ''), b = kaal(q.items[n].label);
       if (t && !a.includes(b) && !b.includes(a)) fout(`${q.id}: track ${i + 1} is “${t.trackName}”, maar in beeld staat daar “${q.items[n].label}”`);

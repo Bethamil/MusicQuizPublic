@@ -38,20 +38,26 @@ Bij een korter of thematisch pakket mag een ronde weg of een andere verhouding k
 
 ## 2. Nummers kiezen
 
+**Alleen nummers uit de Top 2000.** Elk nummer dat in een vraag of onthulling klinkt of waar de vraag over gaat, staat in de Top 2000 van NPO Radio 2, editie 2026 (het adres staat bovenaan `scripts/zoek.mjs`). Dat geldt ook voor de platen bij `jaar` en `volgorde`, het nummer bij een hoes of artiest, en allebei de versies bij `origineel`. Foute opties hoeven er niet in te staan. `controle.mjs` geeft een FOUT bij elke track die niet in de lijst staat.
+
+- Zoek elk nummer eerst op met `zoek.mjs top2000`, vóór je tracks, clips en feiten opzoekt.
+- Levert een thema, genre of ronde te weinig nummers op, maak die ronde dan korter of laat hem weg, en meld dat. Wijk alleen van de regel af als de gebruiker dat zelf vraagt.
+- Pakketten van vóór deze regel hoef je niet om te bouwen; pas hem daar toe op de vragen die je toevoegt of vervangt.
+
 Draai eerst `node .claude/skills/quiz-maken/scripts/controle.mjs --gebruikt`. Dat toont welke nummers al in een pakket zitten. Een nummer komt maar één keer voor over alle pakketten, want mensen spelen er meerdere.
 
-Gebruik de Top 2000 om kandidaten te vinden en te schatten hoe bekend ze zijn bij een Nederlands publiek:
+Zo vind je kandidaten en schat je hoe bekend ze zijn bij een Nederlands publiek:
 
 ```bash
 node .claude/skills/quiz-maken/scripts/zoek.mjs top2000 --jaar 1980-1989 --top 500   # per periode
 node .claude/skills/quiz-maken/scripts/zoek.mjs top2000 "golden earring"              # artiest of titel
 ```
 
-Hoog in de lijst betekent meestal makkelijk. De lijst is wel eenzijdig: veel rock en klassiekers, weinig dance, hiphop, metal, carnaval, kinderliedjes en recente hits. Vul die zelf aan, want een plaat kan heel bekend zijn zonder erin te staan.
+Hoog in de lijst betekent meestal makkelijk. De lijst is wel eenzijdig: veel rock en klassiekers, weinig dance, hiphop, metal, carnaval, kinderliedjes en recente hits. Zoek daarom gericht op artiesten uit die hoeken, zodat ze toch meedoen voor zover ze in de lijst staan.
 
 Maak dan een lijst van alle nummers met spel, jaar, genre en land, voordat je vragen uitschrijft. Zo zie je scheefgroei op tijd:
 - **Herkenbaar**: de meeste nummers kent bijna iedereen van het refrein. Reken op ongeveer de helft makkelijk, een derde gemiddeld en een paar lastige.
-- **Gespreid**: bij een algemeen pakket alle decennia vanaf de jaren 50, met pop, rock, dance, hiphop, metal en Nederlandstalig. Een artiest hooguit één keer als antwoord.
+- **Gespreid**: bij een algemeen pakket alle decennia vanaf de jaren 50, met pop, rock, dance, hiphop, metal en Nederlandstalig, voor zover de lijst dat toelaat. Een artiest hooguit één keer als antwoord.
 - **Voor iedereen iets**: wie alleen jaren 60 of alleen TikTok kent, moet ook punten halen.
 
 Bij een thema geldt spreiding binnen dat thema.

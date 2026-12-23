@@ -324,7 +324,7 @@ function questionScene(root) {
     const ban = h('div.uitslag', h('span', S.q.answerText), S.q.jaar && h('b.jaar.vlak.acc.big', S.q.jaar)); if (S.q.jaar) gsap.from($('.jaar', ban), { scale: 4, rotation: 30, autoAlpha: 0, duration: .35, ease: 'power4.in', delay: .8 });
     if (q.type !== 'order') { root.append(ban); gsap.from(ban.firstChild, { clipPath: 'inset(0 100% 0 0)', x: -60, duration: .7, ease: 'power4.inOut', delay: .15 }); }
     const m = S.reveal;
-    if (q.type === 'cover') { coverTl?.kill(); pixels(640); gsap.to(hoes, { x: -170, duration: .8, ease: 'power3.inOut' }); gsap.to($('.plaat', hoes), { x: 346, duration: 1, delay: .4, ease: 'power3.out' }); $('.plaat', hoes).classList.add('aan'); deckOff(); start(m); }
+    if (q.type === 'cover') { coverTl?.kill(); pixels(640); if (!img.complete) img.onload = () => pixels(640); /* tv net herladen: de hoes is er nog niet */ gsap.to(hoes, { x: -170, duration: .8, ease: 'power3.inOut' }); gsap.to($('.plaat', hoes), { x: 346, duration: 1, delay: .4, ease: 'power3.out' }); $('.plaat', hoes).classList.add('aan'); deckOff(); start(m); }
     else if (m?.yt) { deckOff(); gsap.delayedCall(kaarten ? 2.2 : .3, () => { if (onthuld() && !gone) { if (kaarten) gsap.to(kaarten, { scale: 0, duration: .35, stagger: .05 }); tube.show(true); start(m); } }); }
     else if (m) { // een grote plaat blijft liggen, een kleine komt naar het midden: de achtergrond draait om dat punt
       const midden = () => { if (!onthuld() || gone) return; if (kaarten) gsap.to(kaarten, { scale: 0, duration: .35, stagger: .05 }); if (isTube) tube.show(false); deckAt(200, 80, 1); spin(1); };

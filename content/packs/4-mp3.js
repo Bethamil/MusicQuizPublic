@@ -128,7 +128,7 @@ export const questions = [
     media: { track: 1612026523 },
     reveal: { track: 1612026523, song: 'I7NyzU1ob_M', at: 44 },
     answerText: 'Turijn, 2022',
-    story: 'Ze werd elfde. Het was voor het eerst sinds 2010 dat Nederland weer in het Nederlands zong.',
+    story: 'S10 werd elfde. Het was voor het eerst sinds 2010 dat Nederland weer in het Nederlands zong.',
   },
   {
     id: '4-mabelleamie', round: 'bodem', game: 'bodem', type: 'choice', seconds: 28, jaar: 1969, lead: 7,
@@ -203,7 +203,7 @@ export const questions = [
     ],
     shuffle: [2, 1, 3, 0],
     media: { tracks: [1607496573, 1443920952, 1575203930, 1557688909], each: 9 },
-    reveal: { yt: 'q0hyYWKXF0Q', start: 45, end: 75, track: 1575203930 },
+    reveal: { yt: 'hAx6mYeC6pY', start: 45, end: 75, track: 1443920952 },
     answerText: '1997, 2001, 2009, 2019',
     story: 'Murder on the Dancefloor werd begin 2024 opnieuw een hit, dankzij de film Saltburn.',
   },
@@ -351,7 +351,7 @@ export const questions = [
     media: { track: 190859558 },
     reveal: { track: 190859558, song: 'N8NcQzMQN_U', at: 12 },
     answerText: 'Puerto Rico',
-    story: 'Hij is vanaf zijn geboorte blind en groeide op in New York. In 1968 had hij een wereldhit met Light My Fire van The Doors.',
+    story: 'José Feliciano is vanaf zijn geboorte blind en groeide op in New York. In 1968 had hij een wereldhit met Light My Fire van The Doors.',
   },
   {
     id: '4-santaclaus', round: 'kerst', game: 'kerst', type: 'choice', seconds: 28, jaar: 1975, lead: 7,
@@ -380,7 +380,7 @@ export const questions = [
     media: { bed: true },
     reveal: { yt: 'WrMGGouem3c', start: 45, end: 75, track: 1138095084 },
     answerText: 'Breda',
-    story: 'Hij heette Dries van Kuijk en was illegaal in Amerika. Waarschijnlijk heeft Elvis daarom nooit in Europa opgetreden. Je hoort Suspicious Minds.',
+    story: 'Colonel Tom Parker heette eigenlijk Dries van Kuijk en was illegaal in Amerika. Waarschijnlijk heeft Elvis daarom nooit in Europa opgetreden. Je hoort Suspicious Minds.',
   },
   {
     id: '4-sepultura', round: 'alles', game: 'inzet', type: 'choice', seconds: 32, jaarNa: 1996, lead: 3, stake: 'Metal',
@@ -398,6 +398,6 @@ export const questions = [
     media: { bed: true },
     reveal: { yt: 'TuSr-dJz3h8', start: 48, end: 78, track: 6771942136 },
     answerText: 'Zwitserland',
-    story: 'In Dublin won ze met één punt verschil van het Verenigd Koninkrijk. Je hoort het winnende lied, Ne partez pas sans moi.',
+    story: 'In Dublin won Céline Dion met één punt verschil van het Verenigd Koninkrijk. Je hoort het winnende lied, Ne partez pas sans moi.',
   },
 ];

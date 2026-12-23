@@ -1,6 +1,6 @@
 # Bronnen bij de vragenpakketten
 
-Nagezocht op 22 december 2026 (pakket 5 en 6 op 23 december): antwoord, jaartallen en achtergrondverhaal. De twaalf liedteksten van Zing door komen van lrclib.net.
+Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december): antwoord, jaartallen en achtergrondverhaal. De veertien liedteksten van Zing door komen van lrclib.net.
 
 ## 1-vinyl
 
@@ -259,3 +259,42 @@ Nagezocht op 22 december 2026 (pakket 5 en 6 op 23 december): antwoord, jaartall
 - `6-mms`: https://en.wikipedia.org/wiki/Van_Halen , https://en.wikipedia.org/wiki/Ain't_Talkin'_'bout_Love
 - `6-germanotta`: https://en.wikipedia.org/wiki/Lady_Gaga , https://en.wikipedia.org/wiki/Just_Dance_(song)
 - `6-weeps`: https://en.wikipedia.org/wiki/While_My_Guitar_Gently_Weeps , https://en.wikipedia.org/wiki/The_Beatles_(album) , https://www.songfacts.com/facts/the-beatles/while-my-guitar-gently-weeps
+
+## 7-ruimte
+
+Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRadio2/NPORADIO2TOP2000-2026.xlsx?v=1797239213
+
+- `7-tonight`: https://en.wikipedia.org/wiki/Tonight,_Tonight_(The_Smashing_Pumpkins_song)
+- `7-outofspace`: https://en.wikipedia.org/wiki/Out_of_Space
+- `7-starboy`: https://en.wikipedia.org/wiki/Starboy_(song)
+- `7-countingstars`: https://en.wikipedia.org/wiki/Counting_Stars
+- `7-wereld`: https://nl.wikipedia.org/wiki/Iedereen_is_van_de_wereld
+- `7-eclipse`: https://en.wikipedia.org/wiki/Total_Eclipse_of_the_Heart
+- `7-september`: https://en.wikipedia.org/wiki/September_(Earth,_Wind_%26_Fire_song)
+- `7-blackhole`: https://en.wikipedia.org/wiki/Supermassive_Black_Hole_(song)
+- `7-bluesky`: https://en.wikipedia.org/wiki/Mr._Blue_Sky
+- `7-moonlight`: https://en.wikipedia.org/wiki/Moonlight_Shadow
+- `7-twilight`: https://en.wikipedia.org/wiki/Twilight_Zone_(Golden_Earring_song)
+- `7-rowwen`: https://nl.wikipedia.org/wiki/Rowwen_Hèze
+- `7-stiekem`: https://nl.wikipedia.org/wiki/Stiekem , https://nl.wikipedia.org/wiki/Maan_(zangeres)
+- `7-elstak`: https://en.wikipedia.org/wiki/Paul_Elstak , https://nl.wikipedia.org/wiki/Rainbow_in_the_Sky
+- `7-typhoon`: https://nl.wikipedia.org/wiki/Lobi_da_Basi , https://nl.wikipedia.org/wiki/Typhoon_(rapper) , https://vitalogie.nl/typhoon-lobi-da-basi-liefde-is-de-baas/
+- `7-j1978`: https://en.wikipedia.org/wiki/Summer_Night_City , https://en.wikipedia.org/wiki/Shpritsz , https://en.wikipedia.org/wiki/Because_the_Night
+- `7-j1985`: https://en.wikipedia.org/wiki/Cloudbusting , https://en.wikipedia.org/wiki/We_Are_the_World , https://en.wikipedia.org/wiki/Everybody_Wants_to_Rule_the_World
+- `7-j1992`: https://en.wikipedia.org/wiki/Friday_I'm_in_Love , https://en.wikipedia.org/wiki/Jump_Around , https://en.wikipedia.org/wiki/Man_on_the_Moon_(R.E.M._song)
+- `7-v1`: https://en.wikipedia.org/wiki/Waterloo_Sunset , https://en.wikipedia.org/wiki/Rocket_Man_(song) , https://en.wikipedia.org/wiki/Walking_on_the_Moon , https://en.wikipedia.org/wiki/The_Whole_of_the_Moon
+- `7-v2`: https://en.wikipedia.org/wiki/Drops_of_Jupiter_(Tell_Me) , https://en.wikipedia.org/wiki/Walking_on_a_Dream_(song) , https://en.wikipedia.org/wiki/Shut_Up_and_Dance_(Walk_the_Moon_song) , https://en.wikipedia.org/wiki/Walk_the_Moon , https://imro.ie/news/irelands-rising-trio-kingfishr-share-new-single-man-on-the-moon/
+- `7-boston`: https://en.wikipedia.org/wiki/Boston_(album)
+- `7-parachutes`: https://en.wikipedia.org/wiki/Parachutes_(Coldplay_album) , https://en.wikipedia.org/wiki/Yellow_(Coldplay_song)
+- `7-armstrong`: https://en.wikipedia.org/wiki/Louis_Armstrong , https://en.wikipedia.org/wiki/What_a_Wonderful_World
+- `7-mars`: https://en.wikipedia.org/wiki/Bruno_Mars
+- `7-may`: https://en.wikipedia.org/wiki/Brian_May , https://en.wikipedia.org/wiki/'39
+- `7-freefallin`: https://en.wikipedia.org/wiki/Free_Fallin'
+- `7-fields`: https://en.wikipedia.org/wiki/Fields_of_Gold , https://en.wikipedia.org/wiki/Eva_Cassidy
+- `7-cowboys`: https://en.wikipedia.org/wiki/Space_Cowboys , https://en.wikipedia.org/wiki/Fly_Me_to_the_Moon
+- `7-martian`: https://www.npr.org/2015/10/01/444735099/ridley-scott-finds-an-optimistic-space-in-the-martian , https://www.gamesradar.com/martian-review , https://en.wikipedia.org/wiki/The_Martian_(soundtrack) , https://en.wikipedia.org/wiki/Starman_(song)
+- `7-nottinghill`: https://en.wikipedia.org/wiki/Notting_Hill_(film) , https://en.wikipedia.org/wiki/Ain't_No_Sunshine
+- `7-werewolf`: https://en.wikipedia.org/wiki/An_American_Werewolf_in_London , https://en.wikipedia.org/wiki/Moondance_(Van_Morrison_song)
+- `7-hadfield`: https://en.wikipedia.org/wiki/Chris_Hadfield
+- `7-voyager`: https://en.wikipedia.org/wiki/Here_Comes_the_Sun , https://en.wikipedia.org/wiki/Voyager_Golden_Record
+- `7-parsons`: https://en.wikipedia.org/wiki/Alan_Parsons

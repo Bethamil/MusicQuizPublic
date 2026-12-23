@@ -22,15 +22,22 @@ const JOIN = (!DEMO && process.env.JOIN_PASSWORD) || 'kerstplaat';
 const PIN = (!DEMO && process.env.HOST_PASSWORD) || String(randomInt(100000, 999999));
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
-const FOTOS = path.resolve(DATA, DEMO ? 'fotos-demo' : 'fotos'); // foto's die spelers zelf maken of kiezen
+const CONTROLE = DEMO && process.env.CONTROLE; // npm run controle: een quiz nakijken
+const FOTOS = path.resolve(DATA, CONTROLE ? 'fotos-controle' : DEMO ? 'fotos-demo' : 'fotos'); // foto's die spelers zelf maken of kiezen
 const MAX_PLAYERS = 24, MAX_FOTO = 600e3;
 /** Adressen van deze computer op het eigen netwerk; gewone thuisadressen eerst. */
 const lan = () => Object.values(networkInterfaces()).flat().filter(a => a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')).map(a => a.address)
   .sort((a, b) => b.startsWith('192.168.') - a.startsWith('192.168.'));
 
 await mkdir(FOTOS, { recursive: true });
-const packs = await loadAll(path.join(ROOT, 'content'));
-const tracks = await resolveTracks([...packs.flatMap(p => p.questions), ...Object.values(screens).map(s => ({ media: s }))], path.join(DATA, 'tracks.json'));
+const laadPacks = () => loadAll(path.join(ROOT, 'content'));
+const zoekTracks = packs => resolveTracks([...packs.flatMap(p => p.questions), ...Object.values(screens).map(s => ({ media: s }))], path.join(DATA, 'tracks.json'));
+const packs = await laadPacks(), tracks = await zoekTracks(packs);
+/** Alles voor de demo en de controlepagina. Bij het nakijken telkens vers, zodat nieuwe en herstelde pakketten er na vernieuwen bij staan. */
+async function demoConfig() {
+  const nu = CONTROLE ? await laadPacks() : packs, per = f => Object.fromEntries(nu.map(p => [p.id, f(p)]));
+  return { join: JOIN, pin: PIN, packs: per(p => p.questions), names: per(p => p.name), games: per(p => Object.fromEntries(Object.entries(p.games).map(([k, g]) => [k, g.title]))), tracks: CONTROLE ? await zoekTracks(nu) : tracks };
+}
 
 // ---- avatars: ingebouwde koppen plus alles wat in /avatars staat
 const PHOTO = /\.(png|jpe?g|webp|gif)$/i;
@@ -46,7 +53,7 @@ const game = new Game(packs, { onChange: () => { broadcast(); persist(); }, onEv
 if (!DEMO) try { game.load(JSON.parse(readFileSync(save, 'utf8'))); console.log('Vorige stand geladen:', game.players.size, 'spelers'); } catch {}
 
 // ---- http
-const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', woff2: 'font/woff2', mjs: 'text/javascript; charset=utf-8', wasm: 'application/wasm' };
+const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', woff2: 'font/woff2', mjs: 'text/javascript; charset=utf-8', wasm: 'application/wasm', mp4: 'video/mp4' };
 const MOUNTS = [
   ['/vendor/', 'node_modules/gsap/dist', /^[\w.]+\.min\.js$/],
   ['/fonts/', 'node_modules/@fontsource-variable', /^[\w-]+\/files\/[\w-]+\.woff2$/],
@@ -55,9 +62,9 @@ const MOUNTS = [
   ['/avatars/', 'avatars', PHOTO],
   ['/fotos/', FOTOS, /^[0-9a-f]{32}\.jpg$/],
   ...(DEMO ? [['/demo/', 'dev', /^[\w-]+\.(js|css)$/]] : []),
-  ['/', 'public', /^[\w/-]+\.(js|css|svg|png|jpg|tflite)$/],
+  ['/', 'public', /^[\w/-]+\.(js|css|svg|png|jpg|tflite|mp4)$/],
 ];
-const PAGES = { '/': 'public/play/index.html', '/tv': 'public/tv/index.html', '/host': 'public/host/index.html', ...(DEMO && { '/demo': 'dev/demo.html', '/stijl': 'dev/stijl.html' }) };
+const PAGES = { '/': 'public/play/index.html', '/tv': 'public/tv/index.html', '/host': 'public/host/index.html', ...(DEMO && { '/demo': 'dev/demo.html', '/stijl': 'dev/stijl.html', '/controle': 'dev/controle.html' }) };
 const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com; frame-src " + (DEMO ? "'self' " : '') + "https://www.youtube.com; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com; media-src 'self' blob:; connect-src 'self' ws: wss: https://*.itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors " + (DEMO ? "'self'" : "'none'");
 
 const server = http.createServer(async (req, res) => {
@@ -67,7 +74,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/foto') return ontvangFoto(req, res, head).catch(e => { console.warn('Foto ontvangen mislukt:', e.message); if (!res.headersSent) fail(500); });
   if (req.method !== 'GET' && req.method !== 'HEAD') return fail(405);
   if (p === '/healthz') { res.writeHead(200, head); return res.end('ok'); }
-  if (DEMO && p === '/demo/config.json') { res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify({ join: JOIN, pin: PIN, packs: Object.fromEntries(packs.map(p => [p.id, p.questions])) })); }
+  if (DEMO && p === '/demo/config.json') {
+    let config; try { config = await demoConfig(); } catch (e) { console.warn('Pakketten laden mislukt:', e.message); return fail(500); }
+    res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(config));
+  }
   let file, cache = 'no-cache';
   if (PAGES[p]) file = path.join(ROOT, PAGES[p]);
   else for (const [pre, dir, ok] of MOUNTS) {
@@ -182,7 +192,7 @@ const HOST = {
   kick: m => { game.kick(m.id); for (const ws of wss.clients) if (ws.pid === m.id) { send(ws, { t: 'denied', why: 'nieuw' }); ws.close(); } opruimen(); },
   adjust: m => game.adjust(m.id, m.d),
   mode: m => game.setAuto(m.auto === true),
-  verdict: m => game.verdict(m.id, m.ok ?? null),
+  verdict: m => game.verdict(m.id, m.ok ?? null, m.qi),
   show: m => { if (m.screen !== 'stil' || DEMO) game.show(m.screen ?? null); }, // 'stil' = beeld bevriezen, alleen voor de demo
   jump: m => game.toQuestion(m.i),
   reset: () => { game.reset(); game.changed(); opruimen(); },
@@ -221,8 +231,9 @@ wss.on('connection', (ws, req) => {
         else if (m.t === 'stake') game.setStake(ws.pid, m.value);
         else if (m.t === 'klaar') game.setReady(ws.pid, m.on === true);
         else if (m.t === 'pauze') game.pause(ws.pid, m.on === true);
+        else if (m.t === 'stand') game.pause(ws.pid, true, 'stand');
         else if (m.t === 'stop') { game.stop(ws.pid); opruimen(); }
-        else if (m.t === 'pack' && game.auto) game.choose(m.id);
+        else if (m.t === 'pack' && game.auto && ws.pid === game.kiezer) game.choose(m.id);
         else if (m.t === 'wissel' && game.phase === 'lobby') { ws.kaartje = randomBytes(18).toString('base64url'); send(ws, { ...await keuze(), t: 'wissel', kaartje: ws.kaartje }); }
         else if (m.t === 'avatar') { // andere kop of foto, alleen in de wachtkamer
           const avatar = String(m.avatar ?? ''), k = await keuze(), p = game.players.get(ws.pid); if (!p || game.phase !== 'lobby') return;
@@ -249,7 +260,9 @@ setInterval(() => { for (const ws of wss.clients) ws.budget = 40; }, 2000).unref
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 15000).unref();
 
 await ruimOp().catch(() => {});
-server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(DEMO ? `
+server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(CONTROLE ? `
+  Quiz nakijken: open http://localhost:${PORT}/controle${packs.some(p => p.id === CONTROLE) ? '#' + CONTROLE : ''}
+` : DEMO ? `
   Demo klaar: open http://localhost:${PORT}/demo en druk op Speel
 ` : `
   Plaat voor je kop (${packs.map(p => p.name + ': ' + p.questions.length + ' vragen').join(', ')})

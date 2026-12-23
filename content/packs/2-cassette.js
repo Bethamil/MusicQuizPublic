@@ -203,7 +203,7 @@ export const questions = [
     ],
     shuffle: [2, 3, 1, 0],
     media: { tracks: [652255046, 1615585008, 1817217063, 1517449902], each: 9 },
-    reveal: { yt: 'H5v3kku4y6Q', start: 41, end: 71, track: 1615585008 },
+    reveal: { yt: 'ZbZSe6N_BXs', start: 24, end: 54, track: 652255046 },
     answerText: '1995, 2006, 2013, 2022',
     story: 'Happy komt uit de animatiefilm Despicable Me 2. Er is ook een versie van de clip die 24 uur duurt.',
   },
@@ -342,7 +342,7 @@ export const questions = [
     media: { track: 1309544023 },
     reveal: { yt: 'c2quXHinymQ', start: 45, end: 75, track: 1309544023 },
     answerText: 'In de auto, in de file',
-    story: 'Zijn vrouw haalde hem met de auto op in Londen en reed hem naar huis, naar Middlesbrough. In de file begon hij te zingen over de sombere gezichten om zich heen.',
+    story: 'De vrouw van Chris Rea haalde hem met de auto op in Londen en reed hem naar huis, naar Middlesbrough. In de file begon hij te zingen over de sombere gezichten om zich heen.',
   },
   {
     id: '2-whitechristmas', round: 'kerst', game: 'kerst', type: 'choice', seconds: 28, jaar: 1942, lead: 7,

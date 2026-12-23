@@ -1,6 +1,6 @@
 # Plaat voor je kop
 
-Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Liever allemaal meespelen? Dat kan ook, dan loopt de quiz vanzelf. Een quiz duurt ongeveer een uur en er zitten er zes in.
+Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Liever allemaal meespelen? Dat kan ook, dan loopt de quiz vanzelf. Een quiz duurt ongeveer een uur en er zitten er zeven in.
 
 ## Zo werkt het
 
@@ -62,8 +62,9 @@ Doe vooraf een proefrondje met **Testvragen** (10 vragen), zodat je zeker weet d
 De grote gele knop onderaan zet altijd de volgende stap: uitleg, vraag, antwoorden dicht, onthulling, stand. Je ziet het antwoord en het verhaal vóór de spelers, dus houd je telefoon bij je.
 
 - **Buzzervragen**: wie het eerst drukt, zegt het antwoord hardop. Jij tikt op **Goed** of **Fout**.
-- **Tik op een speler** om een antwoord goed of af te keuren (ook na de onthulling), punten te geven of af te trekken, of iemand uit de quiz te halen.
+- **Tik op een speler** om een antwoord goed of af te keuren (ook na de onthulling, en de vorige vraag tot de volgende is onthuld), punten te geven of af te trekken, of iemand uit de quiz te halen.
 - **Plaspauze**, **Toon stand** en **Toon code** zetten alles stil tot je verdergaat. Met **Toon code** kan een laatkomer nog meedoen.
+- **De stand** komt aan het eind van elke ronde. Na de laatste vraag gaat het meteen naar het podium.
 - **Meer**: de clip opnieuw afspelen, naar een andere vraag springen of helemaal opnieuw beginnen.
 - Na het podium brengt **Nog een quiz spelen** iedereen terug naar de wachtkamer, met de punten op nul.
 
@@ -73,9 +74,10 @@ Toetsen op de computer: spatie of pijl rechts (verder), P (pauze), R (clip opnie
 
 Iedereen speelt mee en de quiz loopt vanzelf. Klik op `/tv` op **Speel zonder quizmaster**, met hetzelfde quizmaster-wachtwoord. De afstandsbediening heb je niet nodig. Terug: herlaad `/tv` in de wachtkamer of op het podium en klik op **Speel met quizmaster**. **Zet de tv aan** laat de keuze zoals die was.
 
-- **Beginnen**: kies op een telefoon een quiz en tik allemaal op **Ik ben klaar**. Is iedereen klaar, dan telt de tv af.
+- **Beginnen**: wie als eerste binnen was, kiest op de telefoon een quiz. Daarna tikt iedereen op **Ik ben klaar**. Is iedereen klaar, dan telt de tv af.
 - **Weetje**: na elk antwoord komt het verhaal achter het nummer op de tv en de telefoons.
 - **Pauze**: iedereen heeft rechtsboven een pauzeknop, en iedereen kan weer verder spelen.
+- **Stand**: naast de pauzeknop zit een knop die de stand op de tv zet. De klok staat stil tot iemand op **Speel verder** tikt.
 - **Stoppen**: in de pauze staat **Stop de quiz**. Iedereen gaat dan terug naar de wachtkamer, met de punten op nul.
 - **Buzzervragen**: wie het eerst drukt, typt binnen 30 seconden artiest én titel. Allebei goed is 4 punten, anders kost het er 1.
 - **Na het podium** tikt iedereen op **Nog een quiz** om terug te gaan naar de wachtkamer.
@@ -149,6 +151,15 @@ Een quiz is code die op je computer draait. Zet dus alleen bestanden in deze map
 - `jaar: 1984` geeft de vraag de stijl van dat decennium. Verklapt dat iets? Gebruik dan `jaarNa`.
 - Gedeelde rondes en spelregels staan in `content/spellen.js`, de bronnen in `content/BRONNEN.md`.
 - De muziek bij pauze, stand en code staat in `content/show.js`.
+
+## Een quiz nakijken
+
+Draai `npm run controle` en open `http://localhost:2005/controle`. Met `npm run controle 7-ruimte` wijst de link meteen naar die quiz. Het spel zelf hoeft niet te draaien.
+
+- Speel per vraag de clip of het fragment af, net als op de tv, en daarna de onthulling. Het antwoord blijft verborgen tot je op **Onthulling** klikt. Ook de naam van de vraag zie je dan pas, of als je een oordeel geeft, want die verklapt vaak al iets.
+- Bij Zing door speelt **Laatste 4 seconden** alleen het eind, om te horen of het fragment op de goede tel stopt. **Reserve** laat horen wat er klinkt als YouTube uitvalt.
+- Kies **Goed** of **Niet goed** en schrijf erbij wat er mis is. Je oordeel blijft in je browser staan. Verandert een vraag, dan moet je die opnieuw nakijken.
+- **Kopieer verslag** zet alle opmerkingen op een rij. Na een wijziging in een pakket hoef je alleen de pagina te vernieuwen. Dat geldt ook voor een nieuw pakket, of een pakket waar een fout in zat.
 
 ## Demo en testen
 

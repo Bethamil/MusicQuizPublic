@@ -12,7 +12,7 @@ body.era-20::before{background:url(/textures/chroom.svg) 50%/cover,radial-gradie
 body.era-00{--vel:linear-gradient(90deg,#f8f5ee calc(100% - 16px),transparent 0),repeating-conic-gradient(#0b0a0d 0 25%,#f8f5ee 0 50%) 100% 0/16px 16px}
 body.raak{--bg:var(--acc);--fg:var(--ink);--druk:none}body.raak::before{background:none}
 #tijd{position:fixed;left:0;top:0;height:12px;width:100%;background:var(--acc);transform-origin:0 0;transform:scaleX(0);z-index:9}
-#kop{display:flex;align-items:center;gap:12px;padding:24px 20px 8px;font-weight:700;font-size:18px}#kop .plaat{width:46px}#kop b{margin-left:auto;font:900 28px/1 var(--kop)}
+#kop{display:flex;align-items:center;gap:12px;padding:24px 20px 8px;font-weight:700;font-size:18px}#kop .plaat{width:46px}#kop>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kop b{margin-left:auto;font:900 28px/1 var(--kop)}
 #kop .stop{flex:none;width:52px;height:52px;padding:12px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}#kop .stop svg{display:block;width:100%;height:100%}
 /* zonder quizmaster: pauze over het scherm heen, en samen klaar zijn */
 #pauze{position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:calc(16px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
@@ -30,6 +30,11 @@ input::placeholder{color:#6b6671}label{font-weight:700;font-size:18px;display:gr
 button:focus-visible,input:focus-visible{outline:4px solid var(--fg);outline-offset:3px}button{touch-action:manipulation}
 .fout{min-height:1.4em;font-weight:700;color:var(--acc)}.onder{margin-top:auto}
 #offline{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:12px 22px;font-weight:600;z-index:20;white-space:nowrap}
+/* toetsenbord open: alleen wat je nodig hebt om te typen */
+.toetsen body{height:var(--zicht);padding-bottom:0}.toetsen .typ>h2,.toetsen .typ>p{display:none}.toetsen .typ{padding:4px 22px 8px}.toetsen .typ form{gap:8px!important}
+.toetsen .typ label{grid-template-columns:4.2em 1fr;align-items:center}.toetsen .typ input{min-height:50px;font-size:20px}.toetsen .typ .knop{margin-top:14px;min-height:52px;font-size:20px;padding:6px 20px}
+.toetsen #kop{padding:16px 20px 4px}.toetsen #kop .stop{width:44px;height:44px;padding:10px}
+.kiest{font-size:18px}.kiest b{font-size:22px}
 /* aanmelden */
 .naam{display:grid;gap:16px}.titel{width:min(84vw,46dvh)}
 /* avatarcarrousel; de rand is een halve schermbreedte, zodat ook de eerste en laatste plaat midden staan */

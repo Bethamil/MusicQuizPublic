@@ -4,6 +4,7 @@ import path from 'node:path';
 import { loadPacks, loadAll, check, soort } from '../server/packs.js';
 import { score, matches } from '../server/scoring.js';
 import { Game, era } from '../server/game.js';
+import { letOp } from '../dev/quiz.js';
 
 const packs = await loadPacks(path.join(import.meta.dirname, '../content/packs')), content = packs.find(p => p.id === 'kerst-2026');
 const Q = id => content.questions.find(q => q.id === id);
@@ -257,6 +258,14 @@ test('quizzen uit community en custom komen er vanzelf bij, ook met dezelfde bes
   assert.match(fout.mock.calls[0].arguments[0], /custom.kapot\.js/);
   await mkdir(path.join(dir, 'community')); await writeFile(path.join(dir, 'community/x.js'), quiz('community'));
   assert.deepEqual((await loadAll(dir)).map(p => p.id), ['x', 'community:x', 'custom:x']);
+});
+
+test('de controle vindt vergissingen in een quiz', () => {
+  const v = packs.flatMap(p => p.questions), vind = game => structuredClone(v.find(q => q.game === game));
+  assert.deepEqual(v.flatMap(q => letOp(q).filter(t => !t.startsWith('geen story')).map(t => q.id + ': ' + t)), [], 'de vaste quizzen zijn in orde');
+  const c = vind('clip'); c.media.muted = false; c.options[1] = c.options[0]; assert.equal(letOp(c).length, 2);
+  const o = vind('volgorde'); o.items.reverse(); o.shuffle = [0, 1, 2, 3]; o.jaar = 1980; assert.equal(letOp(o).length, 3);
+  const z = vind('zingdoor'); z.lead += 2; delete z.reveal.track; assert.equal(letOp(z).length, 2);
 });
 
 test('elke kaart heeft een eigen tekening', async () => {

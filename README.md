@@ -135,6 +135,13 @@ Elk `.js`-bestand in deze mappen is een hele quiz. Het spel vindt ze vanzelf bij
 
 Kopieer `content/packs/kerst-2026.js` naar `content/custom/`, pas `name`, `genres`, `decennia` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
 
+Gebruik je [Claude Code](https://claude.com/claude-code)? Open het in deze map en typ:
+
+- `/eigen-quiz-hulp`: jij kiest de nummers en vragen, Claude zoekt alles op en schrijft het bestand.
+- `/eigen-quiz-maken over de jaren 90`: Claude maakt de hele quiz, zonder de antwoorden te verklappen. Je kunt dus zelf meespelen.
+
+Zonder Claude helpt `node dev/quiz.js`: `zoek "toto africa"` geeft het nummer van een fragment, `clip <id>` test een YouTube-clip en `check content/custom/mijn-quiz.js` kijkt je hele quiz na. Die laatste toont ook de antwoorden.
+
 Een quiz is code die op je computer draait. Zet dus alleen bestanden in deze mappen van mensen die je vertrouwt.
 
 - Soorten vragen: `choice`, `cover`, `typed`, `buzzer`, `year`, `order`, `memory`. Met `stake` wordt er eerst ingezet.

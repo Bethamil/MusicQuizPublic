@@ -71,11 +71,12 @@ Toetsen op de computer: spatie of pijl rechts (verder), P (pauze), R (clip opnie
 
 ## Zonder quizmaster
 
-Iedereen speelt mee en de quiz loopt vanzelf. Klik op `/tv` op **Speel zonder quizmaster**, met hetzelfde quizmaster-wachtwoord. De afstandsbediening heb je niet nodig.
+Iedereen speelt mee en de quiz loopt vanzelf. Klik op `/tv` op **Speel zonder quizmaster**, met hetzelfde quizmaster-wachtwoord. De afstandsbediening heb je niet nodig. Terug: herlaad `/tv` in de wachtkamer of op het podium en klik op **Speel met quizmaster**. **Zet de tv aan** laat de keuze zoals die was.
 
 - **Beginnen**: kies op een telefoon een quiz en tik allemaal op **Ik ben klaar**. Is iedereen klaar, dan telt de tv af.
 - **Weetje**: na elk antwoord komt het verhaal achter het nummer op de tv en de telefoons.
 - **Pauze**: iedereen heeft rechtsboven een pauzeknop, en iedereen kan weer verder spelen.
+- **Stoppen**: in de pauze staat **Stop de quiz**. Iedereen gaat dan terug naar de wachtkamer, met de punten op nul.
 - **Buzzervragen**: wie het eerst drukt, typt binnen 30 seconden artiest én titel. Allebei goed is 4 punten, anders kost het er 1.
 - **Na het podium** tikt iedereen op **Nog een quiz** om terug te gaan naar de wachtkamer.
 

@@ -453,14 +453,14 @@ function onState(s) {
 // ---- start
 const KEY = 'plaat-quizmaster';
 $('#pin').value = localStorage.getItem(KEY) ?? '';
-let started = false, zonder = false; // zonder quizmaster: na het aanmelden één keer doorgeven
+let started = false, modus = ''; // alleen bij een bewuste keuze, na het aanmelden één keer doorgeven; 'Zet de tv aan' laat het zoals het is
 $('#gate').onsubmit = e => {
-  e.preventDefault(); ctx.resume(); zonder = e.submitter?.name === 'auto'; const pin = $('#pin').value.trim();
+  e.preventDefault(); ctx.resume(); modus = e.submitter?.value || ''; const pin = $('#pin').value.trim();
   const hello = () => ({ t: 'hello', role: 'tv', pin, origin: location.origin });
   if (started) { net.send(hello()); return; } started = true; tube.boot(); document.fonts.forEach(f => f.load().catch(() => {})); // alle letters vast binnen, anders verspringt de tekst als het decennium omslaat
   net = connect({ hello, onStatus: ok => { $('#offline').hidden = ok || !S; }, onMessage: m => {
     if (m.t === 'denied') { $('#gate').hidden = false; $('#gate-msg').textContent = m.why === 'wacht' ? 'Te veel pogingen. Wacht tien minuten.' : 'Dat wachtwoord klopt niet.'; $('#gate').onsubmit = x => { x.preventDefault(); localStorage.setItem(KEY, $('#pin').value.trim()); location.reload(); }; }
-    if (m.t === 'welcome') { info = m; localStorage.setItem(KEY, pin); $('#gate').hidden = true; if (zonder) net.send({ t: 'mode', auto: true }); zonder = false; }
+    if (m.t === 'welcome') { info = m; localStorage.setItem(KEY, pin); $('#gate').hidden = true; if (modus) net.send({ t: 'mode', auto: modus === 'zonder' }); modus = ''; }
     if (m.t === 'state') onState(m);
     if (m.t === 'event' && S) { if (m.e === 'join') sfx.join(); if (m.e === 'answered') sfx.answered(); if (m.e === 'buzz') sfx.buzz(); if (m.e === 'wrong') { sfx.wrong(); if (S.auto) typte(m.id, m.zei); } if (m.e === 'adjust') toast(m.id, m.d); }
   } });

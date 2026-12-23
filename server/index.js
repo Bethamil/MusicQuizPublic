@@ -221,6 +221,7 @@ wss.on('connection', (ws, req) => {
         else if (m.t === 'stake') game.setStake(ws.pid, m.value);
         else if (m.t === 'klaar') game.setReady(ws.pid, m.on === true);
         else if (m.t === 'pauze') game.pause(ws.pid, m.on === true);
+        else if (m.t === 'stop') { game.stop(ws.pid); opruimen(); }
         else if (m.t === 'pack' && game.auto) game.choose(m.id);
         else if (m.t === 'wissel' && game.phase === 'lobby') { ws.kaartje = randomBytes(18).toString('base64url'); send(ws, { ...await keuze(), t: 'wissel', kaartje: ws.kaartje }); }
         else if (m.t === 'avatar') { // andere kop of foto, alleen in de wachtkamer

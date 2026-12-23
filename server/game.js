@@ -35,11 +35,11 @@ export class Game {
   }
 
   // ---- zonder quizmaster
-  /** Met of zonder quizmaster. Loopt er al een quiz, dan kan die nog zonder quizmaster verder, met behoud van punten. */
+  /** Met of zonder quizmaster. Loopt er al een quiz, dan kan die nog zonder quizmaster verder, met behoud van punten; terug kan in de wachtkamer en op het podium. */
   setAuto(on) {
-    if (this.auto === !!on || (this.phase !== 'lobby' && !on)) return;
+    if (this.auto === !!on || (!on && !['lobby', 'podium'].includes(this.phase))) return;
     this.auto = !!on;
-    if (this.phase === 'lobby') return this.again();
+    if (!on || this.phase === 'lobby') return this.again();
     this.plan(); this.presence();
   }
   /** Er is iets veranderd aan de quiz zelf: iedereen moet opnieuw ja zeggen. */
@@ -69,6 +69,11 @@ export class Game {
   pause(id, on) {
     const p = this.players.get(id); if (!p || !this.auto) return;
     if (on && !this.screen && !['lobby', 'podium'].includes(this.phase)) this.show('pauze', p.name); else if (!on && this.screen === 'pauze') this.show(null);
+  }
+  /** Een speler stopt de quiz vanuit de pauze: iedereen terug naar de wachtkamer, punten op nul. */
+  stop(id) {
+    if (!this.players.has(id) || !this.auto || this.screen !== 'pauze' || this.phase === 'lobby') return;
+    this.reset(); this.changed();
   }
   /** Hoe lang elke stap duurt als er niemand op 'verder' drukt. De andere stappen hebben al hun eigen klok. */
   plan() {

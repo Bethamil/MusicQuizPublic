@@ -318,6 +318,20 @@ test('wie bij het podium even wegvalt, wist de uitslag niet', t => {
   b.online = false; g.presence(); tik(31000); assert.equal(g.phase, 'lobby'); g.stopTimers();
 });
 
+test('terug naar met quizmaster kan in de wachtkamer en op het podium', t => {
+  const { g, tik, spelers: [a, b] } = zelf(t); g.setAuto(false); assert.equal(g.auto, false); g.setAuto(true);
+  g.go('podium'); a.score = 9; g.setReady(a.id, true); b.online = false; g.presence(); g.setAuto(false);
+  tik(60000); assert.deepEqual([g.auto, g.phase, a.score], [false, 'podium', 9]); g.reset(); assert.equal(g.auto, false);
+});
+
+test('een speler kan de quiz stoppen, alleen vanuit de pauze en zonder quizmaster', t => {
+  const { g, tik, tot, spelers: [a, b], begin } = zelf(t); begin(); tot('reveal'); a.score = 5;
+  g.stop(a.id); assert.equal(g.phase, 'reveal');
+  g.pause(b.id, true); g.stop('onbekend'); assert.equal(g.phase, 'reveal'); g.stop(a.id);
+  assert.deepEqual([g.phase, g.screen, a.score, g.active.length], ['lobby', null, 0, 2]); tik(60000); assert.equal(g.phase, 'lobby');
+  const h = new Game([content]), c = h.join('C', 'b0'); h.go('scores'); h.show('pauze'); h.stop(c.id); assert.equal(h.phase, 'scores'); h.stopTimers();
+});
+
 test('geen spelregels als weetje', () => {
   for (const p of packs) for (const q of p.questions) assert.doesNotMatch(q.story ?? '', /bonuspunt|goede plek is/, q.id);
 });

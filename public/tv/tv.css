@@ -10,7 +10,7 @@ body{background:#000;cursor:none}body.wake{cursor:auto}
 #gate input{padding:16px 20px;border-radius:0;border:0;background:#fff;color:var(--ink);width:min(420px,80vw)}
 #gate button{padding:16px 26px;border-radius:0;border:0;background:var(--acc);color:var(--ink);font-weight:700;cursor:pointer}
 #gate button:focus-visible,#gate input:focus-visible{outline:4px solid var(--roze);outline-offset:3px}
-#gate .knoppen{display:flex;flex-wrap:wrap;gap:14px}#gate button[name=auto]{background:#fff}
+#gate .knoppen{display:flex;flex-wrap:wrap;gap:14px}#gate button[name=mode]{background:#fff}
 #gate-msg{min-height:1.4em;color:var(--roze);font-weight:600}
 #offline{position:fixed;z-index:95;left:50%;top:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 26px;border-radius:99px;font-size:22px}
 

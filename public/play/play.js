@@ -184,7 +184,8 @@ function pauze() {
     return el.replaceChildren();
   }
   document.activeElement?.blur();
-  el.replaceChildren(toy(), h('h2.big', 'Plaspauze'), h('p', (S.pausedBy ? S.pausedBy + ' drukte op pauze. ' : '') + 'De klok staat stil. Je mist niets.'), S.auto ? h('button.knop.vlak', { type: 'button', onclick: () => { buzz(25); net.send({ t: 'pauze', on: false }); } }, 'Speel verder') : '');
+  el.replaceChildren(toy(), h('h2.big', 'Plaspauze'), h('p', (S.pausedBy ? S.pausedBy + ' drukte op pauze. ' : '') + 'De klok staat stil. Je mist niets.'), S.auto ? h('button.knop.vlak', { type: 'button', onclick: () => { buzz(25); net.send({ t: 'pauze', on: false }); } }, 'Speel verder') : '',
+    S.auto && S.phase !== 'lobby' ? h('button.terug', { type: 'button', onclick: () => confirm('De quiz stoppen? Iedereen gaat terug naar de wachtkamer en alle punten gaan op nul.') && net.send({ t: 'stop' }) }, 'Stop de quiz') : '');
   gsap.from(el, { yPercent: 100, duration: .4, ease: 'power4.out', clearProps: 'transform' });
 }
 function wait(title, text, extra) { screen('.mid', toy(), h('h2.big', title), text && h('p', text), extra); }

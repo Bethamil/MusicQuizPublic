@@ -154,7 +154,7 @@ Een quiz is code die op je computer draait. Zet dus alleen bestanden in deze map
 
 ## Een quiz nakijken
 
-Draai `npm run controle` en open `http://localhost:2005/controle`. Met `npm run controle 7-ruimte` wijst de link meteen naar die quiz. Het spel zelf hoeft niet te draaien.
+Draai `npm run controle` en open `http://localhost:2005/controle`. Met `npm run controle 7-ruimte` wijst de link meteen naar die quiz, en met `npm run controle content/custom/mijn-quiz.js` naar je eigen quiz. Het spel zelf hoeft niet te draaien.
 
 - Speel per vraag de clip of het fragment af, net als op de tv, en daarna de onthulling. Het antwoord blijft verborgen tot je op **Onthulling** klikt. Ook de naam van de vraag zie je dan pas, of als je een oordeel geeft, want die verklapt vaak al iets.
 - Bij Zing door speelt **Laatste 4 seconden** alleen het eind, om te horen of het fragment op de goede tel stopt. **Reserve** laat horen wat er klinkt als YouTube uitvalt.

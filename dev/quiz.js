@@ -5,7 +5,7 @@
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { check, loadAll, soort } from '../server/packs.js';
+import { check, loadAll, packId, soort } from '../server/packs.js';
 import { resolveTracks, wanted } from '../server/media.js';
 import { norm } from '../server/scoring.js';
 
@@ -57,19 +57,19 @@ async function kijkNa(bestand) {
   const fout = (q, t) => { fouten++; console.log('FOUT    ' + q.id + ': ' + t); }, meld = (q, t) => console.log('LET OP  ' + q.id + ': ' + t);
   for (const q of m.questions) for (const t of letOp(q)) meld(q, t);
 
-  const id = path.basename(vol, '.js'), map = path.basename(path.dirname(vol)), zelf = map === 'packs' ? id : map + ':' + id;
+  const zelf = packId(vol);
   const elders = new Map((await loadAll(path.join(ROOT, 'content'))).filter(p => p.id !== zelf).flatMap(p => p.questions.flatMap(q => [...wanted([q]), ...clips(q)].map(x => [x, p.name + ', ' + q.id]))));
   for (const q of m.questions) { const waar = new Set([...wanted([q]), ...clips(q)].map(x => elders.get(x)).filter(Boolean)); if (waar.size) meld(q, 'zelfde nummer als in ' + [...waar].join(' en ')); }
 
   const data = process.env.DATA_DIR || path.join(ROOT, 'data'); await mkdir(data, { recursive: true });
-  const tracks = await resolveTracks(m.questions, path.join(data, 'tracks.json'));
+  const onbekend = new Set(), tracks = await resolveTracks(m.questions, path.join(data, 'tracks.json'), onbekend);
   const rij = [...new Set(m.questions.flatMap(clips))], gezien = new Map();
   await Promise.all(Array.from({ length: 4 }, async () => { for (let x; (x = rij.shift());) gezien.set(x, await clip(x)); }));
 
   console.log('\nHoren deze fragmenten en clips bij de vraag?');
   for (const q of m.questions) {
     console.log(q.id);
-    for (const t of wanted([q])) { if (tracks[t]) console.log('  track ' + t + '  ' + tracks[t].name); else fout(q, 'geen fragment bij Apple voor track ' + t); }
+    for (const t of wanted([q])) { if (tracks[t]) console.log('  track ' + t + '  ' + tracks[t].name); else if (onbekend.has(t)) meld(q, 'track ' + t + ' niet nagekeken, Apple gaf geen antwoord'); else fout(q, 'geen fragment bij Apple voor track ' + t); }
     for (const c of new Set(clips(q))) { const v = gezien.get(c); if (v.ok) console.log('  clip ' + c + '  ' + v.tekst); else (v.ok === false ? fout : meld)(q, 'clip ' + c + ' ' + v.tekst); }
   }
   console.log(`\n${m.questions.length} vragen, ${fouten} fouten`);

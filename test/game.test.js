@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { loadPacks, loadAll, check, soort } from '../server/packs.js';
+import { loadPacks, loadAll, packId, check, soort } from '../server/packs.js';
 import { score, matches } from '../server/scoring.js';
 import { Game, era } from '../server/game.js';
 import { letOp } from '../dev/quiz.js';
@@ -258,6 +258,27 @@ test('quizzen uit community en custom komen er vanzelf bij, ook met dezelfde bes
   assert.match(fout.mock.calls[0].arguments[0], /custom.kapot\.js/);
   await mkdir(path.join(dir, 'community')); await writeFile(path.join(dir, 'community/x.js'), quiz('community'));
   assert.deepEqual((await loadAll(dir)).map(p => p.id), ['x', 'community:x', 'custom:x']);
+});
+
+test('een fout track-id houdt de fragmenten van andere quizzen niet tegen', async t => {
+  const { mkdtemp, rm } = await import('node:fs/promises'), { tmpdir } = await import('node:os'), { resolveTracks } = await import('../server/media.js');
+  for (const id of ['abc', '123', 1.5, -5, 1e20, null]) { const q = structuredClone(Q('q-stofzuiger')); q.reveal.track = id; assert.throws(() => check({ ...content, questions: [q] }), /track-id/, String(id)); }
+  const dir = await mkdtemp(path.join(tmpdir(), 'plaat-')); t.after(() => rm(dir, { recursive: true, force: true })); t.mock.method(console, 'warn', () => {});
+  const vraag = ids => ids.map(track => ({ media: { track } })), ids = Array.from({ length: 150 }, (_, i) => i + 1); let keer = 0;
+  t.mock.method(globalThis, 'fetch', async url => { // zoals Apple: één ongeldig id en de hele portie geeft 400
+    keer++; const l = new URL(url).searchParams.get('id').split(',').map(Number); if (l.includes(13)) return new Response('{}', { status: 400 });
+    return Response.json({ results: l.filter(i => i !== 14).map(i => ({ trackId: i, previewUrl: 'x', artworkUrl100: 'x', artistName: 'A', trackName: 'T' })) });
+  });
+  const onbekend = new Set(), c = await resolveTracks(vraag(ids), path.join(dir, 'a.json'), onbekend);
+  assert.deepEqual(ids.filter(i => !c[i]), [13, 14]); assert.equal(onbekend.size, 0); assert.ok(keer < 20, keer + ' keer');
+  for (const antwoord of [async () => { throw new Error('geen internet'); }, async () => new Response('', { status: 403 })]) {
+    keer = 0; globalThis.fetch.mock.mockImplementation(async () => { keer++; return antwoord(); }); const o = new Set();
+    await resolveTracks(vraag(ids), path.join(dir, 'b.json'), o); assert.deepEqual([o.size, keer], [150, 2], 'niet nagekeken, en niet blijven proberen');
+  }
+});
+
+test('het id van een quiz komt uit de map en de bestandsnaam', () => {
+  assert.deepEqual(['content/custom/x.js', 'C:\\quiz\\content\\community\\x.js', '/a/content/packs/7-ruimte.js', '7-ruimte', 'custom:x', ''].map(packId), ['custom:x', 'community:x', '7-ruimte', '7-ruimte', 'custom:x', '']);
 });
 
 test('de controle vindt vergissingen in een quiz', () => {

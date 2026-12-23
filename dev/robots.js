@@ -50,8 +50,8 @@ function robot({ naam, kop, slim }) {
     if (!S || S.screen) return; // bij een pauze staat ook de robot stil
     if (S.phase === 'lobby') plan = inzet = sprak = null;
     if (S.auto && ['lobby', 'podium'].includes(S.phase) && !S.players.find(p => p.id === S.me)?.done) stuur({ t: 'klaar', on: true }); // zonder quizmaster: altijd klaar
-    const q = vragen.get(sleutel(S.q)); if (!q) return;
     if (S.phase === 'stake' && inzet !== S.qi) { inzet = S.qi; const n = kies([1, 3, 5]); setTimeout(() => stuur({ t: 'stake', value: n }), tussen(1500, 5000) * TEMPO); }
+    const q = vragen.get(sleutel(S.q)); if (!q) return;
     if (S.phase === 'open') {
       // drukken gaat laat: een mens moet ook een kans krijgen
       if (plan?.qi !== S.qi) { const [a, b] = q.type === 'buzzer' ? [.35, .85] : q.type === 'memory' ? [.2, .85] : [.2, .7]; plan = { qi: S.qi, over: q.seconds * 1000 * tussen(a, b) * TEMPO, goed: Math.random() < slim }; }

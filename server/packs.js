@@ -25,7 +25,10 @@ export function check(m) {
     if (!Object.hasOwn(EIS, q.type)) fout('onbekende soort ' + q.type);
     if (!q.prompt || !q.answerText || !(q.seconds > 0)) fout('prompt, answerText of seconds ontbreekt');
     const ok = EIS[q.type](q); if (ok !== true) fout('nodig: ' + ok);
-    for (const x of [q.media, q.reveal]) if (x?.tracks && !(x.each > 0)) fout('bij tracks hoort each');
+    for (const x of [q.media, q.reveal]) {
+      if (x?.tracks && !(x.each > 0)) fout('bij tracks hoort each');
+      for (const t of [x?.track, x?.art, ...(x?.tracks ?? [])]) if (t !== undefined && !(Number.isSafeInteger(t) && t > 0)) fout('track-id is geen getal: ' + t);
+    }
   }
 }
 
@@ -48,6 +51,9 @@ export async function loadPacks(dir, { voor = '', label = '' } = {}) {
   }
   return packs;
 }
+
+/** Het id van een quiz: de bestandsnaam, met de map ervoor als hij niet in packs staat. Een id mag ook, dat blijft zoals het is. */
+export const packId = bestand => { const [, map, naam] = bestand.replace(/\\/g, '/').match(/(?:([^/]*)\/)?([^/]*?)(?:\.js)?$/); return (['community', 'custom'].includes(map) ? map + ':' : '') + naam; };
 
 /** Alle quizzen bij elkaar. Het voorvoegsel houdt een kopie met dezelfde bestandsnaam uit elkaar, het label staat bij het kiezen onder de naam. */
 export async function loadAll(content) {

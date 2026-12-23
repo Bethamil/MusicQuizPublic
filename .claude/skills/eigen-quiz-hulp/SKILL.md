@@ -38,10 +38,10 @@ Draai na elke ronde en aan het eind:
 node dev/quiz.js check content/custom/<naam>.js
 ```
 
-Los elke FOUT op en leg een LET OP in gewone taal voor als het een keuze is.
+Los elke FOUT op en leg een LET OP in gewone taal voor als het een keuze is. Staat er "niet nagekeken", dan was Apple of YouTube niet bereikbaar: vervang niets en draai de controle later opnieuw.
 
 ## 4. Afronden
 
 - Vertel hoe de gebruiker hem speelt: `npm start` (opnieuw starten als het spel al draait) en de quiz kiezen in de wachtkamer. Hij staat onder "eigen quiz".
-- Noem de vragen die iemand nog moet horen of zien: fragmenten die het antwoord verklappen, clips met de titel in beeld, en het stopmoment bij Zing door. Dat kun jij niet beoordelen. Op `/host` springt de gebruiker via **Meer** naar een vraag.
+- Noem de vragen die iemand nog moet horen of zien: fragmenten die het antwoord verklappen, clips met de titel in beeld, en het stopmoment bij Zing door. Dat kun jij niet beoordelen. Met `npm run controle content/custom/<naam>.js` speelt de gebruiker elke vraag af en geeft een oordeel; het verslag kun je verwerken.
 - Git slaat `content/custom/` over. Wil de gebruiker de quiz delen, dan gaat hij naar `content/community/` en via een pull request. Doe dat alleen op verzoek, en wijs eerst op privégrappen en namen.

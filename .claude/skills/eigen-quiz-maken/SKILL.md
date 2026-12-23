@@ -42,7 +42,7 @@ Bestand: `content/custom/<thema>.js`, in kleine letters met streepjes. Bestaat d
 node dev/quiz.js check content/custom/<thema>.js
 ```
 
-Los elke FOUT op, en elke LET OP waar je geen goede reden voor hebt. Vergelijk de lijst met nummers met je plan. Loop daarna alle vragen langs alsof je het antwoord niet kent: is er één goed antwoord, en verklapt niets het?
+Los elke FOUT op, en elke LET OP waar je geen goede reden voor hebt. Staat er "niet nagekeken", dan was Apple of YouTube niet bereikbaar: vervang niets en draai de controle later opnieuw. Vergelijk de lijst met nummers met je plan. Loop daarna alle vragen langs alsof je het antwoord niet kent: is er één goed antwoord, en verklapt niets het?
 
 ## 6. Opleveren
 
@@ -50,6 +50,6 @@ Meld kort, zonder antwoorden:
 - naam, aantal vragen en welke spellen erin zitten;
 - hoe je hem speelt: `npm start` (opnieuw starten als het spel al draait) en de quiz kiezen in de wachtkamer, onder "eigen quiz";
 - dat alle antwoorden in het bestand staan en in de uitvoer van de controle, dus niet spieken;
-- wat niet beluisterd of bekeken is, met alleen de vraagnummers. Laat dat liefst doen door iemand die niet meespeelt.
+- wat niet beluisterd of bekeken is, met alleen de vraagnummers. Laat dat liefst doen door iemand die niet meespeelt, met `npm run controle content/custom/<thema>.js`.
 
 Commit niet: git slaat deze map bewust over.

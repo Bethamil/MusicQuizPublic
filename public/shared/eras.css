@@ -1,0 +1,56 @@
+/* Eén gezicht: zwart vinyl, goud, brede letters. De plaat is in elk decennium het middelpunt, alleen het materiaal verandert. De server stuurt welk decennium bij de vraag hoort; de klasse era-xx zet alles om.
+   Vaste regel: een knop is altijd een dekkend vlak (--vel) met inkt erop, nooit een kleur op dezelfde kleur. */
+@font-face{font-family:Anybody;src:url(/fonts/anybody/files/anybody-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:block}
+@font-face{font-family:Lilita;src:url(/fonts-vast/lilita-one/files/lilita-one-latin-400-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Abril;src:url(/fonts-vast/abril-fatface/files/abril-fatface-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Anton;src:url(/fonts-vast/anton/files/anton-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Stift;src:url(/fonts-vast/permanent-marker/files/permanent-marker-latin-400-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Oleo;src:url(/fonts-vast/oleo-script/files/oleo-script-latin-700-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Montserrat;src:url(/fonts/montserrat/files/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Unbounded;src:url(/fonts/unbounded/files/unbounded-latin-wght-normal.woff2) format('woff2');font-weight:200 900;font-display:block}
+@font-face{font-family:Shrikhand;src:url(/fonts-vast/shrikhand/files/shrikhand-latin-400-normal.woff2) format('woff2');font-display:block}
+
+:root,[class*=era-]{--druk:none}
+:root,.era-nu{--kop:Anybody,sans-serif;--br:92%;--stijl:normal;--kast:none;--spatie:-.01em;--lh:1;--maat:.7;
+ --bg:#0d0c11;--fg:#fff;--acc:#ffc531;--vel:#fff;--dof:#3a3742;--rond:6px;--rand:none;--snij:none;--inkeping:radial-gradient(circle at calc(100% + 5px) 50%,transparent 19px,#000 20px);
+ --a:#ff5a4d;--b:#ffc531;--c:#3ad0e6;--d:#a68bff}
+.era-50{--inkeping:none;--br:100%;--kop:Oleo,serif;--stijl:normal;--kast:none;--spatie:0;--lh:1.06;--maat:.7;--druk:.055em .055em 0 #cf3f31;
+ --bg:#0b363c;--fg:#fff3d9;--acc:#62d8c6;--vel:#fff3d9;--dof:#2c5d63;--rond:34px/50%;--rand:0 0 0 5px #0b363c,0 0 0 10px #e84a3b;--snij:none;
+ --a:#f0604e;--b:#f6b83c;--c:#62d8c6;--d:#f3a6a0}
+.era-60{--inkeping:none;--br:100%;--kop:Shrikhand,serif;--stijl:normal;--kast:none;--spatie:0;--lh:1;--maat:.68;
+ --bg:#230734;--fg:#ffedd0;--acc:#ff8a1e;--vel:#ffedd0;--dof:#54305f;--rond:46px;--rand:0 0 0 5px #230734,0 0 0 11px #ff4f8b;--snij:none;
+ --a:#ff8a1e;--b:#ffc93c;--c:#5fd0b5;--d:#ff7fb0}
+.era-70{--inkeping:none;--br:100%;--kop:Abril,serif;--stijl:normal;--kast:none;--spatie:-.01em;--lh:.98;--maat:.7;
+ --bg:#1c0e09;--fg:#fff3d6;--acc:#f6a90c;--vel:#fff3d6;--dof:#5b3a29;--rond:60px;--rand:0 0 0 5px #1c0e09,0 0 0 11px #ef7d0e,0 0 0 17px #c8401a;--snij:none;
+ --a:#f0642a;--b:#f6b10c;--c:#4fb3a2;--d:#d99a63}
+.era-80{--inkeping:none;--br:100%;--kop:Lilita,sans-serif;--stijl:normal;--kast:none;--spatie:.005em;--lh:1.02;--maat:.72;--druk:.03em .03em 0 #09061a,.06em .06em 0 #ed4a99,.09em .09em 0 #09061a;
+ --bg:#2a2260;--fg:#fff;--acc:#ff5fa8;--vel:#fff;--dof:#4d4391;--rond:12px;--rand:0 0 0 4px #09061a,9px 10px 0 4px #09061a;--snij:none;
+ --a:#ff5fa8;--b:#fbcd4d;--c:#4cc3c8;--d:#f3a14f}
+.era-90{--inkeping:none;--br:100%;--kop:Anton,sans-serif;--stijl:normal;--kast:uppercase;--spatie:0;--lh:1.02;--maat:.74;
+ --bg:#14150e;--fg:#f4f2e6;--acc:#d8ff2a;--vel:#f4f2e6;--dof:#45473a;--rond:0px;--rand:none;--snij:polygon(0% 0.0%,4% 6.4%,8% 2.0%,12% 1.5%,16% 5.1%,20% 3.7%,24% 2.3%,28% 5.3%,32% 5.3%,36% 3.8%,40% 4.8%,44% 4.5%,48% 5.7%,52% 1.7%,56% 2.6%,60% 5.0%,64% 4.9%,68% 0.4%,72% 4.8%,76% 3.3%,80% 6.5%,84% 5.7%,88% 0.9%,92% 3.6%,96% 6.5%,100% 4.8%,99.5% 12%,99.4% 28%,99.9% 44%,99.9% 60%,99.1% 76%,99.1% 92%,100% 98.9%,96% 95.3%,92% 94.1%,88% 95.1%,84% 96.0%,80% 95.1%,76% 99.6%,72% 96.9%,68% 98.1%,64% 99.1%,60% 93.4%,56% 94.9%,52% 96.9%,48% 96.6%,44% 96.0%,40% 94.4%,36% 99.4%,32% 93.4%,28% 95.6%,24% 95.4%,20% 97.7%,16% 99.5%,12% 96.6%,8% 94.2%,4% 95.8%,0% 95.0%,0.5% 88%,0.6% 72%,0.5% 56%,0.7% 40%,0.9% 24%,0.3% 8%);
+ --a:#d8ff2a;--b:#ff8f33;--c:#62d3ba;--d:#e3b4ff}
+.era-00{--inkeping:none;--br:100%;--kop:Stift,sans-serif;--stijl:normal;--kast:none;--spatie:-.01em;--lh:1.08;--maat:.72;
+ --bg:#100f13;--fg:#f8f5ee;--acc:#ff3b47;--vel:linear-gradient(90deg,#f8f5ee calc(100% - 28px),transparent 0),repeating-conic-gradient(#0b0a0d 0 25%,#f8f5ee 0 50%) 100% 0/28px 28px;--dof:#46424d;--rond:4px;--rand:none;--snij:none;
+ --a:#ff3b47;--b:#ffd138;--c:#5cc7f2;--d:#b6e05a}
+.era-10{--inkeping:none;--br:100%;--kop:Montserrat,sans-serif;--stijl:normal;--kast:none;--spatie:-.03em;--lh:1.04;--maat:.68;
+ --bg:#0c1622;--fg:#fff;--acc:#ffd93b;--vel:#fff;--dof:#34475e;--rond:30px;--rand:0 0 0 4px #0c1622,0 0 0 9px #2196ff;--snij:none;
+ --a:#ff5a62;--b:#ffd93b;--c:#4db4ff;--d:#3ddc78}
+.era-20{--inkeping:none;--br:100%;--kop:Unbounded,sans-serif;--stijl:normal;--kast:none;--spatie:-.03em;--lh:1.1;--maat:.62;
+ --bg:#0d0a1a;--fg:#fff;--acc:#ccadff;--vel:#fff;--dof:#454062;--rond:30px;--rand:0 0 0 4px #0d0a1a,0 0 0 8px #eef1ff,0 0 0 11px #8c97d6;--snij:none;
+ --a:#ff7a45;--b:#ff7cc4;--c:#7fb0ff;--d:#ccadff}
+/* volle kleurvlakken voor de schermen die ertussendoor komen */
+.pal-rood{--bg:#d81e3a;--bg2:#ff8a1e;--acc:#ffc531;--fg:#fff}
+.pal-blauw{--bg:#4a2be0;--bg2:#23b4e6;--acc:#ffc531;--fg:#fff}
+.pal-groen{--bg:#04705c;--bg2:#7fb51e;--acc:#ffc531;--fg:#fff}
+.pal-roze{--bg:#c81a78;--bg2:#ff7a3d;--acc:#ffc531;--fg:#fff}
+.pal-geel{--bg:#ffc531;--bg2:#ff7a2b;--acc:#ff5a4d;--fg:#0b0a0d}
+[class*=era-],[class*=pal-]{color:var(--fg)}
+
+.big{text-shadow:var(--druk);font-stretch:var(--br);font-family:var(--kop);font-weight:900;font-style:var(--stijl);text-transform:var(--kast);letter-spacing:var(--spatie);line-height:var(--lh);font-size-adjust:cap-height var(--maat)}
+/* het dekkende vlak onder elke knop en elk antwoord */
+.vlak{position:relative;isolation:isolate;background:none!important;color:var(--ink)}
+.vlak::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--vel);border-radius:var(--rond);clip-path:var(--snij);box-shadow:var(--rand);-webkit-mask:var(--inkeping);mask:var(--inkeping)}
+/* de letter van elk antwoord staat op een plaatje */
+.bol{border-radius:50%;flex:none;display:grid;place-items:center;color:var(--ink);background:radial-gradient(circle,var(--h) 0 41%,#0b0a0d 42% 45%,#2c2932 46% 48%,#0b0a0d 49% 53%,#2c2932 54% 56%,#0b0a0d 57%)}
+.vlak.goed,.vlak.gek,.vlak.acc{--vel:var(--acc)}
+.vlak.af{color:#fff}.vlak.af::before{background:var(--dof)}

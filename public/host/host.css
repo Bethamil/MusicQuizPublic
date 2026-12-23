@@ -1,0 +1,20 @@
+:root{--bg:#0d0c11;--fg:#fff}body{overflow:auto;font-size:17px;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation;cursor:pointer;border:0}
+#app{max-width:640px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 14px 230px;display:grid;gap:14px}
+h1{font-size:44px}h2{font-size:27px;line-height:1.05}
+.bar{display:flex;align-items:center;gap:12px;font-weight:700}.bar .t{margin-left:auto;font:900 26px/1 var(--kop);font-variant-numeric:tabular-nums}
+.kaart{background:#1f1d25;border-radius:20px;padding:18px;display:grid;gap:12px}.kaart.nu{background:#fff;color:var(--ink)}
+.antw{font-weight:700;background:var(--geel);color:var(--ink);padding:10px 14px;border-radius:12px;font-size:19px}.kaart p{line-height:1.45}
+.pakket button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 18px;border-radius:16px;background:#3a3743;color:#fff;font-size:18px;text-align:left}.pakket button.aan{background:var(--geel);color:var(--ink)}
+.rij3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rij3 button,.knopje{min-height:56px;border-radius:16px;background:#3a3743;color:#fff;font-weight:700;font-size:16px;padding:8px}.rij3 button.aan{background:var(--roze);color:var(--ink)}
+.sp{background:#1f1d25;border-radius:18px;overflow:hidden}.sp>button{width:100%;display:grid;grid-template-columns:52px 1fr auto auto;align-items:center;gap:12px;background:none;color:#fff;text-align:left;padding:10px 14px;min-height:70px}
+.sp .plaat{width:52px}.sp b{display:block;font-size:18px}.sp small{font-size:15px;opacity:.85;display:block;overflow-wrap:anywhere}.sp .pt{font:900 26px/1 var(--kop);min-width:34px;text-align:right}.sp.off{opacity:.55}
+.oor{font:900 18px/1 var(--kop);padding:8px 10px;border-radius:10px;background:#3a3743}.oor.ok{background:var(--munt);color:var(--ink)}.oor.nee{background:var(--rood);color:#fff}
+.acties{display:grid;gap:10px;padding:4px 14px 14px}.acties>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.acties button{min-height:52px;border-radius:14px;background:#3a3743;color:#fff;font-weight:700}
+.acties .g{background:var(--munt);color:var(--ink)}.acties .r{background:var(--rood)}.acties .kies{outline:4px solid #fff;outline-offset:-4px}
+#voet{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:var(--ink);box-shadow:0 -1px 0 #3a3743;display:grid;gap:10px;justify-items:center}#voet>*{width:100%;max-width:612px}
+.door{min-height:76px;border-radius:22px;background:var(--geel);color:var(--ink);font:900 26px/1.05 var(--kop);padding:8px 16px}.door:active,.rij3 button:active{transform:scale(.97)}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:10px}.twee button{min-height:76px;border-radius:22px;font:900 28px/1 var(--kop)}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}details ol{padding:0;list-style:none;display:grid;gap:8px}details li button{width:100%;text-align:left;padding:12px 14px;min-height:48px;border-radius:12px;background:#3a3743;color:#fff}
+input{width:100%;min-height:60px;border:0;border-radius:16px;padding:0 18px;font-size:20px;background:#fff;color:var(--ink)}form{display:grid;gap:14px;margin-top:8vh}.fout{color:var(--roze);font-weight:700;min-height:1.4em}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid var(--lucht);outline-offset:2px}
+#offline{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:var(--rood);padding:10px 18px;border-radius:99px;font-weight:700;white-space:nowrap}

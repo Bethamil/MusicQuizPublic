@@ -1,0 +1,31 @@
+{
+  "name": "plaat-voor-je-kop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kerst-muziekquiz: tv-scherm, telefoons en quizmaster-afstandsbediening",
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "node dev/start-demo.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/abril-fatface": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/oleo-script": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/shrikhand": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "gsap": "^3.15.1",
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.4"
+  }
+}

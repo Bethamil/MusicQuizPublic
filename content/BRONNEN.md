@@ -1,0 +1,175 @@
+# Bronnen bij de vragenpakketten
+
+Nagezocht op 22 december 2026: antwoord, jaartallen en achtergrondverhaal. De acht liedteksten van Zing door komen van lrclib.net.
+
+## 1-vinyl
+
+- `1-takeonme`: https://en.wikipedia.org/wiki/Take_On_Me , https://en.wikipedia.org/wiki/1986_MTV_Video_Music_Awards
+- `1-sonne`: https://en.wikipedia.org/wiki/Sonne_(Rammstein_song) , https://nl.wikipedia.org/wiki/Sonne_(Rammstein)
+- `1-sledgehammer`: https://en.wikipedia.org/wiki/Sledgehammer_(Peter_Gabriel_song) , https://en.wikipedia.org/wiki/1987_MTV_Video_Music_Awards
+- `1-radarlove`: https://en.wikipedia.org/wiki/Radar_Love , https://nl.wikipedia.org/wiki/Radar_Love , https://en.wikipedia.org/wiki/Golden_Earring
+- `1-intheend`: https://en.wikipedia.org/wiki/In_the_End , https://www.musicradar.com/artists/how-linkin-park-created-their-biggest-song-that-has-now-racked-up-billions-of-streams
+- `1-dancingqueen`: https://en.wikipedia.org/wiki/Dancing_Queen
+- `1-eyeofthetiger`: https://en.wikipedia.org/wiki/Eye_of_the_Tiger
+- `1-sevennation`: https://en.wikipedia.org/wiki/Seven_Nation_Army
+- `1-venus`: https://en.wikipedia.org/wiki/Venus_(Shocking_Blue_song) , https://nl.wikipedia.org/wiki/Venus_(Shocking_Blue) , https://en.wikipedia.org/wiki/Bananarama
+- `1-isditalles`: https://nl.wikipedia.org/wiki/Is_dit_alles , https://nl.wikipedia.org/wiki/Doris_Day_en_andere_Stukken , https://nl.wikipedia.org/wiki/Doe_Maar
+- `1-maasenwaal`: https://nl.wikipedia.org/wiki/Het_Land_van_Maas_en_Waal , https://nl.wikipedia.org/wiki/Lennaert_Nijgh , https://nl.wikipedia.org/wiki/Boudewijn_de_Groot , https://nporadio5.nl/nieuws/5759/50-jaar-geleden-op-1-het-land-van-maas-en-waal
+- `1-icequeen`: https://nl.wikipedia.org/wiki/Ice_Queen , https://en.wikipedia.org/wiki/Mother_Earth_(Within_Temptation_album) , https://en.wikipedia.org/wiki/Ice_Queen_(song)
+- `1-eennacht`: https://nl.wikipedia.org/wiki/Het_is_een_nacht..._(Levensecht) , https://nl.wikipedia.org/wiki/Guus_Meeuwis
+- `1-j1975`: https://en.wikipedia.org/wiki/Bohemian_Rhapsody , https://en.wikipedia.org/wiki/SOS_(ABBA_song) , https://en.wikipedia.org/wiki/Jive_Talkin'
+- `1-j1999`: https://en.wikipedia.org/wiki/Livin'_la_Vida_Loca , https://en.wikipedia.org/wiki/I_Want_It_That_Way , https://en.wikipedia.org/wiki/Scar_Tissue
+- `1-j1965`: https://en.wikipedia.org/wiki/(I_Can't_Get_No)_Satisfaction , https://en.wikipedia.org/wiki/Help!_(song) , https://en.wikipedia.org/wiki/Mr._Tambourine_Man
+- `1-v1`: https://en.wikipedia.org/wiki/Johnny_B._Goode , https://en.wikipedia.org/wiki/The_House_of_the_Rising_Sun , https://en.wikipedia.org/wiki/Stayin'_Alive , https://en.wikipedia.org/wiki/Livin'_on_a_Prayer , https://en.wikipedia.org/wiki/Voyager_Golden_Record
+- `1-v2`: https://en.wikipedia.org/wiki/Wannabe , https://en.wikipedia.org/wiki/Crazy_in_Love , https://en.wikipedia.org/wiki/Rolling_in_the_Deep , https://en.wikipedia.org/wiki/Blinding_Lights
+- `1-rumours`: https://en.wikipedia.org/wiki/Rumours_(album) , https://en.wikipedia.org/wiki/Go_Your_Own_Way
+- `1-americanidiot`: https://en.wikipedia.org/wiki/American_Idiot , https://en.wikipedia.org/wiki/American_Idiot_(musical)
+- `1-tina`: https://en.wikipedia.org/wiki/Tina_Turner , https://en.wikipedia.org/wiki/The_Best_(song) , https://en.wikipedia.org/wiki/Mad_Max_Beyond_Thunderdome
+- `1-hazes`: https://nl.wikipedia.org/wiki/Andr%C3%A9_Hazes , https://nl.wikipedia.org/wiki/'n_Beetje_Verliefd
+- `1-metallica`: https://en.wikipedia.org/wiki/Metallica , https://en.wikipedia.org/wiki/S%26M_(album) , https://en.wikipedia.org/wiki/Enter_Sandman
+- `1-alwayslove`: https://en.wikipedia.org/wiki/I_Will_Always_Love_You , https://en.wikipedia.org/wiki/Porter_Wagoner
+- `1-hurt`: https://en.wikipedia.org/wiki/Hurt_(Nine_Inch_Nails_song)
+- `1-taintedlove`: https://en.wikipedia.org/wiki/Tainted_Love , https://en.wikipedia.org/wiki/Gloria_Jones
+- `1-smoothcriminal`: https://en.wikipedia.org/wiki/Smooth_Criminal
+- `1-breakfastclub`: https://en.wikipedia.org/wiki/Don't_You_(Forget_About_Me) , https://www.yahoo.com/entertainment/music/articles/1985-rock-song-written-breakfast-093000643.html
+- `1-reservoirdogs`: https://en.wikipedia.org/wiki/Stuck_in_the_Middle_with_You , https://en.wikipedia.org/wiki/Stealers_Wheel_(album) , https://en.wikipedia.org/wiki/Reservoir_Dogs
+- `1-kissfromarose`: https://en.wikipedia.org/wiki/Kiss_from_a_Rose , https://en.wikipedia.org/wiki/Batman_Forever , https://www.ks95.com/seal-pays-tribute-to-batman-forever-director-joel-schumacher-who-made-kiss-from-a-rose-a-hit/ , https://comicbook.com/movies/news/seal-reflects-on-how-joel-schumacher-saved-his-career-with-batman-forever/
+- `1-riskybusiness`: https://en.wikipedia.org/wiki/Old_Time_Rock_and_Roll , https://en.wikipedia.org/wiki/Stranger_in_Town_(album) , https://en.wikipedia.org/wiki/Risky_Business , https://www.yahoo.com/entertainment/movies/articles/tom-cruise-admits-most-famous-133251696.html
+- `1-lastchristmas`: https://en.wikipedia.org/wiki/Last_Christmas , https://en.wikipedia.org/wiki/Do_They_Know_It's_Christmas%3F , https://www.officialcharts.com/songs/wham-last-christmas/
+- `1-fairytale`: https://en.wikipedia.org/wiki/Fairytale_of_New_York
+- `1-mariah`: https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You
+- `1-flappie`: https://nl.wikipedia.org/wiki/Flappie , https://www.nporadio2.nl/nieuws/top2000/a76da058-762b-481e-b0c5-24cedb7450f0/flappie-van-obscuur-cabaretlied-tot-nederlandse-kerstklassieker , https://renevanmaarsseveen.nl/8161/alles-over-flappie
+- `1-slipknot`: https://en.wikipedia.org/wiki/Slipknot_(band) , https://en.wikipedia.org/wiki/List_of_Slipknot_band_members , https://en.wikipedia.org/wiki/Disasterpieces , https://en.wikipedia.org/wiki/Duality_(song)
+- `1-arcade`: https://en.wikipedia.org/wiki/Arcade_(song) , https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2019 , https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2021
+- `1-beatit`: https://en.wikipedia.org/wiki/Beat_It , https://en.wikipedia.org/wiki/Eddie_Van_Halen
+- `1-brightside`: https://www.rollingstone.com/music/music-features/killers-brandon-flowers-talks-writing-mr-brightside-730129/ , https://en.wikipedia.org/wiki/Mr._Brightside
+- `1-hetdorp`: https://www.omroepbrabant.nl/nieuws/4729880/friso-schreef-het-beroemde-nummer-het-dorp-mensen-zaten-te-huilen , https://nos.nl/l/2450154
+
+## 2-cassette
+
+- `2-weapon`: https://en.wikipedia.org/wiki/Weapon_of_Choice_(song) , https://en.wikipedia.org/wiki/Christopher_Walken , https://nl.wikipedia.org/wiki/Christopher_Walken
+- `2-novemberrain`: https://en.wikipedia.org/wiki/November_Rain , https://en.wikipedia.org/wiki/Stephanie_Seymour
+- `2-moneyfornothing`: https://en.wikipedia.org/wiki/Money_for_Nothing_(song)
+- `2-rhythm`: https://en.wikipedia.org/wiki/The_Rhythm_of_the_Night , https://en.wikipedia.org/wiki/Olga_Souza
+- `2-daddycool`: https://en.wikipedia.org/wiki/Daddy_Cool_(Boney_M._song) , https://en.wikipedia.org/wiki/Bobby_Farrell
+- `2-bringme`: https://en.wikipedia.org/wiki/Bring_Me_to_Life
+- `2-smokewater`: https://en.wikipedia.org/wiki/Smoke_on_the_Water
+- `2-nolimit`: https://en.wikipedia.org/wiki/No_Limit_(2_Unlimited_song)
+- `2-paloma`: https://en.wikipedia.org/wiki/Paloma_Blanca , https://en.wikipedia.org/wiki/George_Baker_(Dutch_singer) , https://en.wikipedia.org/wiki/Little_Green_Bag , https://nl.wikipedia.org/wiki/Little_Green_Bag
+- `2-zoutelande`: https://nl.wikipedia.org/wiki/Zoutelande_(BL%C3%98F)
+- `2-hocuspocus`: https://en.wikipedia.org/wiki/Hocus_Pocus_(song) , https://en.wikipedia.org/wiki/Thijs_van_Leer , https://nl.wikipedia.org/wiki/Hocus_Pocus_(Focus)
+- `2-zonnestralen`: https://nl.wikipedia.org/wiki/Het_regent_zonnestralen , https://playitonce.com/muziek/verhalen/acda-munnik-herman/ , https://doopsgezindutrecht.nl/achtergrond/40-dagentijd-acda-en-de-munnik-het-regent-zonnestralen/
+- `2-calm`: https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2014 , https://en.wikipedia.org/wiki/Calm_After_the_Storm , https://en.wikipedia.org/wiki/The_Common_Linnets
+- `2-j1984`: https://en.wikipedia.org/wiki/Wake_Me_Up_Before_You_Go-Go , https://en.wikipedia.org/wiki/Two_Tribes , https://en.wikipedia.org/wiki/Big_in_Japan_(Alphaville_song) , https://nl.wikipedia.org/wiki/Big_in_Japan
+- `2-j2001`: https://en.wikipedia.org/wiki/Can't_Get_You_Out_of_My_Head , https://en.wikipedia.org/wiki/Clint_Eastwood_(song) , https://en.wikipedia.org/wiki/Fallin'_(Alicia_Keys_song)
+- `2-j1967`: https://en.wikipedia.org/wiki/A_Whiter_Shade_of_Pale , https://en.wikipedia.org/wiki/Light_My_Fire , https://en.wikipedia.org/wiki/San_Francisco_(Be_Sure_to_Wear_Flowers_in_Your_Hair)
+- `2-v1`: https://en.wikipedia.org/wiki/Jailhouse_Rock_(song) , https://en.wikipedia.org/wiki/Good_Vibrations , https://en.wikipedia.org/wiki/Y.M.C.A._(song) , https://en.wikipedia.org/wiki/Like_a_Prayer_(song)
+- `2-v2`: https://en.wikipedia.org/wiki/Wonderwall_(song) , https://en.wikipedia.org/wiki/Hips_Don't_Lie , https://en.wikipedia.org/wiki/Happy_(Pharrell_Williams_song) , https://en.wikipedia.org/wiki/As_It_Was
+- `2-darkside`: https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon , https://ultimateclassicrock.com/dark-side-moon-billboard-milestone/
+- `2-fatoftheland`: https://en.wikipedia.org/wiki/The_Fat_of_the_Land , https://en.wikipedia.org/wiki/List_of_Billboard_200_number-one_albums_of_1997 , https://www.classicrockhistory.com/complete-list-of-the-prodigy-albums-and-songs/
+- `2-elton`: https://en.wikipedia.org/wiki/Elton_John , https://en.wikipedia.org/wiki/Watford_F.C. , https://en.wikipedia.org/wiki/I'm_Still_Standing , https://www.smoothradio.com/artists/elton-john/watford-fc-owner-fa-cup/
+- `2-brood`: https://en.wikipedia.org/wiki/Herman_Brood , https://nl.wikipedia.org/wiki/Herman_Brood , https://en.wikipedia.org/wiki/Cuby_and_the_Blizzards , https://www.top40.nl/top40-artiesten/herman-brood
+- `2-korn`: https://en.wikipedia.org/wiki/Korn , https://en.wikipedia.org/wiki/Jonathan_Davis , https://en.wikipedia.org/wiki/Freak_on_a_Leash
+- `2-redredwine`: https://en.wikipedia.org/wiki/Red_Red_Wine , https://www.songfacts.com/facts/ub40/red-red-wine
+- `2-madworld`: https://en.wikipedia.org/wiki/Mad_World
+- `2-loverocknroll`: https://en.wikipedia.org/wiki/I_Love_Rock_'n'_Roll
+- `2-bluemonday`: https://en.wikipedia.org/wiki/Blue_Monday_(New_Order_song) , https://en.wikipedia.org/wiki/Orgy_(band) , https://en.wikipedia.org/wiki/New_Order_(band) , https://rockdocumented.com/on-this-day/orgy-released-the-single-blue-monday-1998-12-14/
+- `2-topgun`: https://en.wikipedia.org/wiki/Danger_Zone_(Kenny_Loggins_song)
+- `2-trainspotting`: https://en.wikipedia.org/wiki/Lust_for_Life_(Iggy_Pop_song) , https://en.wikipedia.org/wiki/Lust_for_Life_(Iggy_Pop_album) , https://en.wikipedia.org/wiki/Trainspotting_(film)
+- `2-ghost`: https://en.wikipedia.org/wiki/Unchained_Melody , https://en.wikipedia.org/wiki/Ghost_(1990_film)
+- `2-pulpfiction`: https://en.wikipedia.org/wiki/Misirlou , https://en.wikipedia.org/wiki/Dick_Dale
+- `2-drivinghome`: https://en.wikipedia.org/wiki/Driving_Home_for_Christmas
+- `2-whitechristmas`: https://en.wikipedia.org/wiki/White_Christmas_(song) , https://www.guinnessworldrecords.com/world-records/best-selling-single
+- `2-slade`: https://en.wikipedia.org/wiki/Merry_Xmas_Everybody
+- `2-eenzamekerst`: https://nl.wikipedia.org/wiki/Eenzame_kerst_(single) , https://apoplife.nl/andre-hazes-beleeft-een-eenzame-kerst/
+- `2-freddie`: https://en.wikipedia.org/wiki/Freddie_Mercury , https://en.wikipedia.org/wiki/Don't_Stop_Me_Now , https://en.wikipedia.org/wiki/George_Michael , https://en.wikipedia.org/wiki/Sting_(musician) , https://en.wikipedia.org/wiki/David_Bowie
+- `2-paranoid`: https://en.wikipedia.org/wiki/Black_Sabbath , https://en.wikipedia.org/wiki/Paranoid_(Black_Sabbath_song) , https://en.wikipedia.org/wiki/Back_to_the_Beginning , https://en.wikipedia.org/wiki/Iron_Maiden , https://en.wikipedia.org/wiki/Motörhead , https://en.wikipedia.org/wiki/Def_Leppard
+- `2-dingadong`: https://en.wikipedia.org/wiki/Ding-a-dong , https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1975 , https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners
+- `2-boulevard`: https://www.grammy.com/awards/48th-annual-grammy-awards
+- `2-overdemuur`: https://dutchsongs.overtuin.net/translation-80-klein-orkest-muur.html
+
+## 3-cd
+
+- `3-virtualinsanity`: https://en.wikipedia.org/wiki/Virtual_Insanity
+- `3-learntofly`: https://en.wikipedia.org/wiki/Learn_to_Fly
+- `3-wuthering`: https://en.wikipedia.org/wiki/Wuthering_Heights_(song)
+- `3-weekend`: https://nos.nl/l/2625772 , https://www.vrt.be/vrtnws/nl/2026/08/06/jerney-kaagman-earth-and-fire-overleden/ , https://nl.wikipedia.org/wiki/Weekend_(Earth_&_Fire) , https://www.earthandfire.nl/discografie/singles-officieel/weekend-answer-me/
+- `3-rollin`: https://en.wikipedia.org/wiki/Rollin'_(Limp_Bizkit_song) , https://www.songfacts.com/facts/limp-bizkit/rollin-air-raid-vehicle , https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_2000s
+- `3-survive`: https://en.wikipedia.org/wiki/I_Will_Survive
+- `3-jump`: https://en.wikipedia.org/wiki/Jump_(Van_Halen_song) , https://en.wikipedia.org/wiki/1984_(Van_Halen_album)
+- `3-song2`: https://en.wikipedia.org/wiki/Song_2 , https://www.songfacts.com/facts/blur/song-2
+- `3-belgie`: https://nl.wikipedia.org/wiki/Belgi%C3%AB_(Is_er_leven_op_Pluto...%3F) , https://nl.wikipedia.org/wiki/Het_Goede_Doel , https://en.wikipedia.org/wiki/Pluto
+- `3-oceaan`: https://nl.wikipedia.org/wiki/Oceaan_(Racoon) , https://en.wikipedia.org/wiki/Racoon_(band) , https://nl.wikipedia.org/wiki/Racoon , https://www.bnnvara.nl/varagids/artikelen/reconstructie-racoon-oceaan-alles-is-familie
+- `3-kronenburg`: https://nl.wikipedia.org/wiki/Kronenburg_Park , https://en.wikipedia.org/wiki/Frank_Boeijen , https://www.top40.nl/frank-boeijen-groep/frank-boeijen-groep-kronenburg-park-ga-die-wereld-uit-9366
+- `3-duurttelang`: https://nl.wikipedia.org/wiki/Duurt_te_lang , https://nl.wikipedia.org/wiki/Davina_Michelle
+- `3-mississippi`: https://nl.wikipedia.org/wiki/Mississippi_(Pussycat) , https://en.wikipedia.org/wiki/Toni_Will%C3%A9 , https://en.wikipedia.org/wiki/Pussycat_(band)
+- `3-j1980`: https://en.wikipedia.org/wiki/Call_Me_(Blondie_song) , https://en.wikipedia.org/wiki/Another_One_Bites_the_Dust , https://en.wikipedia.org/wiki/Ashes_to_Ashes_(David_Bowie_song)
+- `3-j2007`: https://en.wikipedia.org/wiki/Umbrella_(song) , https://en.wikipedia.org/wiki/Grace_Kelly_(song) , https://en.wikipedia.org/wiki/What_I've_Done
+- `3-j1995`: https://en.wikipedia.org/wiki/Gangsta's_Paradise , https://en.wikipedia.org/wiki/You_Oughta_Know , https://en.wikipedia.org/wiki/Back_for_Good_(song)
+- `3-v1`: https://en.wikipedia.org/wiki/Blue_Suede_Shoes , https://en.wikipedia.org/wiki/I_Want_to_Hold_Your_Hand , https://en.wikipedia.org/wiki/Le_Freak , https://en.wikipedia.org/wiki/The_Power_of_Love_(Huey_Lewis_and_the_News_song)
+- `3-v2`: https://en.wikipedia.org/wiki/Black_Hole_Sun , https://en.wikipedia.org/wiki/Hey_Ya! , https://en.wikipedia.org/wiki/Poker_Face_(song) , https://en.wikipedia.org/wiki/Shape_of_You
+- `3-batoutofhell`: https://en.wikipedia.org/wiki/Bat_Out_of_Hell , https://top40.nl/meat-loaf/meat-loaf-paradise-by-the-dashboard-light-6384
+- `3-backtoblack`: https://en.wikipedia.org/wiki/Back_to_Black , https://en.wikipedia.org/wiki/Rehab_(Amy_Winehouse_song)
+- `3-cher`: https://en.wikipedia.org/wiki/Cher , https://en.wikipedia.org/wiki/Sonny_Bono , https://en.wikipedia.org/wiki/Moonstruck , https://en.wikipedia.org/wiki/Believe_(Cher_song)
+- `3-tiesto`: https://en.wikipedia.org/wiki/Ti%C3%ABsto , https://en.wikipedia.org/wiki/Adagio_for_Strings_(Ti%C3%ABsto_song)
+- `3-rhcp`: https://en.wikipedia.org/wiki/Red_Hot_Chili_Peppers , https://en.wikipedia.org/wiki/Flea_(musician) , https://en.wikipedia.org/wiki/Under_the_Bridge
+- `3-manwhosold`: https://en.wikipedia.org/wiki/The_Man_Who_Sold_the_World_(song)
+- `3-sheriff`: https://en.wikipedia.org/wiki/I_Shot_the_Sheriff , https://www.history.com/this-day-in-history/september-14/a-song-about-crime-hits-the-charts , https://en.wikipedia.org/wiki/Bob_Marley , https://en.wikipedia.org/wiki/Burnin'_(Bob_Marley_and_the_Wailers_album)
+- `3-confusion`: https://en.wikipedia.org/wiki/Land_of_Confusion , https://en.wikipedia.org/wiki/Ten_Thousand_Fists
+- `3-respect`: https://en.wikipedia.org/wiki/Respect_(song)
+- `3-cityofangels`: https://en.wikipedia.org/wiki/Iris_(song) , https://en.wikipedia.org/wiki/City_of_Angels_(film)
+- `3-fightclub`: https://en.wikipedia.org/wiki/Fight_Club , https://en.wikipedia.org/wiki/Where_Is_My_Mind%3F
+- `3-officer`: https://en.wikipedia.org/wiki/Up_Where_We_Belong , https://en.wikipedia.org/wiki/Jennifer_Warnes
+- `3-sopranos`: https://en.wikipedia.org/wiki/Woke_Up_This_Morning , https://en.wikipedia.org/wiki/Alabama_3 , https://en.wikipedia.org/wiki/The_Sopranos
+- `3-happyxmas`: https://en.wikipedia.org/wiki/Happy_Xmas_(War_Is_Over)
+- `3-stillenacht`: https://en.wikipedia.org/wiki/Silent_Night
+- `3-brendalee`: https://en.wikipedia.org/wiki/Rockin'_Around_the_Christmas_Tree
+- `3-darkness`: https://en.wikipedia.org/wiki/Christmas_Time_(Don't_Let_the_Bells_End)
+- `3-panama`: https://en.wikipedia.org/wiki/Eddie_Van_Halen , https://en.wikipedia.org/wiki/1984_(Van_Halen_album)
+- `3-paintitblack`: https://en.wikipedia.org/wiki/Paint_It_Black
+- `3-manicmonday`: https://en.wikipedia.org/wiki/Manic_Monday
+- `3-mammamia`: https://www.hotpress.com/culture/day-1976-mamma-mia-knocks-bohemian-rhapsody-off-top-charts-22765873
+- `3-bangerhart`: https://www.nhnieuws.nl/nieuws/346739/van-malle-babbe-tot-banger-hart-hoe-rob-de-nijs-de-harten-veroverde , https://nos.nl/l/2433683
+
+## 4-mp3
+
+- `4-okgo`: https://en.wikipedia.org/wiki/Here_It_Goes_Again
+- `4-bittersweet`: https://en.wikipedia.org/wiki/Bitter_Sweet_Symphony
+- `4-amadeus`: https://en.wikipedia.org/wiki/Rock_Me_Amadeus , https://en.wikipedia.org/wiki/Falco_(musician) , https://www.falco.at/?page_id=262
+- `4-africa`: https://en.wikipedia.org/wiki/Africa_(song)
+- `4-lastresort`: https://en.wikipedia.org/wiki/Last_Resort_(song) , https://en.wikipedia.org/wiki/Papa_Roach
+- `4-greatestlover`: https://nl.wikipedia.org/wiki/You're_the_greatest_lover , https://en.wikipedia.org/wiki/You're_the_Greatest_Lover , https://nl.wikipedia.org/wiki/Luv'
+- `4-thunderstruck`: https://www.songfacts.com/facts/ac-dc/thunderstruck , https://www.guitarworld.com/news/acdcs-iconic-thunderstruck-originated-as-one-of-angus-youngs-acoustic-guitar-warmup-licks , https://en.wikipedia.org/wiki/Thunderstruck_(song)
+- `4-onemoretime`: https://en.wikipedia.org/wiki/One_More_Time_(Daft_Punk_song) , https://en.wikipedia.org/wiki/Romanthony , https://en.wikipedia.org/wiki/Interstella_5555%3A_The_5tory_of_the_5ecret_5tar_5ystem
+- `4-shaffy`: https://nl.wikipedia.org/wiki/Zing,_vecht,_huil,_bid,_lach,_werk_en_bewonder , http://www.shaffy.nl/discografie.html , https://www.nldiscografie.nl/ramses-shaffy , https://www.ultratop.be/nl/song/1c121/Ramses-Shaffy-Zing,-vecht,-huil,-bid,-lach,-werk-en-bewonder
+- `4-opfietse`: https://nl.wikipedia.org/wiki/Op_fietse , https://nl.wikipedia.org/wiki/Skik , https://nl.wikipedia.org/wiki/Dani%C3%ABl_Lohues
+- `4-dediepte`: https://nl.wikipedia.org/wiki/De_diepte , https://en.wikipedia.org/wiki/De_diepte , https://nl.wikipedia.org/wiki/Nederland_op_het_Eurovisiesongfestival
+- `4-mabelleamie`: https://nl.wikipedia.org/wiki/Tee_Set , https://en.wikipedia.org/wiki/Ma_Belle_Amie , https://en.wikipedia.org/wiki/Venus_(Shocking_Blue_song)
+- `4-watskeburt`: https://nl.wikipedia.org/wiki/Watskeburt%3F! , https://nl.wikipedia.org/wiki/De_Jeugd_van_Tegenwoordig_(rapgroep) , https://nl.wikipedia.org/wiki/Lange_Frans_(rapper) , http://dutchcharts.nl/showitem.asp?interpret=De+Jeugd+Van+Tegenwoordig&titel=Watskeburt?!&cat=s
+- `4-j1979`: https://en.wikipedia.org/wiki/My_Sharona , https://en.wikipedia.org/wiki/Message_in_a_Bottle_(The_Police_song) , https://en.wikipedia.org/wiki/Don't_Stop_'Til_You_Get_Enough , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22The%20Knack%22%20AND%20releasegroup%3A%22My%20Sharona%22%20AND%20primarytype%3Asingle , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22The%20Police%22%20AND%20releasegroup%3A%22Message%20in%20a%20Bottle%22%20AND%20primarytype%3Asingle , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22Michael%20Jackson%22%20AND%20releasegroup%3A%22Don't%20Stop%20'Til%20You%20Get%20Enough%22%20AND%20primarytype%3Asingle
+- `4-j1987`: https://en.wikipedia.org/wiki/Never_Gonna_Give_You_Up , https://en.wikipedia.org/wiki/I_Wanna_Dance_with_Somebody_(Who_Loves_Me) , https://en.wikipedia.org/wiki/With_or_Without_You , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22Whitney%20Houston%22%20AND%20releasegroup%3A%22I%20Wanna%20Dance%20with%20Somebody%22%20AND%20primarytype%3Asingle
+- `4-j2011`: https://en.wikipedia.org/wiki/Someone_like_You_(Adele_song) , https://en.wikipedia.org/wiki/Party_Rock_Anthem , https://en.wikipedia.org/wiki/Somebody_That_I_Used_to_Know , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22LMFAO%22%20AND%20releasegroup%3A%22Party%20Rock%20Anthem%22%20AND%20primarytype%3Asingle , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22Gotye%22%20AND%20releasegroup%3A%22Somebody%20That%20I%20Used%20to%20Know%22%20AND%20primarytype%3Asingle
+- `4-v1`: https://en.wikipedia.org/wiki/Rock_Around_the_Clock , https://en.wikipedia.org/wiki/Oh,_Pretty_Woman , https://en.wikipedia.org/wiki/Waterloo_(ABBA_song) , https://en.wikipedia.org/wiki/Don't_Worry,_Be_Happy , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22ABBA%22%20AND%20releasegroup%3A%22Waterloo%22%20AND%20primarytype%3Asingle , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22Bill%20Haley%22%20AND%20releasegroup%3A%22Rock%20Around%20the%20Clock%22%20AND%20primarytype%3Asingle
+- `4-v2`: https://en.wikipedia.org/wiki/Everybody_(Backstreet's_Back) , https://en.wikipedia.org/wiki/Murder_on_the_Dancefloor , https://en.wikipedia.org/wiki/I_Gotta_Feeling , https://en.wikipedia.org/wiki/Dance_Monkey , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22Backstreet%20Boys%22%20AND%20releasegroup%3A%22Everybody%20(Backstreet's%20Back)%22%20AND%20primarytype%3Asingle , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22Sophie%20Ellis-Bextor%22%20AND%20releasegroup%3A%22Murder%20on%20the%20Dancefloor%22%20AND%20primarytype%3Asingle , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22The%20Black%20Eyed%20Peas%22%20AND%20releasegroup%3A%22I%20Gotta%20Feeling%22%20AND%20primarytype%3Asingle , https://musicbrainz.org/ws/2/release-group?fmt=json&limit=15&query=artist%3A%22Tones%20and%20I%22%20AND%20releasegroup%3A%22Dance%20Monkey%22%20AND%20primarytype%3Asingle
+- `4-abbeyroad`: https://en.wikipedia.org/wiki/Abbey_Road
+- `4-enema`: https://en.wikipedia.org/wiki/Enema_of_the_State , https://en.wikipedia.org/wiki/Janine_Lindemulder , https://en.wikipedia.org/wiki/All_the_Small_Things
+- `4-madonna`: https://en.wikipedia.org/wiki/Madonna , https://en.wikipedia.org/wiki/Into_the_Groove , https://en.wikipedia.org/wiki/Material_Girl , https://en.wikipedia.org/wiki/Blond_Ambition_World_Tour
+- `4-denijs`: https://nl.wikipedia.org/wiki/Rob_de_Nijs , https://nl.wikipedia.org/wiki/Malle_Babbe_(Nijgh) , https://nl.wikipedia.org/wiki/Ritme_van_de_regen , https://nl.wikipedia.org/wiki/In_de_uren_van_de_middag , https://nl.wikipedia.org/wiki/Kunt_u_mij_de_weg_naar_Hamelen_vertellen,_mijnheer%3F
+- `4-maiden`: https://en.wikipedia.org/wiki/Iron_Maiden , https://en.wikipedia.org/wiki/Bruce_Dickinson , https://en.wikipedia.org/wiki/Eddie_(Iron_Maiden) , https://en.wikipedia.org/wiki/Run_to_the_Hills , https://www.songfacts.com/facts/iron-maiden/the-number-of-the-beast
+- `4-hallelujah`: https://en.wikipedia.org/wiki/Hallelujah_(Leonard_Cohen_song) , https://en.wikipedia.org/wiki/Various_Positions
+- `4-silence`: https://en.wikipedia.org/wiki/The_Sound_of_Silence , https://en.wikipedia.org/wiki/Wednesday_Morning,_3_A.M. , https://ultimateclassicrock.com/simon-and-garfunkel-debut-album/
+- `4-withoutyou`: https://en.wikipedia.org/wiki/Without_You_(Badfinger_song) , https://nl.wikipedia.org/wiki/Without_You_(Badfinger) , https://en.wikipedia.org/wiki/Without_You_(Mariah_Carey_song) , https://en.wikipedia.org/wiki/Badfinger
+- `4-blackmagic`: https://en.wikipedia.org/wiki/Black_Magic_Woman , https://en.wikipedia.org/wiki/Fleetwood_Mac
+- `4-toystory`: https://en.wikipedia.org/wiki/Toy_Story , https://en.wikipedia.org/wiki/You've_Got_a_Friend_in_Me
+- `4-matrix`: https://en.wikipedia.org/wiki/Wake_Up_(Rage_Against_the_Machine_song) , https://loudwire.com/brass-against-matrix-resurrections-wake-up-end-credits-cover/ , https://en.wikipedia.org/wiki/Blade_(1998_film)
+- `4-butchcassidy`: https://en.wikipedia.org/wiki/Raindrops_Keep_Fallin'_on_My_Head , https://en.wikipedia.org/wiki/Butch_Cassidy_and_the_Sundance_Kid , https://en.wikipedia.org/wiki/42nd_Academy_Awards , https://vanguardofhollywood.com/butch-cassidy-sundance-kid/
+- `4-flashdance`: https://en.wikipedia.org/wiki/Maniac_(Michael_Sembello_song)
+- `4-wonderfulchristmas`: https://en.wikipedia.org/wiki/Wonderful_Christmastime
+- `4-feliznavidad`: https://en.wikipedia.org/wiki/Feliz_Navidad_(song) , https://en.wikipedia.org/wiki/Jos%C3%A9_Feliciano , https://en.wikipedia.org/wiki/Light_My_Fire
+- `4-santaclaus`: https://en.wikipedia.org/wiki/Santa_Claus_Is_Comin'_to_Town
+- `4-lonely`: https://en.wikipedia.org/wiki/Lonely_This_Christmas , https://en.wikipedia.org/wiki/Les_Gray , https://en.wikipedia.org/wiki/Mud_(band)
+- `4-parker`: https://en.wikipedia.org/wiki/Colonel_Tom_Parker , https://nl.wikipedia.org/wiki/Dries_van_Kuijk , https://en.wikipedia.org/wiki/Suspicious_Minds
+- `4-sepultura`: https://en.wikipedia.org/wiki/Sepultura , https://en.wikipedia.org/wiki/Roots_Bloody_Roots
+- `4-celine`: https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1988 , https://en.wikipedia.org/wiki/Ne_partez_pas_sans_moi , https://en.wikipedia.org/wiki/United_Kingdom_in_the_Eurovision_Song_Contest_1988
+- `4-caroline`: https://www.itv.com/news/2021-06-30/how-did-sweet-caroline-become-a-favourite-among-england-fans
+- `4-creep`: https://faroutmagazine.co.uk/jonny-greenwood-ruin-radiohead-creep/ , https://en.wikipedia.org/wiki/Creep_(Radiohead_song)

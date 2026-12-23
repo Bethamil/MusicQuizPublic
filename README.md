@@ -1,0 +1,128 @@
+# Plaat voor je kop
+
+Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Een quiz duurt ongeveer een uur en er zitten er vier in.
+
+## Zo werkt het
+
+Eén computer draait het spel. De rest gaat via de browser; niemand hoeft een app te installeren.
+
+| Scherm | Adres | Voor wie | Wachtwoord |
+|---|---|---|---|
+| Tv | `/tv` | de computer die aan de tv hangt | quizmaster |
+| Afstandsbediening | `/host` | de telefoon van de quizmaster | quizmaster |
+| Speler | `/` | de telefoons van alle spelers (tot 24) | spelers, zit al in de QR-code |
+
+De tv toont de vragen en speelt de muziek. De spelers antwoorden op hun telefoon. De quizmaster ziet de antwoorden, bepaalt het tempo en leest het verhaal achter het nummer voor. **De quizmaster speelt dus niet mee.**
+
+> Spelen er mensen mee die deze pagina ook kennen? In `content/` staan alle antwoorden. Niet spieken.
+
+## Wat heb je nodig
+
+- Een computer (Mac, Windows of Linux) met [Node.js](https://nodejs.org), versie 20.12 of nieuwer. Kies op de site de LTS-versie.
+- Google Chrome op die computer, en een kabel naar de tv. Zet het geluid op de tv.
+- Internet: de clips komen van YouTube, de fragmenten en hoezen van Apple.
+- Alle telefoons op **dezelfde wifi** als de computer, dus niet op 4G of een gastnetwerk.
+- Liefst YouTube Premium. Zonder kan er reclame door de vragen heen komen.
+
+## Installeren
+
+1. Download het spel: groene knop **Code**, dan **Download ZIP**, en pak het uit. Of met git:
+   ```bash
+   git clone https://github.com/richard-giantrobot/MusicQuizPublic.git
+   ```
+2. Open een terminal in die map (Mac: Terminal, Windows: PowerShell) en installeer wat het spel nodig heeft:
+   ```bash
+   npm install
+   ```
+3. Kopieer `.env.example` naar `.env` en kies daarin je eigen wachtwoorden:
+   ```
+   JOIN_PASSWORD=sneeuwbal
+   HOST_PASSWORD=iets-wat-de-spelers-niet-raden
+   ```
+   Kopiëren gaat met `cp .env.example .env` (Mac, Linux) of `copy .env.example .env` (Windows).
+
+Sla je stap 3 over, dan is het spelerswachtwoord `kerstplaat` en krijg je bij elke start een nieuw quizmaster-wachtwoord in de terminal.
+
+## De quiz starten
+
+1. Start het spel, en laat de terminal openstaan:
+   ```bash
+   npm start
+   ```
+   In de terminal verschijnen de adressen en wachtwoorden. Vraagt je computer of Node verbindingen mag ontvangen? Kies **Sta toe**, anders komen de telefoons er niet in.
+2. **Tv**: log in Chrome in op youtube.com als je Premium hebt. Open daarna `http://localhost:2000/tv`, vul het quizmaster-wachtwoord in en druk op **F** voor volledig scherm.
+3. **Quizmaster**: open op je telefoon het quizmaster-adres uit de terminal, bijvoorbeeld `http://192.168.1.20:2000/host`, en vul hetzelfde wachtwoord in.
+4. **Spelers**: scan de QR-code op de tv, vul je naam in en kies een kop of foto.
+5. Kies op de afstandsbediening een quiz en tik op **Start de show**.
+
+Doe vooraf een proefrondje met **Testvragen** (10 vragen), zodat je zeker weet dat beeld en geluid het doen.
+
+## Voor de quizmaster
+
+De grote gele knop onderaan zet altijd de volgende stap: uitleg, vraag, antwoorden dicht, onthulling, stand. Je ziet het antwoord en het verhaal vóór de spelers, dus houd je telefoon bij je.
+
+- **Buzzervragen**: wie het eerst drukt, zegt het antwoord hardop. Jij tikt op **Goed** of **Fout**.
+- **Tik op een speler** om een antwoord goed of af te keuren (ook na de onthulling), punten te geven of af te trekken, of iemand uit de quiz te halen.
+- **Plaspauze**, **Toon stand** en **Toon code** zetten alles stil tot je verdergaat. Met **Toon code** kan een laatkomer nog meedoen.
+- **Meer**: de clip opnieuw afspelen, naar een andere vraag springen of helemaal opnieuw beginnen.
+- Na het podium brengt **Nog een quiz spelen** iedereen terug naar de wachtkamer, met de punten op nul.
+
+Toetsen op de computer: spatie of pijl rechts (verder), P (pauze), R (clip opnieuw), G en X (goed of fout bij de buzzer), F (volledig scherm).
+
+## Voor de spelers
+
+Na je naam kies je hoe je op de plaat komt:
+
+- **een getekende kop**: veeg door de platen;
+- **Maak een foto**: de camera van je telefoon gaat open;
+- **Kies een foto**: pak er een uit je fotobibliotheek.
+
+Het spel knipt je vanzelf uit de foto en zet je op een gekleurde achtergrond. Kies je kleur, en schuif en zoom tot je gezicht goed staat. Liever de foto zoals hij is? Tik op **Hele foto**.
+
+Toch een andere kop of foto? Tik in de wachtkamer op **Andere kop of foto**. Zodra de show begint, kan dat niet meer.
+
+Verbinding kwijt? Open de pagina opnieuw, dan speel je verder met je eigen punten. Moet je je toch opnieuw aanmelden, kies dan dezelfde naam en dezelfde kop of foto uit het rijtje.
+
+### Waar blijven de foto's?
+
+Alleen op de computer waar het spel draait, in `data/fotos/`. Het uitknippen gebeurt op de telefoon zelf, zonder dienst van buiten. De foto's worden verkleind en ontdaan van locatiegegevens voordat ze de telefoon verlaten. Haal je een speler uit de quiz, dan verdwijnt de foto. Alles wissen na afloop: stop het spel (Ctrl+C) en gooi de map `data` weg.
+
+### Vaste koppen voor je eigen familie
+
+Wil je de foto's vooraf klaarzetten? Zet ze in `avatars/`; de bestandsnaam wordt de naam. Ze komen dan in plaats van de getekende koppen, die pas verschijnen als alle foto's gekozen zijn. Git slaat deze map en `data/` over, dus je foto's gaan niet per ongeluk mee naar GitHub.
+
+## Werkt er iets niet?
+
+| Probleem | Oplossing |
+|---|---|
+| Telefoon kan de pagina niet openen | Zit hij op dezelfde wifi? Sta Node toe in de firewall. Zet een vpn uit. |
+| De QR-code wijst naar het verkeerde adres | De terminal toont alle adressen van je computer. Zet het goede in `.env`, bijvoorbeeld `PUBLIC_URL=http://192.168.1.20:2000`, en start opnieuw. |
+| `EADDRINUSE` bij het starten | Het spel draait al in een ander venster, of zet `PORT=2010` in `.env`. |
+| Clip speelt niet | Het spel schakelt over op een geluidsfragment. Je kunt ook **Speel de clip opnieuw af** proberen, onder **Meer**. |
+| Te vaak een fout wachtwoord | Wacht tien minuten, of start het spel opnieuw. |
+| Spel afgesloten of vastgelopen | Start opnieuw met `npm start`. Spelers en punten zijn bewaard; de lopende vraag begint opnieuw. |
+
+## Spelen met mensen buiten je huis
+
+Voor telefoons die niet op je wifi zitten, kun je het spel tijdelijk online zetten met [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/):
+
+1. Kies eigen wachtwoorden in `.env` en zet `TRUST_PROXY=1`. Start het spel.
+2. Draai in een tweede terminal `cloudflared tunnel --url http://localhost:2000`.
+3. Open de tv op het https-adres dat je krijgt, met `/tv` erachter. De QR-code gebruikt dan vanzelf dat adres.
+
+Een eigen server kan ook: `npm ci && npm start` achter een proxy met https die WebSockets op `/ws` doorlaat, met `TRUST_PROXY=1`. Gewone PHP-hosting is niet genoeg.
+
+## Zelf vragen maken
+
+Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `name` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
+
+- Soorten vragen: `choice`, `cover`, `typed`, `buzzer`, `year`, `order`, `memory`. Met `stake` wordt er eerst ingezet.
+- `jaar: 1984` geeft de vraag de stijl van dat decennium. Verklapt dat iets? Gebruik dan `jaarNa`.
+- Gedeelde rondes en spelregels staan in `content/spellen.js`, de bronnen in `content/BRONNEN.md`.
+- De muziek bij pauze, stand en code staat in `content/show.js`.
+
+## Demo en testen
+
+- `npm run demo`, dan `http://localhost:2001/demo`: de quiz speelt zichzelf, met tv, afstandsbediening en vier telefoons naast elkaar. Alle decenniumstijlen staan op `http://localhost:2001/stijl`.
+- `node dev/robots.js` terwijl het spel draait: drie computerspelers doen mee, handig om te oefenen als quizmaster.
+- `npm test`: de automatische tests.

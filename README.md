@@ -133,6 +133,15 @@ Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `
 - Gedeelde rondes en spelregels staan in `content/spellen.js`, de bronnen in `content/BRONNEN.md`.
 - De muziek bij pauze, stand en code staat in `content/show.js`.
 
+## Een quiz nakijken
+
+Draai `npm run controle` en open `http://localhost:2005/controle`. Met `npm run controle 7-ruimte` wijst de link meteen naar die quiz. Het spel zelf hoeft niet te draaien.
+
+- Speel per vraag de clip of het fragment af, net als op de tv, en daarna de onthulling. Het antwoord blijft verborgen tot je op **Onthulling** klikt.
+- Bij Zing door speelt **Laatste 4 seconden** alleen het eind, om te horen of het fragment op de goede tel stopt. **Reserve** laat horen wat er klinkt als YouTube uitvalt.
+- Kies **Goed** of **Niet goed** en schrijf erbij wat er mis is. Je oordeel blijft in je browser staan. Verandert een vraag, dan moet je die opnieuw nakijken.
+- **Kopieer verslag** zet alle opmerkingen op een rij. Na een wijziging in een pakket hoef je alleen de pagina te vernieuwen.
+
 ## Demo en testen
 
 - `npm run demo`, dan `http://localhost:2001/demo`: de quiz speelt zichzelf, met tv, afstandsbediening en vier telefoons naast elkaar. Alle decenniumstijlen staan op `http://localhost:2001/stijl`.

@@ -57,7 +57,7 @@ const MOUNTS = [
   ...(DEMO ? [['/demo/', 'dev', /^[\w-]+\.(js|css)$/]] : []),
   ['/', 'public', /^[\w/-]+\.(js|css|svg|png|jpg|tflite)$/],
 ];
-const PAGES = { '/': 'public/play/index.html', '/tv': 'public/tv/index.html', '/host': 'public/host/index.html', ...(DEMO && { '/demo': 'dev/demo.html', '/stijl': 'dev/stijl.html' }) };
+const PAGES = { '/': 'public/play/index.html', '/tv': 'public/tv/index.html', '/host': 'public/host/index.html', ...(DEMO && { '/demo': 'dev/demo.html', '/stijl': 'dev/stijl.html', '/controle': 'dev/controle.html' }) };
 const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com; frame-src " + (DEMO ? "'self' " : '') + "https://www.youtube.com; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com; media-src 'self' blob:; connect-src 'self' ws: wss: https://*.itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors " + (DEMO ? "'self'" : "'none'");
 
 const server = http.createServer(async (req, res) => {
@@ -67,7 +67,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/foto') return ontvangFoto(req, res, head).catch(e => { console.warn('Foto ontvangen mislukt:', e.message); if (!res.headersSent) fail(500); });
   if (req.method !== 'GET' && req.method !== 'HEAD') return fail(405);
   if (p === '/healthz') { res.writeHead(200, head); return res.end('ok'); }
-  if (DEMO && p === '/demo/config.json') { res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify({ join: JOIN, pin: PIN, packs: Object.fromEntries(packs.map(p => [p.id, p.questions])) })); }
+  if (DEMO && p === '/demo/config.json') { res.writeHead(200, { ...head, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify({ join: JOIN, pin: PIN, packs: Object.fromEntries(packs.map(p => [p.id, p.questions])), names: Object.fromEntries(packs.map(p => [p.id, p.name])), games: Object.fromEntries(packs.map(p => [p.id, Object.fromEntries(Object.entries(p.games).map(([k, g]) => [k, g.title]))])), tracks })); }
   let file, cache = 'no-cache';
   if (PAGES[p]) file = path.join(ROOT, PAGES[p]);
   else for (const [pre, dir, ok] of MOUNTS) {
@@ -249,7 +249,9 @@ setInterval(() => { for (const ws of wss.clients) ws.budget = 40; }, 2000).unref
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 15000).unref();
 
 await ruimOp().catch(() => {});
-server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(DEMO ? `
+server.listen(PORT, DEMO ? '127.0.0.1' : undefined, () => console.log(DEMO && process.env.CONTROLE ? `
+  Quiz nakijken: open http://localhost:${PORT}/controle${packs.some(p => p.id === process.env.CONTROLE) ? '#' + process.env.CONTROLE : ''}
+` : DEMO ? `
   Demo klaar: open http://localhost:${PORT}/demo en druk op Speel
 ` : `
   Plaat voor je kop (${packs.map(p => p.name + ': ' + p.questions.length + ' vragen').join(', ')})

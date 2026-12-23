@@ -3,6 +3,8 @@
 export const name = 'Pakket 6: Stream';
 export const title = 'Plaat voor je kop';
 export const subtitle = 'De grote kerst-muziekquiz';
+export const genres = 'alle';
+export const decennia = 'alle';
 export { rounds, games } from '../spellen.js';
 
 export const questions = [
@@ -86,6 +88,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 685585941, reverse: true },
     reveal: { yt: 'xMaE6toi4mk', start: 45, end: 75, track: 685585941 },
+    accept: { artist: ['The Clash'], title: ['Should I Stay or Should I Go', 'Should I Stay'] },
     answerText: 'The Clash, Should I Stay or Should I Go',
     story: 'Pas in 1991 werd het een nummer 1-hit in Engeland, door een reclame voor Levi’s. Later zat het ook in de serie Stranger Things.',
   },
@@ -94,6 +97,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 1565774462, reverse: true },
     reveal: { yt: 'zWaymcVmJ-A', start: 45, end: 75, track: 1565774462 },
+    accept: { artist: ['Los del Río'], title: ['Macarena'] },
     answerText: 'Los del Río, Macarena',
     story: 'De twee zangers komen uit de buurt van Sevilla en waren al dik in de veertig. In Amerika stond het nummer in 1996 veertien weken op 1.',
   },

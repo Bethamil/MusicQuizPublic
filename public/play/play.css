@@ -13,6 +13,11 @@ body.era-00{--vel:linear-gradient(90deg,#f8f5ee calc(100% - 16px),transparent 0)
 body.raak{--bg:var(--acc);--fg:var(--ink);--druk:none}body.raak::before{background:none}
 #tijd{position:fixed;left:0;top:0;height:12px;width:100%;background:var(--acc);transform-origin:0 0;transform:scaleX(0);z-index:9}
 #kop{display:flex;align-items:center;gap:12px;padding:24px 20px 8px;font-weight:700;font-size:18px}#kop .plaat{width:46px}#kop b{margin-left:auto;font:900 28px/1 var(--kop)}
+#kop .stop{flex:none;width:52px;height:52px;padding:12px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}#kop .stop svg{display:block;width:100%;height:100%}
+/* zonder quizmaster: pauze over het scherm heen, en samen klaar zijn */
+#pauze{position:fixed;inset:0;z-index:15;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:calc(16px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
+.knop.rustig,.winst .knop{--vel:#fff}.kamer .groot{width:min(50vw,25dvh)}.soort{font-weight:700;margin-top:-6px}.weetje{font-size:clamp(20px,5.8vw,26px)}
+select{width:100%;min-height:60px;padding:0 16px;border:4px solid var(--acc);border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:19px;font-weight:700}select:focus-visible{outline:4px solid var(--fg);outline-offset:3px}
 #app{flex:1;min-height:0;position:relative}
 .sc{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px 22px 26px;gap:16px;overflow-y:auto;overflow-x:hidden}
 .mid{justify-content:center;align-items:center;text-align:center}

@@ -1,6 +1,6 @@
 # Plaat voor je kop
 
-Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Een quiz duurt ongeveer een uur en er zitten er zes in.
+Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Liever allemaal meespelen? Dat kan ook, dan loopt de quiz vanzelf. Een quiz duurt ongeveer een uur en er zitten er zes in.
 
 ## Zo werkt het
 
@@ -12,7 +12,7 @@ Eén computer draait het spel. De rest gaat via de browser; niemand hoeft een ap
 | Afstandsbediening | `/host` | de telefoon van de quizmaster | quizmaster |
 | Speler | `/` | de telefoons van alle spelers (tot 24) | spelers, zit al in de QR-code |
 
-De tv toont de vragen en speelt de muziek. De spelers antwoorden op hun telefoon. De quizmaster ziet de antwoorden, bepaalt het tempo en leest het verhaal achter het nummer voor. **De quizmaster speelt dus niet mee.**
+De tv toont de vragen en speelt de muziek. De spelers antwoorden op hun telefoon. De quizmaster ziet de antwoorden, bepaalt het tempo en leest het verhaal achter het nummer voor. **De quizmaster speelt dus niet mee.** Wil je dat iedereen meedoet, speel dan [zonder quizmaster](#zonder-quizmaster).
 
 > Spelen er mensen mee die deze pagina ook kennen? In `content/` staan alle antwoorden. Niet spieken.
 
@@ -69,6 +69,16 @@ De grote gele knop onderaan zet altijd de volgende stap: uitleg, vraag, antwoord
 
 Toetsen op de computer: spatie of pijl rechts (verder), P (pauze), R (clip opnieuw), G en X (goed of fout bij de buzzer), F (volledig scherm).
 
+## Zonder quizmaster
+
+Iedereen speelt mee en de quiz loopt vanzelf. Klik op `/tv` op **Speel zonder quizmaster**, met hetzelfde quizmaster-wachtwoord. De afstandsbediening heb je niet nodig.
+
+- **Beginnen**: kies op een telefoon een quiz en tik allemaal op **Ik ben klaar**. Is iedereen klaar, dan telt de tv af.
+- **Weetje**: na elk antwoord komt het verhaal achter het nummer op de tv en de telefoons.
+- **Pauze**: iedereen heeft rechtsboven een pauzeknop, en iedereen kan weer verder spelen.
+- **Buzzervragen**: wie het eerst drukt, typt binnen 30 seconden artiest én titel. Allebei goed is 4 punten, anders kost het er 1.
+- **Na het podium** tikt iedereen op **Nog een quiz** om terug te gaan naar de wachtkamer.
+
 ## Voor de spelers
 
 Na je naam kies je hoe je op de plaat komt:
@@ -114,9 +124,10 @@ Een eigen server kan ook: `npm ci && npm start` achter een proxy met https die W
 
 ## Zelf vragen maken
 
-Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `name` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
+Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `name`, `genres`, `decennia` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
 
 - Soorten vragen: `choice`, `cover`, `typed`, `buzzer`, `year`, `order`, `memory`. Met `stake` wordt er eerst ingezet.
+- `genres` en `decennia` zijn `'alle'` of een lijst, zoals `['metal']` of `['80', '90']`. Ze staan bij het kiezen onder de naam.
 - `jaar: 1984` geeft de vraag de stijl van dat decennium. Verklapt dat iets? Gebruik dan `jaarNa`.
 - Gedeelde rondes en spelregels staan in `content/spellen.js`, de bronnen in `content/BRONNEN.md`.
 - De muziek bij pauze, stand en code staat in `content/show.js`.

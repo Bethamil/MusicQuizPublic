@@ -84,7 +84,7 @@ const ARM = { rust: 0, buiten: 13.6, binnen: 37.2 };
 let clock = null, turn = null;
 const spin = speed => { turn ??= gsap.to($('.draai', D.rec), { rotation: '+=360', duration: 1.8, ease: 'none', repeat: -1 }); gsap.to(turn, { timeScale: speed, duration: .6, overwrite: true }); };
 const deckAt = (x, y, k, now) => gsap.to(E.deck, { x, y, scale: k, autoAlpha: 1, duration: now ? 0 : .8, ease: 'power3.inOut' });
-const deckOff = () => gsap.to(E.deck, { autoAlpha: 0, scale: .2, duration: .35, ease: 'power2.in' });
+const deckOff = () => gsap.to(E.deck, { autoAlpha: 0, scale: .2, duration: .35, ease: 'power2.in', overwrite: true });
 function runClock(left, total) {
   clock?.kill(); let last = 99; const o = { t: left };
   gsap.to(D.arm, { rotation: ARM.binnen - (ARM.binnen - ARM.buiten) * left / total, duration: .35, ease: 'power2.out' });
@@ -110,8 +110,8 @@ function rail(s) {
     if (!el) { el = h('div.pl', h('div.pt'), plaat(p.avatar), h('div.nm', p.name)); railEls.set(p.id, el); E.rail.append(el); gsap.from(el, { y: -900, rotation: -200, duration: 1.1, ease: 'bounce.out' }); }
     else if (el.kop !== p.avatar) $('.plaat', el).replaceWith(plaat(p.avatar)); // in de wachtkamer van kop gewisseld
     el.kop = p.avatar;
-    el.classList.toggle('done', p.done && ['open', 'stake', 'locked'].includes(s.phase)); el.classList.toggle('off', !p.online); el.classList.toggle('out', p.out);
-    $('.plaat', el).classList.toggle('aan', p.done && ['open', 'stake'].includes(s.phase));
+    el.classList.toggle('done', p.done && ['lobby', 'open', 'stake', 'locked'].includes(s.phase)); el.classList.toggle('off', !p.online); el.classList.toggle('out', p.out);
+    $('.plaat', el).classList.toggle('aan', p.done && ['lobby', 'open', 'stake'].includes(s.phase));
     const pt = $('.pt', el); pt.textContent = p.score; pt.hidden = s.phase === 'lobby';
   }
 }
@@ -129,13 +129,17 @@ const scenes = {
     const t = S.title.split(' ');
     const lines = [t.slice(0, 1), t.slice(1, 3), t.slice(3)].map(x => x.join(' ')).filter(Boolean);
     const h1 = h('h1.big', lines.map(l => h('span', [...l].map(c => c === ' ' ? ' ' : h('i', { style: { display: 'inline-block', fontStyle: 'normal' } }, c)))));
-    const rec = h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr)));
-    root.append(h('div.lob', h1, h('div.hoe', 'Scan de plaat, of ga naar ', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), rec));
+    const rec = h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr))), klaar = h('div.klaar', { hidden: true });
+    root.append(h('div.lob', h1, klaar, h('div.hoe', 'Scan de plaat, of ga naar ', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), rec));
     slam($$('i', h1)); gsap.from(rec, { x: 1100, rotation: 240, duration: 1.4, ease: 'power3.out' });
     // rustig op en neer deinen: dit scherm staat lang aan, dus niet mee met de muziek
     let deinen; const straks = gsap.delayedCall(1.4, () => { deinen = gsap.to($$('i', h1), { y: -7, rotation: 0, duration: 3.2, ease: 'sine.inOut', stagger: { each: .16, repeat: -1, yoyo: true } }); });
     theme('nu', 'rood', .5); setBed('lobby'); centre(.773, .588);
-    return { leave() { straks.kill(); deinen?.kill(); } };
+    // zonder quizmaster: wie is er klaar, en het aftellen als dat iedereen is
+    let tot = 0, tik;
+    const tekst = () => { klaar.textContent = tot ? 'We beginnen over ' + Math.max(1, Math.ceil((tot - performance.now()) / 1000)) : S.players.length ? 'Tik op ‘Ik ben klaar’: ' + S.klaar.n + ' van ' + S.klaar.van : 'We beginnen als iedereen klaar is'; };
+    const update = () => { klaar.hidden = !S.auto; clearInterval(tik); if (!S.auto) return; tot = S.dueMs === undefined ? 0 : performance.now() + S.dueMs; if (tot && !S.screen) tik = setInterval(tekst, 200); tekst(); };
+    return { update, leave() { clearInterval(tik); straks.kill(); deinen?.kill(); } };
   },
   opener(root) {
     setBed(null); centre(.5, .5);
@@ -243,7 +247,7 @@ function questionScene(root) {
   deckAt(...layout); centre(.302, .574); spin(.25);
   if (isTube) tube.show(true);
   const extra = {
-    typed: ['Typ de artiest en de titel. Elk goed antwoord is 2 punten waard.'], buzzer: ['Wie het eerst drukt, mag het zeggen. Goed is 4 punten, fout kost er 1.'],
+    typed: ['Typ de artiest en de titel. Elk goed antwoord is 2 punten waard.'], buzzer: [S.auto ? 'Wie het eerst drukt, typt de artiest én de titel. Allebei goed is 4 punten, anders kost het er 1.' : 'Wie het eerst drukt, mag het zeggen. Goed is 4 punten, fout kost er 1.'],
     year: ['Draai aan de plaat op je telefoon.'], memory: ['Goed is 4 punten. Neem de tijd, je hebt één kans.'],
   }[q.type];
   if (extra) right.append(h('p.tip', extra));
@@ -297,6 +301,12 @@ function questionScene(root) {
     });
   }
 
+  const onthuld = () => ['reveal', 'weetje'].includes(phase);
+  /** Zonder quizmaster vertelt de tv het verhaal bij de plaat; het fragment speelt door. */
+  function weetje() {
+    const oud = [...right.children], b = h('div.weetje', h('b.big', 'Weetje'), h('p', S.q.story)); b.style.visibility = 'hidden';
+    gsap.to(oud, { x: 760, duration: .4, stagger: .05, ease: 'power3.in', onComplete: () => { if (gone) return; right.replaceChildren(b); b.style.visibility = ''; gsap.from(b, { x: 760, duration: .7, ease: 'back.out(1.1)' }); sfx.flip(); } });
+  }
   function reveal() {
     hush(); stopClock(); restArm(); D.num.textContent = '';
     const res = S.results ?? {}, good = Object.values(res).some(r => r.ok); setTimeout(() => good ? sfx.good() : sfx.wrong(), 250);
@@ -315,9 +325,9 @@ function questionScene(root) {
     if (q.type !== 'order') { root.append(ban); gsap.from(ban.firstChild, { clipPath: 'inset(0 100% 0 0)', x: -60, duration: .7, ease: 'power4.inOut', delay: .15 }); }
     const m = S.reveal;
     if (q.type === 'cover') { coverTl?.kill(); pixels(640); gsap.to(hoes, { x: -170, duration: .8, ease: 'power3.inOut' }); gsap.to($('.plaat', hoes), { x: 346, duration: 1, delay: .4, ease: 'power3.out' }); $('.plaat', hoes).classList.add('aan'); deckOff(); start(m); }
-    else if (m?.yt) { deckOff(); gsap.delayedCall(kaarten ? 2.2 : .3, () => { if (phase === 'reveal' && !gone) { if (kaarten) gsap.to(kaarten, { scale: 0, duration: .35, stagger: .05 }); tube.show(true); start(m); } }); }
+    else if (m?.yt) { deckOff(); gsap.delayedCall(kaarten ? 2.2 : .3, () => { if (onthuld() && !gone) { if (kaarten) gsap.to(kaarten, { scale: 0, duration: .35, stagger: .05 }); tube.show(true); start(m); } }); }
     else if (m) { // een grote plaat blijft liggen, een kleine komt naar het midden: de achtergrond draait om dat punt
-      const midden = () => { if (phase !== 'reveal' || gone) return; if (kaarten) gsap.to(kaarten, { scale: 0, duration: .35, stagger: .05 }); if (isTube) tube.show(false); deckAt(200, 80, 1); spin(1); };
+      const midden = () => { if (!onthuld() || gone) return; if (kaarten) gsap.to(kaarten, { scale: 0, duration: .35, stagger: .05 }); if (isTube) tube.show(false); deckAt(200, 80, 1); spin(1); };
       if (kaarten) { deckOff(); gsap.delayedCall(2.2, midden); } else if (isTube) midden(); else spin(1);
       start(m);
     }
@@ -346,7 +356,7 @@ function questionScene(root) {
   const update = () => {
     const ph = S.phase, changed = ph !== phase, prev = phase; phase = ph;
     if (S.era !== tijd) { tijd = S.era; theme(tijd); sfx.scratch(); } // het decennium slaat om bij de onthulling
-    if (S.mediaRun !== run) { run = S.mediaRun; const m = ph === 'reveal' ? S.reveal : media; audio.stop(); start(m); }
+    if (S.mediaRun !== run) { run = S.mediaRun; const m = onthuld() ? S.reveal : media; audio.stop(); start(m); }
     if (changed) {
       if (ph === 'cue') start(media).then(() => { if (gone) return; klaar = true; meld(); });
       if (ph === 'lead') { spin(1); gsap.to(D.arm, { rotation: ARM.buiten, duration: .6 }); }
@@ -359,7 +369,8 @@ function questionScene(root) {
       }
       if (ph === 'buzzed') { audio.brake(); stopClock(); spin(0); }
       if (ph === 'locked') { hush(); stopClock(); spin(0); coverTl?.pause(); D.num.textContent = '!'; sfx.lock(); gsap.fromTo(E.scene, { x: -18 }, { x: 0, duration: .5, ease: 'elastic.out(1,.2)', clearProps: 'transform' }); }
-      if (ph === 'reveal') { showOptions(); reveal(); }
+      if (ph === 'reveal' || (ph === 'weetje' && !prev)) { showOptions(); reveal(); } // tv herladen tijdens het weetje: eerst nog het antwoord
+      if (ph === 'weetje') weetje();
     }
     if (ph === 'open' && !S.screen && (changed || update.froze)) runClock(S.leftMs, q.seconds * 1000);
     if (update.froze && !S.screen) meld();
@@ -394,21 +405,25 @@ function over(s) {
   if (s.screen) { scene?.freeze?.(true); screenSong(info.songs?.[s.screen]); }
   if (s.screen === 'pauze') {
     box.className = 'dicht era-nu pauze pal-roze'; const h2 = h('h2.big', h('span', 'Plas-'), h('span', 'pauze')), rec = h('div.plaat.aan', h('div.draai', h('div.groef'), h('div.label', svg('<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><path d="M58 40h54v52H58z" fill="#c81a78" stroke="#0b0a0d" stroke-width="7"/><path d="M46 98h108q0 38-36 46v24H74v-28q-28-12-28-42z" fill="#fff" stroke="#0b0a0d" stroke-width="7" stroke-linejoin="round"/><path d="M40 94h120" stroke="#0b0a0d" stroke-width="12" stroke-linecap="round"/></svg>'))), h('div.glans'));
-    rec.classList.remove('aan'); box.append(h2, h('p', 'De plaat staat even stil. De klok ook.'), rec); gsap.to($('.draai', rec), { rotation: 14, duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true, startAt: { rotation: -14 } }); gsap.from(h2.children, { x: -1400, stagger: .1, duration: .8, ease: 'power4.out' });
+    rec.classList.remove('aan'); box.append(h2, h('p', s.auto ? (s.pausedBy ? s.pausedBy + ' drukte op pauze. ' : '') + 'Tik op je telefoon op Speel verder.' : 'De plaat staat even stil. De klok ook.'), rec); gsap.to($('.draai', rec), { rotation: 14, duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true, startAt: { rotation: -14 } }); gsap.from(h2.children, { x: -1400, stagger: .1, duration: .8, ease: 'power4.out' });
   } else if (s.screen === 'stand') { box.className = 'dicht vol era-' + (s.era ?? 'nu'); box.append(standView(s, scoresOf(s))); sfx.score(); }
   else if (s.screen === 'code') {
     box.className = 'dicht era-nu code pal-blauw'; box.append(h('h2.big', 'Doe je nog mee?'), h('p', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr))));
   } else {
-    const p = P(s.buzzed); if (!p) return; box.className = 'dicht era-nu buzz pal-geel'; const rec = plaat(p.avatar), nm = past(h('h2.big', p.name), 150, 1000); box.append(rec, nm, h('p', 'Zeg het maar!'));
+    const p = P(s.buzzed); if (!p) return; box.className = 'dicht era-nu buzz pal-geel'; const rec = plaat(p.avatar), nm = past(h('h2.big', p.name), 150, 1000); box.append(rec, nm, h('p', s.auto ? 'Typ het maar!' : 'Zeg het maar!'));
     gsap.fromTo(rec, { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: .7, ease: 'back.out(1.8)' }); gsap.from(nm, { x: 900, skewX: -30, duration: .45, ease: 'power4.out' }); gsap.to(rec, { rotation: 5, duration: .12, repeat: -1, yoyo: true, delay: .7 });
   }
   E.over.append(box); gsap.fromTo(box, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(90% at 50% 50%)', duration: .6, ease: 'power3.out' });
 }
 
-function toast(id, d) {
-  const p = P(id); if (!p) return; const el = h('div.straf', plaat(p.avatar), d < 0 ? 'Straf voor ' + p.name + ': −' + -d : 'Bonus voor ' + p.name + ': +' + d);
-  E.over.after(el); el.style.zIndex = 45; d < 0 ? sfx.wrong() : sfx.good();
+/** Zonder quizmaster: laat zien wat er fout getypt is. */
+const typte = (id, zei) => { const p = P(id); if (p) melding(p, past(h('span', p.name + (zei ? ': “' + zei + '” is fout' : ' was te laat')), 60, 2300)); };
+function melding(p, ...tekst) {
+  const el = h('div.straf', plaat(p.avatar), tekst); E.over.after(el); el.style.zIndex = 45;
   gsap.timeline({ onComplete: () => el.remove() }).from(el, { y: -300, duration: .7, ease: 'bounce.out' }).to(el, { y: -300, duration: .4, ease: 'power3.in' }, '+=2.4');
+}
+function toast(id, d) {
+  const p = P(id); if (!p) return; melding(p, d < 0 ? 'Straf voor ' + p.name + ': −' + -d : 'Bonus voor ' + p.name + ': +' + d); d < 0 ? sfx.wrong() : sfx.good();
 }
 
 /** Bouwt iets op en laat de bewegingen pas een tel later beginnen: het zware tekenwerk van het eerste beeld valt dan niet midden in de beweging. */
@@ -416,7 +431,7 @@ function straks(bouw) {
   const kind = () => gsap.globalTimeline.getChildren(false, true, true), was = new Set(kind()); bouw();
   for (const t of kind()) if (!was.has(t) && !(t.duration() === 0 && t.totalProgress() === 1)) t.startTime(t.startTime() + .12);
 }
-const kindOf = s => ['cue', 'lead', 'open', 'buzzed', 'locked', 'reveal'].includes(s.phase) ? 'question' : s.phase;
+const kindOf = s => ['cue', 'lead', 'open', 'buzzed', 'locked', 'reveal', 'weetje'].includes(s.phase) ? 'question' : s.phase;
 function onState(s) {
   const first = !S, onthult = s.phase === 'reveal' && S?.phase !== 'reveal'; if (S?.pack !== s.pack) for (const id of info.packTracks?.[s.pack] ?? []) if (info.tracks[id]) load(info.tracks[id].url).catch(() => {});
   S = s; rail(s);
@@ -438,16 +453,16 @@ function onState(s) {
 // ---- start
 const KEY = 'plaat-quizmaster';
 $('#pin').value = localStorage.getItem(KEY) ?? '';
-let started = false;
+let started = false, zonder = false; // zonder quizmaster: na het aanmelden één keer doorgeven
 $('#gate').onsubmit = e => {
-  e.preventDefault(); ctx.resume(); const pin = $('#pin').value.trim();
+  e.preventDefault(); ctx.resume(); zonder = e.submitter?.name === 'auto'; const pin = $('#pin').value.trim();
   const hello = () => ({ t: 'hello', role: 'tv', pin, origin: location.origin });
   if (started) { net.send(hello()); return; } started = true; tube.boot(); document.fonts.forEach(f => f.load().catch(() => {})); // alle letters vast binnen, anders verspringt de tekst als het decennium omslaat
   net = connect({ hello, onStatus: ok => { $('#offline').hidden = ok || !S; }, onMessage: m => {
     if (m.t === 'denied') { $('#gate').hidden = false; $('#gate-msg').textContent = m.why === 'wacht' ? 'Te veel pogingen. Wacht tien minuten.' : 'Dat wachtwoord klopt niet.'; $('#gate').onsubmit = x => { x.preventDefault(); localStorage.setItem(KEY, $('#pin').value.trim()); location.reload(); }; }
-    if (m.t === 'welcome') { info = m; localStorage.setItem(KEY, pin); $('#gate').hidden = true; }
+    if (m.t === 'welcome') { info = m; localStorage.setItem(KEY, pin); $('#gate').hidden = true; if (zonder) net.send({ t: 'mode', auto: true }); zonder = false; }
     if (m.t === 'state') onState(m);
-    if (m.t === 'event' && S) { if (m.e === 'join') sfx.join(); if (m.e === 'answered') sfx.answered(); if (m.e === 'buzz') sfx.buzz(); if (m.e === 'wrong') sfx.wrong(); if (m.e === 'adjust') toast(m.id, m.d); }
+    if (m.t === 'event' && S) { if (m.e === 'join') sfx.join(); if (m.e === 'answered') sfx.answered(); if (m.e === 'buzz') sfx.buzz(); if (m.e === 'wrong') { sfx.wrong(); if (S.auto) typte(m.id, m.zei); } if (m.e === 'adjust') toast(m.id, m.d); }
   } });
 };
 addEventListener('keydown', e => {

@@ -3,6 +3,8 @@
 export const name = 'Pakket 4: Mp3';
 export const title = 'Plaat voor je kop';
 export const subtitle = 'De grote kerst-muziekquiz';
+export const genres = 'alle';
+export const decennia = 'alle';
 export { rounds, games } from '../spellen.js';
 
 export const questions = [
@@ -86,6 +88,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 574051407, reverse: true },
     reveal: { yt: 'v2AC41dglnM', start: 45, end: 75, track: 574051407 },
+    accept: { artist: ['AC/DC'], title: ['Thunderstruck'] },
     answerText: 'AC/DC, Thunderstruck',
     story: 'Het beroemde begin ontstond als vingeroefening van gitarist Angus Young. Het is de opener van het album The Razors Edge.',
   },
@@ -94,6 +97,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 720117742, reverse: true },
     reveal: { yt: 'FGBhQbmPwH8', start: 27, end: 57, track: 720117742 },
+    accept: { artist: ['Daft Punk'], title: ['One More Time'] },
     answerText: 'Daft Punk, One More Time',
     story: 'De zanger is de Amerikaanse dj Romanthony. De clip is een stuk uit de Japanse tekenfilm Interstella 5555.',
   },

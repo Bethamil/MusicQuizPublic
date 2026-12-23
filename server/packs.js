@@ -10,7 +10,7 @@ const EIS = {
   cover: q => lijst(q.options, 2) && q.options[q.answer] !== undefined && !!q.media?.art || 'options, answer en media.art',
   typed: q => lijst(q.accept?.artist) && lijst(q.accept?.title) || 'accept.artist en accept.title',
   memory: q => lijst(q.accept?.artist) && lijst(q.cards) && q.cards.length <= 4 || 'accept.artist en 1 tot 4 cards',
-  buzzer: q => q.points > 0 || 'points',
+  buzzer: q => q.points > 0 && lijst(q.accept?.artist) && lijst(q.accept?.title) || 'points, accept.artist en accept.title',
   year: q => q.min <= q.answer && q.answer <= q.max && lijst(q.media?.tracks) || 'min, max, een answer daartussen en media.tracks',
   order: q => lijst(q.items, 2) && lijst(q.shuffle) && q.shuffle.length === q.items.length && q.items.every((_, i) => q.shuffle.includes(i)) || 'items en een shuffle met elk nummer één keer',
 };
@@ -29,6 +29,12 @@ export function check(m) {
   }
 }
 
+/** Waar gaat het pakket over? 'alle', of een lijst voor een pakket met één genre of decennium. */
+export function soort({ genres, decennia }) {
+  for (const [k, v] of Object.entries({ genres, decennia })) if (v !== 'alle' && !(lijst(v) && v.every(x => typeof x === 'string' && x))) throw new Error(k + " ontbreekt: 'alle' of een lijst");
+  return [genres === 'alle' ? 'alle genres' : genres.join(', '), decennia === 'alle' ? 'alle decennia' : 'jaren ' + decennia.join(', ')].join(', ');
+}
+
 /** Een pakket met een fout slaan we over, zodat de andere gewoon speelbaar blijven. */
 export async function loadPacks(dir) {
   const packs = [];
@@ -36,7 +42,7 @@ export async function loadPacks(dir) {
     try {
       const m = await import(pathToFileURL(path.join(dir, f)).href), id = f.slice(0, -3);
       check(m);
-      packs.push({ id, name: m.name ?? id, title: m.title ?? 'Plaat voor je kop', subtitle: m.subtitle ?? '', rounds: m.rounds, games: m.games, questions: m.questions });
+      packs.push({ id, name: m.name ?? id, soort: soort(m), title: m.title ?? 'Plaat voor je kop', subtitle: m.subtitle ?? '', rounds: m.rounds, games: m.games, questions: m.questions });
     } catch (e) { console.error('Pakket ' + f + ' overgeslagen:', e.message); }
   }
   if (!packs.length) throw new Error('Geen speelbaar vragenpakket in ' + dir);

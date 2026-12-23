@@ -3,6 +3,8 @@
 export const name = 'Pakket 3: Cd';
 export const title = 'Plaat voor je kop';
 export const subtitle = 'De grote kerst-muziekquiz';
+export const genres = 'alle';
+export const decennia = 'alle';
 export { rounds, games } from '../spellen.js';
 
 export const questions = [
@@ -86,6 +88,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 980841069, reverse: true },
     reveal: { yt: 'SwYN7mTi6HM', start: 71, end: 101, track: 980841069 },
+    accept: { artist: ['Van Halen'], title: ['Jump'] },
     answerText: 'Van Halen, Jump',
     story: 'Eddie Van Halen had het toetsenloopje al jaren liggen, maar de zanger wilde er eerst niets van weten. Het werd de enige nummer 1-hit van de band in Amerika.',
   },
@@ -94,6 +97,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 787069924, reverse: true },
     reveal: { yt: 'SSbBvKaM6sk', start: 30, end: 60, track: 787069924 },
+    accept: { artist: ['Blur'], title: ['Song 2', 'Song Two'] },
     answerText: 'Blur, Song 2',
     story: 'Het is het tweede nummer van het album en duurt twee minuten en twee seconden. Volgens gitarist Graham Coxon was het bedoeld als grap ten koste van de platenmaatschappij.',
   },
@@ -201,7 +205,7 @@ export const questions = [
     media: { tracks: [1193701392, 1436558379, 1774799818, 1443286882], each: 9 },
     reveal: { yt: 'JGwWNGJdvx8', start: 45, end: 75, track: 1193701392 },
     answerText: '1994, 2003, 2008, 2017',
-    story: 'Elke plaat op de goede plek is 1 punt. Alles goed levert 1 bonuspunt op.',
+    story: 'Ed Sheeran schreef Shape of You eigenlijk voor een ander en dacht daarbij aan Rihanna. De baas van zijn platenmaatschappij haalde hem over om het zelf te houden.',
   },
 
   // ---- Kaart voor kaart

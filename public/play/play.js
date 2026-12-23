@@ -159,14 +159,42 @@ function toy(cls = 'groot') {
   const t = () => { if (!p.isConnected && r) return gsap.ticker.remove(t); r += .4 + v; v *= .965; d.style.transform = 'rotate(' + r + 'deg)'; }; gsap.ticker.add(t);
   return p;
 }
+/** Stand van 'wie is er klaar', voor de wachtkamer en na het podium. Werkt zichzelf bij zonder het scherm te wisselen. */
+let vers = null;
+const klaarKnop = (tekst, wacht) => {
+  const b = h('button.knop.vlak', { type: 'button', onclick: () => { buzz(25); net.send({ t: 'klaar', on: !ik() }); } }), ik = () => S.players.find(p => p.id === S.me)?.done;
+  return [b, () => { b.textContent = ik() ? wacht : tekst; b.setAttribute('aria-pressed', !!ik()); b.classList.toggle('rustig', !!ik()); }];
+};
+const telt = () => 'Klaar: ' + S.klaar.n + ' van ' + S.klaar.van + '.';
+/** Zonder quizmaster: kies samen een quiz, en begin als iedereen op Klaar heeft getikt. */
+function wachtkamer() {
+  const [knop, bij] = klaarKnop('Ik ben klaar', 'Wacht nog even'), nu = h('p', { role: 'status' }), over = h('p.soort');
+  const kies = h('select', { 'aria-label': 'Welke quiz?', onchange: () => net.send({ t: 'pack', id: kies.value }) }, S.packs.map(p => h('option', { value: p.id }, p.name + ', ' + p.count + (p.count === 1 ? ' vraag' : ' vragen'))));
+  let tot = 0, tik = 0;
+  const tekst = () => { nu.textContent = tot ? 'Iedereen is klaar. We beginnen over ' + Math.max(1, Math.ceil((tot - performance.now()) / 1000)) + '.' : 'De quiz begint als iedereen klaar is. ' + telt(); };
+  screen('.mid.kamer', toy(), h('h2.big', me().name + ' doet mee'), kies, over, nu, knop, h('button.terug', { type: 'button', onclick: () => { net.send({ t: 'klaar', on: false }); net.send({ t: 'wissel' }); } }, 'Andere kop of foto'));
+  vers = () => { bij(); if (document.activeElement !== kies || kies.value !== S.pack) kies.value = S.pack; const s = S.packs.find(p => p.id === S.pack)?.soort ?? ''; over.textContent = s && s[0].toUpperCase() + s.slice(1); tot = S.dueMs === undefined ? 0 : performance.now() + S.dueMs; clearInterval(tik); if (tot) tik = setInterval(() => nu.isConnected && tot ? tekst() : clearInterval(tik), 200); tekst(); };
+}
+/** Iedereen mag de quiz stilzetten. De pauze ligt over het scherm heen: wat je aan het typen was, blijft staan. */
+function pauze() {
+  const el = $('#pauze'), aan = S.screen === 'pauze'; if (el.hidden === !aan) return;
+  app.inert = $('#kop').inert = aan; el.hidden = !aan; if (!aan) {
+    // net getikt toen iemand anders pauzeerde? Dat antwoord kwam niet aan: laat opnieuw kiezen
+    if (S.phase === 'open' && S.myAnswer === null) $$('.keus button:disabled', app).forEach(b => { b.disabled = false; b.classList.remove('gek', 'af'); });
+    return el.replaceChildren();
+  }
+  document.activeElement?.blur();
+  el.replaceChildren(toy(), h('h2.big', 'Plaspauze'), h('p', (S.pausedBy ? S.pausedBy + ' drukte op pauze. ' : '') + 'De klok staat stil. Je mist niets.'), S.auto ? h('button.knop.vlak', { type: 'button', onclick: () => { buzz(25); net.send({ t: 'pauze', on: false }); } }, 'Speel verder') : '');
+  gsap.from(el, { yPercent: 100, duration: .4, ease: 'power4.out', clearProps: 'transform' });
+}
 function wait(title, text, extra) { screen('.mid', toy(), h('h2.big', title), text && h('p', text), extra); }
 
 const inputs = {
   choice() { const q = S.q; const b = q.options.map((o, i) => h('button.vlak', { style: { '--h': HUE[i] }, onclick: () => { b.forEach((x, n) => { x.disabled = true; x.classList.add(n === i ? 'gek' : 'af'); }); gsap.fromTo(b[i], { scale: .94 }, { scale: 1.02, duration: .5, ease: 'elastic.out(1.2,.4)' }); send(i); } }, h('span.bol', LETTERS[i]), h('span', o))); screen('', h('h2.big', q.prompt), h('div.keus', b)); },
   cover() { inputs.choice(); },
-  typed() {
+  typed(kop = S.q.prompt, uitleg) {
     const a = h('input', { autocomplete: 'off', autocorrect: 'off', spellcheck: false, enterKeyHint: 'next' }), t = h('input', { autocomplete: 'off', autocorrect: 'off', spellcheck: false, enterKeyHint: 'done' });
-    screen('', h('h2.big', S.q.prompt), h('form', { style: { display: 'grid', gap: '16px' }, onsubmit: e => { e.preventDefault(); if (document.activeElement === a && !t.value) return t.focus(); if (a.value.trim() || t.value.trim()) send({ artist: a.value, title: t.value }); } }, h('label', 'Artiest', a), h('label', 'Titel', t), h('button.knop.vlak', 'Vastzetten')));
+    screen('', h('h2.big', kop), uitleg && h('p', uitleg), h('form', { style: { display: 'grid', gap: '16px' }, onsubmit: e => { e.preventDefault(); if (document.activeElement === a && !t.value) return t.focus(); if (a.value.trim() || t.value.trim()) send({ artist: a.value, title: t.value }); } }, h('label', 'Artiest', a), h('label', 'Titel', t), h('button.knop.vlak', 'Vastzetten')));
   },
   memory() {
     const a = h('input', { autocomplete: 'off', autocorrect: 'off', spellcheck: false, placeholder: 'Artiest' });
@@ -209,39 +237,43 @@ function result() {
 
 function eind() {
   const p = me(), pt = p.score + (p.score === 1 ? ' punt' : ' punten');
-  if (rank() !== 1) return wait('Plek ' + rank(), pt + '. Goed gespeeld.');
+  const [knop, bij] = klaarKnop('Nog een quiz', 'Toch niet'), nu = h('p', { role: 'status' }), nog = S.auto && [knop, nu];
+  if (nog) { vers = () => { bij(); nu.textContent = S.klaar.n ? telt() : ''; }; vers(); }
+  if (rank() !== 1) return wait('Plek ' + rank(), pt + '. Goed gespeeld.', nog);
   const rec = plaat(p.avatar, 'groot goud'); gsap.fromTo($('.draai', rec), { rotation: -7 }, { rotation: 7, duration: 1.8, ease: 'sine.inOut', repeat: -1, yoyo: true }); // wiegt, zodat het gezicht altijd rechtop op de foto staat
   buzz([60, 40, 60, 40, 200]);
-  screen('.mid.winst', h('p', S.title + ', ' + new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })), rec, h('h1.big', { style: { fontSize: 'clamp(38px,12vw,66px)' } }, 'Gewonnen!'), h('div.wie', p.name), h('p', pt + ', de beste van ' + S.players.length + '.'), h('p.bewijs', 'Maak nu een screenshot. Dit is je bewijs!'));
+  screen('.mid.winst', h('p', S.title + ', ' + new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })), rec, h('h1.big', { style: { fontSize: 'clamp(38px,12vw,66px)' } }, 'Gewonnen!'), h('div.wie', p.name), h('p', pt + ', de beste van ' + S.players.length + '.'), h('p.bewijs', 'Maak nu een screenshot. Dit is je bewijs!'), nog);
 }
 
 function clock() {
   timeTween?.kill(); const t = $('#tijd');
-  if (S.phase !== 'open' || S.leftMs === null) return gsap.set(t, { scaleX: 0 });
-  gsap.set(t, { scaleX: S.leftMs / (S.q.seconds * 1000) }); if (!S.screen) timeTween = gsap.to(t, { scaleX: 0, duration: S.leftMs / 1000, ease: 'none' });
+  const typt = S.phase === 'buzzed' && S.buzzed === S.me && S.typMs, over = typt ? S.dueMs : S.leftMs;
+  if ((S.phase !== 'open' && !typt) || (over ?? null) === null) return gsap.set(t, { scaleX: 0 });
+  gsap.set(t, { scaleX: over / (typt || S.q.seconds * 1000) }); if (!S.screen) timeTween = gsap.to(t, { scaleX: 0, duration: over / 1000, ease: 'none' });
 }
 
 function render() {
   if (wisselt) { if (S.phase === 'lobby') return; wisselt = bezig = false; wegFoto(); } // de show begint: verder met de oude kop
   const p = me(), out = S.players.find(x => x.id === S.me)?.out;
-  $('#kop').hidden = ['lobby', 'opener', 'podium'].includes(S.phase);
-  if (!$('#kop .plaat')) $('#kop').replaceChildren(plaat(p.avatar), h('span', p.name), h('b')); $('#kop b').textContent = p.score;
+  $('#kop').hidden = ['lobby', 'podium'].includes(S.phase) || (S.phase === 'opener' && !S.auto);
+  if (!$('#kop .plaat')) $('#kop').replaceChildren(plaat(p.avatar), h('span', p.name), h('b'), h('button.stop', { type: 'button', 'aria-label': 'Pauze', onclick: () => { buzz(25); net.send({ t: 'pauze', on: true }); } }, svg('<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>'))); $('#kop .stop').hidden = !S.auto; $('#kop b').textContent = p.score;
   if (last !== null && last !== p.score) gsap.fromTo('#kop b', { scale: 1.9 }, { scale: 1, duration: .7, ease: 'elastic.out(1,.4)' }); last = p.score;
-  const answered = S.myAnswer !== null, vol = S.screen && S.screen !== 'stil', k = vol ? 'scherm' + S.screen : [S.phase, S.qi, answered, out, S.phase === 'buzzed' && S.buzzed, S.phase === 'reveal' && S.myResult?.points, ['scores', 'podium'].includes(S.phase) && rank()].join();
-  clock(); if (k === key) return; key = k;
+  pauze();
+  const answered = S.myAnswer !== null, vol = S.screen && !['stil', 'pauze'].includes(S.screen), k = vol ? 'scherm' + S.screen : [S.phase, S.auto, S.qi, answered, out, S.phase === 'buzzed' && S.buzzed, S.phase === 'reveal' && S.myResult?.points, ['scores', 'podium'].includes(S.phase) && rank()].join();
+  clock(); if (k === key) return vers?.(); key = k; vers = null;
   if (S.phase !== 'reveal') stijl(S.era ?? 'nu');
-  if (S.screen === 'pauze') { stijl('nu'); return wait('Plaspauze', 'De klok staat stil. Je mist niets.'); }
   if (vol) return wait('Kijk op de tv');
   switch (S.phase) {
-    case 'lobby': return wait(p.name + ' doet mee', 'Leg je telefoon klaar en kijk naar de tv. Geef je plaat gerust een zwieper.', h('button.terug', { type: 'button', onclick: () => net.send({ t: 'wissel' }) }, 'Andere kop of foto'));
+    case 'lobby': if (S.auto) { wachtkamer(); return vers(); } return wait(p.name + ' doet mee', 'Leg je telefoon klaar en kijk naar de tv. Geef je plaat gerust een zwieper.', h('button.terug', { type: 'button', onclick: () => net.send({ t: 'wissel' }) }, 'Andere kop of foto'));
     case 'opener': return wait('Daar gaan we', 'Kijk naar de tv.');
     case 'bumper': return screen('.mid', h('h1.big', { style: { fontSize: Math.min(92, 520 / Math.max(...S.bumper.titel.split(' ').map(w => w.length))) + 'px' } }, S.bumper.titel), h('p', S.bumper.uitleg));
     case 'stake': return stake();
     case 'cue': case 'lead': return wait('Kijk en luister', S.q.prompt);
     case 'open': return answered ? wait('Staat vast', mine()) : inputs[S.q.type]();
-    case 'buzzed': { const b = S.players.find(x => x.id === S.buzzed); return S.buzzed === S.me ? wait('Zeg het maar!', 'Hardop: artiest én titel.') : wait((b?.name ?? 'Iemand') + ' was sneller', 'Fout antwoord? Dan mag jij weer drukken.'); }
+    case 'buzzed': { const b = S.players.find(x => x.id === S.buzzed); return S.buzzed === S.me ? S.auto ? inputs.typed('Typ het maar!', 'Artiest én titel. Allebei goed is 4 punten, anders kost het er 1.') : wait('Zeg het maar!', 'Hardop: artiest én titel.') : wait((b?.name ?? 'Iemand') + ' was sneller', 'Fout antwoord? Dan mag jij weer drukken.'); }
     case 'locked': return wait('Antwoorden dicht', answered ? mine() : S.q.type === 'buzzer' ? '' : 'Je hebt niets ingevuld.');
     case 'reveal': return result();
+    case 'weetje': return screen('.mid', h('h2.big', 'Weetje'), h('p', h('b', S.q.answerText)), h('p.weetje', S.q.story));
     case 'scores': return wait('Plek ' + rank(), p.score + (p.score === 1 ? ' punt' : ' punten'));
     case 'podium': wait('En de winnaar is', 'Kijk op de tv.'); { const k = key; gsap.delayedCall(6.6, () => key === k && eind()); } return; // niet eerder dan de tv
   }
@@ -252,7 +284,7 @@ const net = connect({
   onStatus: ok => { $('#offline').hidden = ok; },
   onMessage: m => {
     if (m.t === 'denied') {
-      if (m.why === 'nieuw') { token = null; S = null; last = null; wisselt = false; localStorage.removeItem(KEY); $('#kop').replaceChildren(); return pw ? net.send({ t: 'hello', role: 'player', password: pw }) : askPassword(); }
+      if (m.why === 'nieuw') { token = null; S = null; last = null; wisselt = false; $('#pauze').hidden = true; app.inert = $('#kop').inert = false; localStorage.removeItem(KEY); $('#kop').replaceChildren(); return pw ? net.send({ t: 'hello', role: 'player', password: pw }) : askPassword(); }
       if (['naam', 'bezet', 'kop', 'vol', 'foto'].includes(m.why)) { // antwoord op het aanmelden, nooit op het wachtwoord
         bezig = false;
         if (key === 'naam' && m.why !== 'kop') fout.textContent = WHY[m.why];

@@ -156,7 +156,7 @@ const enter = async (ws, role, extra = {}) => {
 async function hello(ws, m) {
   if (m.role === 'player') {
     const known = game.byToken(m.token);
-    if (known) { ws.pid = known.id; known.online = true; await enter(ws, 'player', { token: known.token }); return broadcast(); }
+    if (known) { ws.pid = known.id; known.online = true; await enter(ws, 'player', { token: known.token }); return game.presence(); }
     if (m.token && !m.password) return send(ws, { t: 'denied', why: 'nieuw' });
   }
   const kind = m.role === 'player' ? 'pw' : 'pin';
@@ -181,6 +181,7 @@ const HOST = {
   replay: () => game.replay(),
   kick: m => { game.kick(m.id); for (const ws of wss.clients) if (ws.pid === m.id) { send(ws, { t: 'denied', why: 'nieuw' }); ws.close(); } opruimen(); },
   adjust: m => game.adjust(m.id, m.d),
+  mode: m => game.setAuto(m.auto === true),
   verdict: m => game.verdict(m.id, m.ok ?? null),
   show: m => { if (m.screen !== 'stil' || DEMO) game.show(m.screen ?? null); }, // 'stil' = beeld bevriezen, alleen voor de demo
   jump: m => game.toQuestion(m.i),
@@ -205,7 +206,7 @@ wss.on('connection', (ws, req) => {
         if (ws.role) return;
         if (!name) return send(ws, { t: 'denied', why: 'naam' });
         const terug = game.comeback(name, avatar);
-        if (terug) { ws.pid = terug.id; terug.online = true; await enter(ws, 'player', { token: terug.token }); return broadcast(); }
+        if (terug) { ws.pid = terug.id; terug.online = true; await enter(ws, 'player', { token: terug.token }); return game.presence(); }
         if (game.active.some(p => p.name.toLowerCase() === name.toLowerCase())) return send(ws, { t: 'denied', why: 'bezet' });
         if (game.players.size >= MAX_PLAYERS) return send(ws, { t: 'denied', why: 'vol' });
         if (avatar.startsWith('foto:') && !okAvatar) return send(ws, { t: 'denied', why: 'foto' });
@@ -218,6 +219,9 @@ wss.on('connection', (ws, req) => {
       else if (ws.role === 'player') {
         if (m.t === 'answer') game.answer(ws.pid, m.value);
         else if (m.t === 'stake') game.setStake(ws.pid, m.value);
+        else if (m.t === 'klaar') game.setReady(ws.pid, m.on === true);
+        else if (m.t === 'pauze') game.pause(ws.pid, m.on === true);
+        else if (m.t === 'pack' && game.auto) game.choose(m.id);
         else if (m.t === 'wissel' && game.phase === 'lobby') { ws.kaartje = randomBytes(18).toString('base64url'); send(ws, { ...await keuze(), t: 'wissel', kaartje: ws.kaartje }); }
         else if (m.t === 'avatar') { // andere kop of foto, alleen in de wachtkamer
           const avatar = String(m.avatar ?? ''), k = await keuze(), p = game.players.get(ws.pid); if (!p || game.phase !== 'lobby') return;
@@ -237,7 +241,7 @@ wss.on('connection', (ws, req) => {
   ws.on('close', () => {
     if (ws.foto) { ws.foto = null; opruimen(); }
     const p = ws.role === 'player' && game.players.get(ws.pid);
-    if (p && ![...wss.clients].some(o => o !== ws && o.pid === ws.pid && o.readyState === 1)) { p.online = false; p.seen = Date.now(); broadcast(); }
+    if (p && ![...wss.clients].some(o => o !== ws && o.pid === ws.pid && o.readyState === 1)) { p.online = false; p.seen = Date.now(); game.presence(); }
   });
 });
 setInterval(() => { for (const ws of wss.clients) ws.budget = 40; }, 2000).unref();

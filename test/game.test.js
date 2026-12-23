@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { loadPacks, check } from '../server/packs.js';
+import { loadPacks, check, soort } from '../server/packs.js';
 import { score, matches } from '../server/scoring.js';
 import { Game, era } from '../server/game.js';
 
@@ -236,7 +236,112 @@ test('geen nummer of clip komt in twee vragen terug, ook niet in een ander pakke
   }
 });
 
+test('elk pakket zegt voor welke genres en decennia het is', () => {
+  for (const p of packs) assert.equal(p.soort, 'alle genres, alle decennia', p.id);
+  assert.equal(soort({ genres: ['metal'], decennia: ['80', '90'] }), 'metal, jaren 80, 90');
+  assert.throws(() => soort({ genres: 'alle' }), /decennia/); assert.throws(() => soort({ genres: [], decennia: 'alle' }), /genres/);
+});
+
 test('elke kaart heeft een eigen tekening', async () => {
   const { readFile } = await import('node:fs/promises'), bron = await readFile(path.join(import.meta.dirname, '../public/tv/icons.js'), 'utf8');
   for (const p of packs) for (const q of p.questions) for (const c of q.cards ?? []) assert.match(bron, new RegExp('^  ' + c.icon + ':', 'm'), q.id + ': ' + c.icon);
+});
+
+// ---- zonder quizmaster
+/** Een quiz zonder quizmaster met een klok die we zelf verzetten. */
+const zelf = (t, namen = ['A', 'B']) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] }); let nu = 1e6; const events = [];
+  const g = new Game(packs, { now: () => nu, onEvent: e => events.push(e) }), tik = ms => { for (let x = 0; x < ms; x += 50) { nu += 50; t.mock.timers.tick(50); } };
+  g.choose('kerst-2026'); g.setAuto(true); const spelers = namen.map((n, i) => g.join(n, 'b' + i));
+  const tot = (fase, max = 200000) => { for (let x = 0; x < max && g.phase !== fase; x += 50) tik(50); assert.equal(g.phase, fase); };
+  return { g, tik, tot, events, spelers, begin() { for (const p of spelers) g.setReady(p.id, true); tot('opener'); } };
+};
+
+test('zonder quizmaster begint de quiz pas als iedereen klaar is', t => {
+  const { g, tik, spelers: [a, b] } = zelf(t);
+  g.setReady(a.id, true); tik(60000); assert.equal(g.phase, 'lobby');
+  g.tap('lobby', -1); assert.equal(g.phase, 'lobby'); // ook niet met de spatiebalk
+  g.setReady(b.id, true); tik(3000); assert.ok(g.view('player', a.id).dueMs <= 5000);
+  g.setReady(b.id, false); tik(60000); assert.equal(g.phase, 'lobby');
+  g.setReady(b.id, true); tik(3000); const c = g.join('C', 'b5'); tik(60000); assert.equal(g.phase, 'lobby'); // net binnen telt ook mee
+  c.online = false; g.presence(); tik(3000); assert.equal(g.phase, 'lobby');
+  g.choose('1-vinyl'); tik(60000); assert.equal(g.phase, 'lobby'); // andere quiz: opnieuw ja zeggen
+  g.setReady(a.id, true); g.setReady(b.id, true); tik(8100); assert.equal(g.phase, 'opener'); g.stopTimers();
+});
+
+test('zonder quizmaster loopt de hele quiz vanzelf door, met een weetje na elk antwoord', t => {
+  const { g, tik, spelers: [a, b], begin } = zelf(t); begin();
+  const weetjes = [], gezien = new Set();
+  for (let x = 0; x < 3e6 && g.phase !== 'podium'; x += 500) {
+    tik(500); gezien.add(g.phase); const v = g.view('player', a.id);
+    if (g.phase === 'weetje') { assert.equal(v.q.story, g.q.story); if (weetjes.at(-1) !== g.q.id) weetjes.push(g.q.id); }
+    else assert.ok(!JSON.stringify(v).includes('"story"'), g.phase);
+  }
+  assert.equal(g.phase, 'podium'); assert.deepEqual(weetjes, content.questions.filter(q => q.story).map(q => q.id));
+  for (const f of ['bumper', 'stake', 'open', 'locked', 'reveal', 'scores']) assert.ok(gezien.has(f), f);
+  g.setReady(a.id, true); tik(20000); assert.equal(g.phase, 'podium');
+  g.setReady(b.id, true); assert.deepEqual([g.phase, g.auto, a.score], ['lobby', true, 0]); tik(20000); assert.equal(g.phase, 'lobby'); g.stopTimers();
+});
+
+test('met quizmaster gaat niets vanzelf en is er geen weetje of pauzeknop', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] }); const g = new Game([content]), p = g.join('A', 'b0');
+  g.setReady(p.id, true); t.mock.timers.tick(60000); assert.equal(g.phase, 'lobby');
+  g.toQuestion(0); t.mock.timers.tick(600000); assert.equal(g.phase, 'bumper'); g.pause(p.id, true); assert.equal(g.screen, null);
+  g.go('reveal'); g.next(); assert.equal(g.phase, 'scores'); g.stopTimers();
+});
+
+test('iedereen kan pauzeren en verder spelen, en de rest van de stap blijft staan', t => {
+  const { g, tik, tot, spelers: [a, b], begin } = zelf(t); begin(); tot('reveal');
+  tik(5000); g.pause(a.id, true); g.pause(b.id, true); assert.deepEqual([g.screen, g.view('tv').pausedBy], ['pauze', 'A']); // twee keer pauze is geen verder
+  tik(600000); assert.equal(g.phase, 'reveal');
+  g.pause(b.id, false); assert.equal(g.screen, null); tik(2500); assert.equal(g.phase, 'reveal'); tik(1000); assert.equal(g.phase, 'weetje'); g.stopTimers();
+});
+
+test('een pauze in de wachtkamer kan een speler ook beëindigen', t => {
+  const { g, spelers: [a] } = zelf(t); g.show('pauze'); g.pause(a.id, false); assert.equal(g.screen, null);
+  g.pause(a.id, true); assert.equal(g.screen, null); // zelf pauzeren kan daar niet
+});
+
+test('halverwege of op het podium alsnog zonder quizmaster verder, met behoud van punten', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] }); const g = new Game([content]), a = g.join('A', 'b0');
+  g.toQuestion(0); g.go('scores'); a.score = 7; g.setAuto(true); t.mock.timers.tick(8100); assert.deepEqual([g.auto, g.qi, a.score], [true, 1, 7]);
+  g.setAuto(false); assert.equal(g.auto, true);
+  const h = new Game([content]), b = h.join('B', 'b0'); h.go('podium'); b.score = 5; h.setAuto(true); assert.deepEqual([h.phase, b.score, h.view('player', b.id).klaar.van], ['podium', 5, 1]);
+  const k = new Game([content]); k.join('C', 'b0').online = false; k.go('scores'); k.setAuto(true); assert.equal(k.screen, 'pauze'); // nog niemand terug na een herstart
+  g.stopTimers(); h.stopTimers(); k.stopTimers();
+});
+
+test('wie bij het podium even wegvalt, wist de uitslag niet', t => {
+  const { g, tik, spelers: [a, b] } = zelf(t); g.go('podium'); a.score = 9; g.setReady(a.id, true);
+  b.online = false; g.presence(); tik(20000); assert.deepEqual([g.phase, a.score], ['podium', 9]);
+  b.online = true; g.presence(); tik(60000); assert.equal(g.phase, 'podium');
+  b.online = false; g.presence(); tik(31000); assert.equal(g.phase, 'lobby'); g.stopTimers();
+});
+
+test('geen spelregels als weetje', () => {
+  for (const p of packs) for (const q of p.questions) assert.doesNotMatch(q.story ?? '', /bonuspunt|goede plek is/, q.id);
+});
+
+test('zonder quizmaster typt wie drukt het antwoord', t => {
+  const { g, tik, tot, events, spelers: [a, b], begin } = zelf(t), i = content.questions.findIndex(q => q.type === 'buzzer');
+  begin(); const start = () => { g.toQuestion(i); tot('open'); a.score = b.score = 0; };
+  start(); assert.match(g.view('tv').q.id, /countdown/);
+  g.answer(a.id, 1); assert.equal(g.phase, 'buzzed'); g.answer(b.id, { artist: 'Europe', title: 'The Final Countdown' }); assert.equal(g.phase, 'buzzed'); // niet jouw beurt
+  g.answer(a.id, { artist: 'Europe', title: 'Carrie' }); assert.deepEqual([g.phase, events.at(-1).zei], ['open', 'Europe, Carrie']);
+  assert.equal(g.answer(a.id, 1), false);
+  g.answer(b.id, 1); g.answer(b.id, { artist: 'europe', title: 'final countdwn' }); assert.equal(g.phase, 'reveal'); assert.deepEqual([a.score, b.score], [-1, 4]);
+  start(); g.answer(a.id, 1); tik(31000); assert.deepEqual([g.phase, g.results[a.id].points], ['open', -1]); // te laat is ook fout
+  start(); g.answer(a.id, 1); a.online = false; g.presence(); tik(31000); assert.deepEqual([g.phase, g.results], ['open', null]); g.stopTimers();
+});
+
+test('zonder quizmaster ziet de afstandsbediening geen antwoorden vooraf', t => {
+  const { g, tot, spelers: [a], begin } = zelf(t), dicht = () => { const v = JSON.stringify(g.view('host')); assert.ok(!/answerText|"story"|"answer":/.test(v), g.phase); assert.ok(!v.includes(content.questions[1].prompt)); };
+  dicht(); begin(); dicht(); tot('open'); g.answer(a.id, 1); dicht(); tot('reveal'); assert.ok(g.view('host').card.answer); g.stopTimers();
+});
+
+test('zonder quizmaster wacht de quiz als iedereen weg is, en na een herstart', t => {
+  const { g, tik, tot, spelers: [a, b], begin } = zelf(t); begin(); tot('reveal');
+  for (const p of [a, b]) { p.online = false; g.presence(); } tik(600000); assert.deepEqual([g.phase, g.screen], ['reveal', 'pauze']);
+  const h = new Game(packs); h.load(JSON.parse(JSON.stringify(g.save()))); assert.deepEqual([h.auto, h.phase, h.screen], [true, 'scores', 'pauze']);
+  t.mock.timers.tick(60000); assert.equal(h.phase, 'scores'); h.pause(a.id, false); t.mock.timers.tick(8100); assert.notEqual(h.phase, 'scores'); g.stopTimers(); h.stopTimers();
 });

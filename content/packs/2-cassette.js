@@ -3,6 +3,8 @@
 export const name = 'Pakket 2: Cassette';
 export const title = 'Plaat voor je kop';
 export const subtitle = 'De grote kerst-muziekquiz';
+export const genres = 'alle';
+export const decennia = 'alle';
 export { rounds, games } from '../spellen.js';
 
 export const questions = [
@@ -86,6 +88,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 726174804, reverse: true },
     reveal: { yt: 'Q2FzZSBD5LE', start: 45, end: 75, track: 726174804 },
+    accept: { artist: ['Deep Purple'], title: ['Smoke on the Water'] },
     answerText: 'Deep Purple, Smoke on the Water',
     story: 'Het gaat over een echte brand: in december 1971 brandde het casino van Montreux af tijdens een concert van Frank Zappa. De rook trok over het Meer van Genève.',
   },
@@ -94,6 +97,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 1537984200, reverse: true },
     reveal: { yt: '7kmEEkECFQw', start: 45, end: 75, track: 1537984200 },
+    accept: { artist: ['2 Unlimited', 'Two Unlimited'], title: ['No Limit'] },
     answerText: '2 Unlimited, No Limit',
     story: 'Ray en Anita stonden er in een groot deel van Europa mee op 1, ook in Engeland.',
   },
@@ -186,7 +190,7 @@ export const questions = [
     media: { tracks: [83445997, 1442865074, 1452863525, 674507898], each: 9 },
     reveal: { yt: '79fzeNUqQbQ', start: 45, end: 75, track: 83445997 },
     answerText: '1957, 1966, 1978, 1989',
-    story: 'Elke plaat op de goede plek is 1 punt. Alles goed levert 1 bonuspunt op.',
+    story: 'Pepsi betaalde Madonna 5 miljoen dollar voor een reclame met Like a Prayer. Na alle ophef over de clip stopte Pepsi met haar, maar het geld mocht ze houden.',
   },
   {
     id: '2-v2', round: 'tijd', game: 'volgorde', type: 'order', seconds: 68, lead: 0,

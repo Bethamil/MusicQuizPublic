@@ -3,6 +3,8 @@
 export const name = 'Pakket 5: Jukebox';
 export const title = 'Plaat voor je kop';
 export const subtitle = 'De grote kerst-muziekquiz';
+export const genres = 'alle';
+export const decennia = 'alle';
 export { rounds, games } from '../spellen.js';
 
 export const questions = [
@@ -86,6 +88,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 1377813701, reverse: true },
     reveal: { yt: '1w7OgIMMRc4', start: 45, end: 75, track: 1377813701 },
+    accept: { artist: ['Guns N’ Roses', 'Guns and Roses'], title: ['Sweet Child O’ Mine', 'Sweet Child of Mine'] },
     answerText: 'Guns N’ Roses, Sweet Child O’ Mine',
     story: 'Slash speelde het beroemde begin eerst als grapje, om zijn vingers op te warmen. De tekst gaat over Erin Everly, de vriendin van Axl Rose en dochter van een van de Everly Brothers.',
   },
@@ -94,6 +97,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 257425447, reverse: true },
     reveal: { yt: '68ugkg9RePc', start: 45, end: 75, track: 257425447 },
+    accept: { artist: ['Eiffel 65'], title: ['Blue (Da Ba Dee)', 'Blue'] },
     answerText: 'Eiffel 65, Blue (Da Ba Dee)',
     story: 'Eiffel 65 komt niet uit Parijs, maar uit Turijn. Een computer koos de naam Eiffel uit een lijst met woorden.',
   },

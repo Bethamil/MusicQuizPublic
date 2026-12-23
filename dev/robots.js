@@ -48,6 +48,7 @@ function robot({ naam, kop, slim }) {
   const klok = setInterval(() => {
     if (!S || S.screen) return; // bij een pauze staat ook de robot stil
     if (S.phase === 'lobby') plan = inzet = sprak = null;
+    if (S.auto && ['lobby', 'podium'].includes(S.phase) && !S.players.find(p => p.id === S.me)?.done) stuur({ t: 'klaar', on: true }); // zonder quizmaster: altijd klaar
     const q = vragen.get(S.q?.id); if (!q) return;
     if (S.phase === 'stake' && inzet !== S.qi) { inzet = S.qi; const n = kies([1, 3, 5]); setTimeout(() => stuur({ t: 'stake', value: n }), tussen(1500, 5000) * TEMPO); }
     if (S.phase === 'open') {
@@ -57,7 +58,8 @@ function robot({ naam, kop, slim }) {
       if (plan.over <= 0 && S.myAnswer === null && !S.players.find(p => p.id === S.me)?.out) { stuur({ t: 'answer', value: antwoord(q, plan.goed) }); plan.over = 3000; }
     }
     if (S.phase === 'buzzed' && S.buzzed === S.me && sprak !== S.qi) {
-      sprak = S.qi; const t = plan?.goed ? q.answerText : 'Eh, Van Halen, met Jump?';
+      sprak = S.qi; if (S.auto) { const v = plan?.goed ? { artist: q.accept.artist[0], title: q.accept.title[0] } : { artist: 'Van Halen', title: 'Panama' }; return void setTimeout(() => { zeg('typt: ' + v.artist + ', ' + v.title); stuur({ t: 'answer', value: v }); }, 5000 * TEMPO); }
+      const t = plan?.goed ? q.answerText : 'Eh, Van Halen, met Jump?';
       setTimeout(() => { zeg('zegt hardop: ' + t + (plan?.goed ? ' (goed)' : ' (fout)')); praat(t); }, 1500 * TEMPO);
     }
   }, 250);

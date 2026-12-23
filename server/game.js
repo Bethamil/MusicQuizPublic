@@ -1,25 +1,27 @@
 import { randomBytes } from 'node:crypto';
-import { score, clean, cardsOpen, cardStep } from './scoring.js';
+import { score, clean, matches, cardsOpen, cardStep } from './scoring.js';
 
 /** Jaartal naar vormgeving. Alles zonder jaar krijgt het eigen gezicht van de show. */
 export const era = y => !y || y >= 2030 ? 'nu' : y < 1960 ? '50' : y < 1970 ? '60' : String(Math.floor(y / 10) % 10) + '0';
 
-const LIVE = ['cue', 'lead', 'open', 'buzzed', 'locked', 'reveal', 'scores'];
+const LIVE = ['cue', 'lead', 'open', 'buzzed', 'locked', 'reveal', 'weetje', 'scores'];
+const AFTELLEN = 8000, TYPEN = 30000, WEG = 30000; // zonder quizmaster: aftellen in de wachtkamer, tijd om te typen na het drukken, en wachten op wie bij het podium wegvalt
 
 /**
  * Spelverloop:
- * lobby > opener > [bumper] > [stake] > cue (media laadt) > lead (fragment) > open > locked > reveal > scores > ... > podium
+ * lobby > opener > [bumper] > [stake] > cue (media laadt) > lead (fragment) > open > locked > reveal > [weetje] > scores > ... > podium
+ * Zonder quizmaster (auto) zet plan() zelf elke volgende stap, en begint de quiz zodra iedereen op Klaar heeft getikt.
  */
 export class Game {
   constructor(packs, { onChange = () => {}, onEvent = () => {}, now = Date.now } = {}) {
     Object.assign(this, { packs, content: packs[0], onChange, onEvent, now });
-    this.players = new Map();
+    this.players = new Map(); this.auto = false; this.ready = new Set(); this.pausedBy = null;
     this.reset();
   }
 
   reset() {
     this.stopTimers();
-    this.phase = 'lobby'; this.qi = -1; this.screen = null;
+    this.phase = 'lobby'; this.qi = -1; this.screen = null; this.ready.clear();
     this.clearQuestion();
     this.prune();
     for (const p of this.players.values()) { p.score = 0; p.prevRank = null; }
@@ -29,19 +31,69 @@ export class Game {
   /** Ander vragenpakket; alleen in de wachtkamer, dus nooit midden in een quiz. */
   choose(id) {
     const p = this.packs.find(x => x.id === id);
-    if (p && this.phase === 'lobby') { this.content = p; this.changed(); }
+    if (p && this.phase === 'lobby' && p !== this.content) { this.content = p; this.again(); }
+  }
+
+  // ---- zonder quizmaster
+  /** Met of zonder quizmaster. Loopt er al een quiz, dan kan die nog zonder quizmaster verder, met behoud van punten. */
+  setAuto(on) {
+    if (this.auto === !!on || (this.phase !== 'lobby' && !on)) return;
+    this.auto = !!on;
+    if (this.phase === 'lobby') return this.again();
+    this.plan(); this.presence();
+  }
+  /** Er is iets veranderd aan de quiz zelf: iedereen moet opnieuw ja zeggen. */
+  again() { this.ready.clear(); this.stopTimers(); this.changed(); }
+  setReady(id, on) {
+    if (!this.auto || !['lobby', 'podium'].includes(this.phase) || !this.players.has(id)) return;
+    if (on) this.ready.add(id); else this.ready.delete(id);
+    this.check(); this.changed();
+  }
+  get online() { return this.active.filter(p => p.online); }
+  /** Is iedereen die er is klaar? In de wachtkamer tellen we dan af, na het podium gaan we terug naar de wachtkamer. */
+  check(weg = false) {
+    if (!this.auto || !['lobby', 'podium'].includes(this.phase)) return;
+    const ok = this.online.length > 0 && this.online.every(p => this.ready.has(p.id));
+    if (!ok) this.stopTimers();
+    else if (this.phase === 'podium' && !weg) this.reset();
+    else if (this.phase === 'podium') { if (!this.due) this.after(WEG, () => { this.reset(); this.changed(); }); } // iemand viel weg: niet meteen de uitslag wissen
+    else if (!this.due) this.after(AFTELLEN, () => this.go('opener'));
+  }
+  /** Iemand kwam binnen of viel weg. Is er niemand meer, dan wacht de quiz. */
+  presence() {
+    this.check(true);
+    if (this.auto && !this.online.length && !this.screen && !['lobby', 'podium'].includes(this.phase)) return this.show('pauze');
+    this.changed();
+  }
+  /** De pauzeknop van een speler; iedereen mag de pauze ook weer beëindigen. */
+  pause(id, on) {
+    const p = this.players.get(id); if (!p || !this.auto) return;
+    if (on && !this.screen && !['lobby', 'podium'].includes(this.phase)) this.show('pauze', p.name); else if (!on && this.screen === 'pauze') this.show(null);
+  }
+  /** Hoe lang elke stap duurt als er niemand op 'verder' drukt. De andere stappen hebben al hun eigen klok. */
+  plan() {
+    if (!this.auto) return;
+    if (this.phase === 'buzzed') return this.after(TYPEN, () => this.judge(this.players.get(this.buzzed)?.online ? false : null));
+    const n = this.active.length, lees = t => t.length * 75; // rustig leestempo, in ms
+    const ms = {
+      opener: () => 10000 + n * 1000 * Math.max(.75, Math.min(1.7, 16 / Math.max(1, n))), // de tv stelt iedereen voor
+      bumper: () => 5000 + lees(this.bumper().uitleg), stake: () => 30000, locked: () => 2000,
+      reveal: () => ['choice', 'cover', 'buzzer'].includes(this.q.type) ? 8000 : 11000,
+      weetje: () => 5000 + lees(this.q.story), scores: () => 8000,
+    }[this.phase]?.();
+    if (ms) this.after(ms, () => this.next());
   }
   clearQuestion() {
     Object.assign(this, { answers: {}, stakes: {}, verdicts: {}, results: null, openedAt: 0, closesAt: 0, heardFrom: 0, buzzed: null, buzzOut: [], left: 0, mediaRun: 0, settled: null });
   }
   stopTimers() { clearTimeout(this.timer); clearTimeout(this.cards); this.due = null; }
   /** Timer die een pauze overleeft. */
-  after(ms, fn) { clearTimeout(this.timer); this.due = { at: this.now() + ms, fn }; this.timer = setTimeout(() => { this.due = null; fn(); }, ms); }
+  after(ms, fn) { clearTimeout(this.timer); this.due = { at: (this.screen ? this.frozenAt : this.now()) + ms, fn }; if (!this.screen) this.timer = setTimeout(() => { this.due = null; fn(); }, ms); }
 
   // ---- scherm van de quizmaster: zolang er één openstaat, staat het hele spel stil
-  show(screen) {
+  show(screen, by = null) {
     if (![null, 'pauze', 'stand', 'code', 'stil'].includes(screen) || screen === this.screen) return;
-    const was = this.screen; this.screen = screen;
+    const was = this.screen; this.screen = screen; this.pausedBy = by;
     if (!was) { this.frozenAt = this.now(); clearTimeout(this.timer); clearTimeout(this.cards); }
     if (!screen) {
       this.since = this.now(); // een dubbele tik op 'speel verder' mag niet meteen de volgende stap zetten
@@ -60,7 +112,7 @@ export class Game {
   join(name, avatar) {
     const p = { id: randomBytes(6).toString('hex'), token: randomBytes(18).toString('base64url'), name, avatar, score: 0, online: true, prevRank: null };
     this.players.set(p.id, p);
-    this.onEvent({ e: 'join', id: p.id });
+    this.onEvent({ e: 'join', id: p.id }); this.check();
     this.changed();
     return p;
   }
@@ -68,16 +120,16 @@ export class Game {
   comeback(name, avatar) { return this.active.find(p => !p.online && p.avatar === avatar && p.name.toLowerCase() === name.toLowerCase()); }
   byToken(t) { return t && this.active.find(p => p.token === t); }
   kick(id) {
-    this.players.delete(id); delete this.answers[id]; delete this.stakes[id];
+    this.players.delete(id); delete this.answers[id]; delete this.stakes[id]; this.ready.delete(id); this.check(true);
     if (this.buzzed === id) this.judge(null); else this.changed();
   }
   adjust(id, d) { const p = this.players.get(id); if (p && Number.isInteger(d) && d && Math.abs(d) <= 10) { p.score += d; this.onEvent({ e: 'adjust', id, d }); this.changed(); } }
 
   /** Quizmaster keurt een antwoord goed (true), af (false) of laat de computer weer beslissen (null). Mag ook ná de onthulling. */
   verdict(id, ok) {
-    if (!this.q || this.q.type === 'buzzer' || !this.players.has(id) || !['open', 'locked', 'reveal', 'scores'].includes(this.phase)) return;
+    if (!this.q || this.q.type === 'buzzer' || !this.players.has(id) || !['open', 'locked', 'reveal', 'weetje', 'scores'].includes(this.phase)) return;
     if (ok === null) delete this.verdicts[id]; else this.verdicts[id] = !!ok;
-    if (['reveal', 'scores'].includes(this.phase)) this.settle();
+    if (['reveal', 'weetje', 'scores'].includes(this.phase)) this.settle();
     this.changed();
   }
   /** Rekent de vraag (opnieuw) uit en verwerkt alleen het verschil met wat al is bijgeschreven. */
@@ -97,9 +149,9 @@ export class Game {
 
   // ---- verloop
   changed() { this.onChange(); }
-  go(phase) { this.stopTimers(); this.phase = phase; this.since = this.now(); this.changed(); }
+  go(phase) { this.stopTimers(); this.phase = phase; this.since = this.now(); if (['opener', 'podium'].includes(phase)) this.ready.clear(); this.plan(); this.changed(); }
   /** Een tik vlak na een wissel was voor de vorige knop bedoeld (dubbele tik, of de antwoorden gingen net vanzelf open). */
-  tap(phase, qi) { if (phase === this.phase && qi === this.qi && (this.screen || this.now() - (this.since ?? 0) >= 700)) this.next(); }
+  tap(phase, qi) { if (this.auto && phase === 'lobby' && !this.screen) return; /* begint pas als iedereen klaar is */ if (phase === this.phase && qi === this.qi && (this.screen || this.now() - (this.since ?? 0) >= 700)) this.next(); }
 
   next() {
     if (this.screen) return this.show(null);
@@ -113,7 +165,8 @@ export class Game {
       case 'open': return this.lock();
       case 'buzzed': return; // eerst goed of fout
       case 'locked': return this.reveal();
-      case 'reveal': return this.go('scores');
+      case 'reveal': return this.go(this.auto && this.q.story ? 'weetje' : 'scores');
+      case 'weetje': return this.go('scores');
       case 'scores': return this.qi + 1 < this.content.questions.length ? this.toQuestion(this.qi + 1) : this.go('podium');
     }
   }
@@ -129,9 +182,9 @@ export class Game {
 
   /** Een nieuwe ronde heet naar de ronde, een volgend spel in dezelfde ronde naar het spel zelf; de uitleg is altijd die van het spel. */
   bumper() {
-    const { rounds, games, questions } = this.content, q = this.q, nr = 'Ronde ' + ([...new Set(questions.map(x => x.round))].indexOf(q.round) + 1);
+    const { rounds, games, questions } = this.content, q = this.q, uitleg = (this.auto && games[q.game].ruleZelf) || games[q.game].rule, nr = 'Ronde ' + ([...new Set(questions.map(x => x.round))].indexOf(q.round) + 1);
     const nieuw = questions.findIndex(x => x.round === q.round) === this.qi, spel = games[q.game];
-    return nieuw ? { kop: nr, titel: rounds[q.round].title, uitleg: spel.rule } : { kop: nr + ': ' + rounds[q.round].title, titel: spel.title, uitleg: spel.rule };
+    return nieuw ? { kop: nr, titel: rounds[q.round].title, uitleg } : { kop: nr + ': ' + rounds[q.round].title, titel: spel.title, uitleg };
   }
 
   cue() {
@@ -163,10 +216,17 @@ export class Game {
 
   setStake(id, v) {
     if (this.phase !== 'stake' || ![1, 3, 5].includes(v) || !this.players.has(id)) return;
-    this.stakes[id] = v; this.onEvent({ e: 'answered', id }); this.changed();
+    this.stakes[id] = v; this.onEvent({ e: 'answered', id });
+    if (this.auto && this.online.every(p => p.id in this.stakes)) this.after(2500, () => this.next()); // nog even om te wisselen
+    this.changed();
   }
 
   answer(id, value) {
+    if (this.auto && this.phase === 'buzzed' && !this.screen && this.buzzed === id) { // zonder quizmaster typt wie drukte het antwoord
+      const v = clean({ type: 'typed' }, value); if (!v) return false;
+      this.judge(matches(v.artist, this.q.accept.artist) && matches(v.title, this.q.accept.title), [v.artist, v.title].map(s => s.trim()).filter(Boolean).join(', '));
+      return true;
+    }
     if (this.phase !== 'open' || this.screen || !this.players.has(id) || this.answers[id]) return false;
     if (this.q.type === 'buzzer') return this.buzz(id);
     const v = clean(this.q, value);
@@ -193,11 +253,10 @@ export class Game {
     if (this.buzzOut.includes(id)) return false;
     this.buzzed = id; this.left = Math.max(5000, this.closesAt - this.now());
     this.onEvent({ e: 'buzz', id });
-    this.go('buzzed');
-    return true;
+    this.go('buzzed');    return true;
   }
   /** true = goed, false = fout, null = beurt vervalt (speler weg) */
-  judge(ok) {
+  judge(ok, zei = '') {
     if (this.phase !== 'buzzed') return;
     const id = this.buzzed; this.buzzed = null;
     if (ok) {
@@ -207,7 +266,7 @@ export class Game {
     if (ok === false) {
       this.results = { ...this.results, [id]: { points: -1, ok: false, note: 'Gedrukt, maar fout' } };
       this.buzzOut.push(id);
-      this.onEvent({ e: 'wrong', id });
+      this.onEvent({ e: 'wrong', id, zei });
     }
     if (this.active.every(p => this.buzzOut.includes(p.id))) return this.go('locked');
     this.closesAt = this.now() + this.left;
@@ -223,15 +282,21 @@ export class Game {
   // ---- wat iedereen mag zien
   view(role, me) {
     const q = this.q, { phase } = this;
-    const shown = ['reveal', 'scores', 'podium'].includes(phase);
+    const shown = ['reveal', 'weetje', 'scores', 'podium'].includes(phase);
     const base = {
       phase, qi: this.qi, total: this.content.questions.length, title: this.content.title, subtitle: this.content.subtitle,
       players: this.active.map(p => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, online: p.online, prevRank: p.prevRank,
-        done: phase === 'stake' ? p.id in this.stakes : p.id in this.answers, out: this.buzzOut.includes(p.id) })),
-      ranking: this.ranking(), buzzed: this.buzzed, mediaRun: this.mediaRun, screen: this.screen,
+        done: ['lobby', 'podium'].includes(phase) ? this.ready.has(p.id) : phase === 'stake' ? p.id in this.stakes : p.id in this.answers, out: this.buzzOut.includes(p.id) })),
+      ranking: this.ranking(), buzzed: this.buzzed, mediaRun: this.mediaRun, screen: this.screen, auto: this.auto, pausedBy: this.pausedBy,
       era: 'nu',
       leftMs: phase === 'open' ? Math.max(0, this.closesAt - (this.screen ? this.frozenAt : this.now())) : phase === 'buzzed' ? this.left : null,
     };
+    if (this.auto) {
+      if (['lobby', 'podium'].includes(phase)) base.klaar = { n: this.online.filter(p => this.ready.has(p.id)).length, van: this.online.length };
+      if (this.due && ['lobby', 'buzzed'].includes(phase)) base.dueMs = Math.max(0, this.due.at - (this.screen ? this.frozenAt : this.now()));
+      if (phase === 'lobby') { base.pack = this.content.id; base.packs = this.packs.map(p => ({ id: p.id, name: p.name, soort: p.soort, count: p.questions.length })); }
+      if (phase === 'buzzed') base.typMs = TYPEN;
+    }
     if (q && phase !== 'lobby' && phase !== 'opener') {
       base.round = { key: q.round, ...this.content.rounds[q.round] };
       if (phase === 'bumper') base.bumper = this.bumper();
@@ -245,6 +310,7 @@ export class Game {
           base.q.cards = q.cards.map((c, i) => i < n ? c : null);
         }
       }
+      if (phase === 'weetje') base.q.story = q.story;
       if (shown) {
         base.results = this.results;
         base.q.jaar = q.jaarNa ?? q.jaar; base.q.answerText = q.answerText; base.q.answer = q.answer;
@@ -260,28 +326,31 @@ export class Game {
     if (role === 'tv' && q) { base.media = q.media; base.reveal = q.reveal; base.curtain = q.curtain; }
     if (role === 'tv' || role === 'host') base.pack = this.content.id;
     if (role === 'host') {
-      base.packs = this.packs.map(p => ({ id: p.id, name: p.name, count: p.questions.length }));
+      base.packs = this.packs.map(p => ({ id: p.id, name: p.name, soort: p.soort, count: p.questions.length }));
       base.stakes = this.stakes;
-      base.live = this.answers; base.verdicts = this.verdicts;
-      if (q) base.verdictNow = q.type === 'buzzer' ? this.results ?? {} : score(q, this.answers, this.stakes, this.verdicts);
+      const geheim = this.auto && !shown; // zonder quizmaster speelt wie de afstandsbediening heeft zelf mee: die ziet geen antwoorden vooraf
+      base.live = geheim ? {} : this.answers; base.verdicts = this.verdicts;
+      if (q && !geheim) base.verdictNow = q.type === 'buzzer' ? this.results ?? {} : score(q, this.answers, this.stakes, this.verdicts);
       const vol = x => { const o = x.options?.[x.answer]; return o && !x.answerText.includes(o) ? '“' + o + '” (' + x.answerText + ')' : x.answerText; }; // de goede keuze staat er altijd bij
       const card = x => x && { round: this.content.rounds[x.round].title, prompt: x.prompt, answer: vol(x), story: x.story, type: x.type };
-      base.card = card(q); base.upcoming = card(this.content.questions[this.qi + 1]);
-      base.index = this.content.questions.map(x => x.prompt);
+      base.card = geheim ? null : card(q); base.upcoming = this.auto ? null : card(this.content.questions[this.qi + 1]);
+      base.index = this.content.questions.map(x => this.auto ? '' : x.prompt);
     }
     return base;
   }
 
   // ---- overleeft een herstart
-  save() { return { at: this.now(), pack: this.content.id, phase: this.phase, qi: this.qi, players: this.active }; }
+  save() { return { at: this.now(), pack: this.content.id, auto: this.auto, phase: this.phase, qi: this.qi, players: this.active }; }
   load(d) {
     for (const p of d.players ?? []) this.players.set(p.id, { ...p, online: false, seen: p.online ? d.at : p.seen ?? d.at });
+    this.auto = !!d.auto;
     const pack = d.pack ? this.packs.find(p => p.id === d.pack) : this.packs[0];
     if (!pack) return this.reset(); // dat pakket bestaat niet meer: spelers blijven, de quiz begint opnieuw
     this.content = pack; this.qi = d.qi ?? -1;
     if (['lobby', 'opener', 'podium', 'scores'].includes(d.phase)) this.phase = d.phase;
-    else if (d.phase === 'reveal') this.phase = 'scores';
+    else if (['reveal', 'weetje'].includes(d.phase)) this.phase = 'scores';
     else { this.qi -= 1; this.phase = this.qi >= 0 ? 'scores' : 'lobby'; } // midden in een vraag: die spelen we opnieuw
     if (this.phase === 'lobby') this.prune(); // loopt er een quiz, dan blijft iedereen met zijn punten, ook na een lang diner
+    else if (this.auto && this.phase !== 'podium') { this.screen = 'pauze'; this.frozenAt = this.now(); this.plan(); } // wacht tot een speler verder tikt
   }
 }

@@ -3,6 +3,8 @@
 export const name = 'Pakket 1: Vinyl';
 export const title = 'Plaat voor je kop';
 export const subtitle = 'De grote kerst-muziekquiz';
+export const genres = 'alle';
+export const decennia = 'alle';
 export { rounds, games } from '../spellen.js';
 
 export const questions = [
@@ -86,6 +88,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 456794433, reverse: true },
     reveal: { yt: 'btPJPFnesV4', start: 80, end: 110, track: 456794433 },
+    accept: { artist: ['Survivor'], title: ['Eye of the Tiger'] },
     answerText: 'Survivor, Eye of the Tiger',
     story: 'Gemaakt voor Rocky III, op verzoek van Sylvester Stallone. Hij wilde eerst Another One Bites the Dust van Queen gebruiken, maar kreeg geen toestemming.',
   },
@@ -94,6 +97,7 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 1533513537, reverse: true },
     reveal: { yt: '0J2QdDbelmY', start: 45, end: 75, track: 1533513537 },
+    accept: { artist: ['The White Stripes'], title: ['Seven Nation Army', '7 Nation Army'] },
     answerText: 'The White Stripes, Seven Nation Army',
     story: 'Het klinkt als een basgitaar, maar het is een gewone gitaar met een effectpedaal. Als kind verstond Jack White “Salvation Army” (het Leger des Heils) als “Seven Nation Army”.',
   },
@@ -201,7 +205,7 @@ export const questions = [
     media: { tracks: [250776858, 1505683988, 1582664367, 403037877], each: 9 },
     reveal: { yt: '4NRXx6U8ABQ', start: 45, end: 75, track: 1505683988 },
     answerText: '1996, 2003, 2010, 2019',
-    story: 'Elke plaat op de goede plek is 1 punt. Alles goed levert 1 bonuspunt op.',
+    story: 'De blazers van Crazy in Love komen uit een nummer van The Chi-Lites uit 1970. Jay-Z kwam pas rond drie uur ’s nachts de studio in en verzon zijn rap in ongeveer tien minuten.',
   },
 
   // ---- Kaart voor kaart

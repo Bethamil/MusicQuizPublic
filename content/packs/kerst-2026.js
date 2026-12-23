@@ -1,6 +1,7 @@
 // Een vragenpakket: één hele quiz. Elk bestand in deze map is een pakket dat je in de wachtkamer op /host kiest.
 // Eén object per vraag; de volgorde hier is de volgorde op tv. Geef elke vraag een eigen id.
-// Alleen de quizmaster (/host) ziet 'story' en het antwoord vóór de onthulling.
+// Alleen de quizmaster (/host) ziet 'story' en het antwoord vóór de onthulling. Zonder quizmaster is 'story' het weetje dat na het antwoord
+// op de tv en de telefoons komt: schrijf er dus geen aanwijzingen voor de quizmaster in.
 //
 // media / reveal:
 //   { yt: 'videoId', start, end, muted }   stuk van een YouTube-clip (seconden)
@@ -11,11 +12,15 @@
 // jaar: bepaalt de vormgeving (jaren 50, 60, 70, 80, 90, 00, 10, 20; zonder jaar het gezicht van de show zelf).
 //   Verklapt het decennium iets? Gebruik dan alleen jaarNa: tot de onthulling blijft het beeld neutraal en daarna slaat het om.
 // game: welk spel het is (zie games hieronder); daar komt de uitleg op tv vandaan.
+// accept: goede antwoorden bij typen. Ook nodig bij buzzer: zonder quizmaster typt wie drukt het antwoord.
+// ruleZelf (bij games): andere uitleg voor een quiz zonder quizmaster.
 // lead: seconden die eerst spelen voordat de antwoorden opengaan.
 
 export const name = 'Testvragen'; // zo heet het pakket op de afstandsbediening
 export const title = 'Plaat voor je kop';
 export const subtitle = 'De grote kerst-muziekquiz';
+export const genres = 'alle';   // of een lijst, bv. ['metal', 'nu metal']; staat bij het kiezen van een pakket
+export const decennia = 'alle'; // of een lijst, bv. ['80', '90']
 
 export const rounds = {
   kijkbuis:  { title: 'Kijkbuis', palette: 'rood' },
@@ -31,7 +36,8 @@ export const games = {
   clip:     { title: 'Stomme film', rule: 'Je ziet een clip zonder geluid. Welk nummer is dit? Goed is 3 punten, de snelste krijgt er 1 extra.' },
   zingdoor: { title: 'Zing door', rule: 'Het nummer stopt midden in de tekst. Kies hoe het verdergaat. Goed is 3 punten, de snelste krijgt er 1 extra.' },
   traag:    { title: 'Slow motion', rule: 'De plaat draait veel te langzaam. Typ de artiest en de titel. Elk goed antwoord is 2 punten waard.' },
-  achteruit: { title: 'Achterstevoren', rule: 'De plaat draait de verkeerde kant op. Wie het eerst drukt, mag het zeggen. Goed is 4 punten, fout kost er 1.' },
+  achteruit: { title: 'Achterstevoren', rule: 'De plaat draait de verkeerde kant op. Wie het eerst drukt, mag het zeggen. Goed is 4 punten, fout kost er 1.',
+    ruleZelf: 'De plaat draait de verkeerde kant op. Wie het eerst drukt, typt de artiest én de titel. Allebei goed is 4 punten, anders kost het er 1.' },
   jaar:     { title: 'Welk jaar?', rule: 'Je hoort drie platen uit hetzelfde jaar. Welk jaar was het? Precies goed is 5 punten, dichtbij levert ook punten op.' },
   volgorde: { title: 'Op volgorde', rule: 'Zet vier platen van oud naar nieuw. Elke plaat op de goede plek is 1 punt. Alles goed? Dan krijg je er 1 extra.' },
   hoes:     { title: 'Wazige hoes', rule: 'Een platenhoes wordt langzaam scherp. Hoe sneller je het goede antwoord kiest, hoe meer punten: van 5 tot 1.' },
@@ -56,7 +62,7 @@ export const questions = [
     media: { yt: 'CSvFpBOe8eY', start: 36.2, end: 45.55 },
     reveal: { yt: 'CSvFpBOe8eY', start: 43.5, end: 72, track: 1744586021 },
     answerText: 'System of a Down, Chop Suey!',
-    story: 'Laat iemand het eerst hardop proberen. De werktitel was “Suicide”; de band koos een andere naam zodat radiostations het zouden draaien. De single kwam uit in augustus 2001.',
+    story: 'De werktitel was “Suicide”; de band koos een andere naam zodat radiostations het zouden draaien. De single kwam uit in augustus 2001.',
   },
   {
     id: 'q-venga', round: 'toerental', game: 'traag', type: 'typed', seconds: 60, jaar: 1999, lead: 0,
@@ -72,8 +78,9 @@ export const questions = [
     prompt: 'Deze plaat draait achterstevoren. Druk als je artiest én titel weet!',
     media: { track: 196480329, reverse: true },
     reveal: { yt: '9jK-NcRmVcw', start: 12, end: 42, track: 196480329 },
+    accept: { artist: ['Europe'], title: ['The Final Countdown'] },
     answerText: 'Europe, The Final Countdown',
-    story: 'De speler die drukt zegt het antwoord hardop; jij keurt goed of fout. Fout is 1 punt eraf en de rest mag verder. Het toetsenriedeltje lag al jaren op de plank bij zanger Joey Tempest voordat het in 1986 een wereldhit werd.',
+    story: 'Het toetsenriedeltje lag al jaren op de plank bij zanger Joey Tempest voordat het in 1986 een wereldhit werd.',
   },
   {
     id: 'q-1991', round: 'tijd', game: 'jaar', type: 'year', seconds: 53, lead: 0, min: 1960, max: 2025,
@@ -81,7 +88,7 @@ export const questions = [
     media: { tracks: [1590539083, 1442996689, 1440783625], each: 10 },
     reveal: { yt: 'hTWKbfoikeg', start: 6, end: 36, track: 1440783625 },
     answerText: '1991: Roxette, R.E.M. en Nirvana',
-    story: 'Je hoorde Roxette met Joyride, R.E.M. met Losing My Religion en Nirvana met Smells Like Teen Spirit. Precies goed is 5 punten, één jaar ernaast 3, twee of drie jaar 2, vier of vijf jaar 1.',
+    story: 'Je hoorde Roxette met Joyride, R.E.M. met Losing My Religion en Nirvana met Smells Like Teen Spirit.',
   },
   {
     id: 'q-volgorde', round: 'tijd', game: 'volgorde', type: 'order', seconds: 68, lead: 0,
@@ -95,9 +102,7 @@ export const questions = [
     shuffle: [2, 0, 3, 1], // zo staan ze in beeld; media.tracks staat in dezelfde volgorde
     media: { tracks: [1440735264, 635770202, 1123076826, 1746833484], each: 9 },
     reveal: { track: 1746833484, song: 'uW1UIDYmYyI' },
-    answerText: '1976, 1984, 1994, 2005',
-    story: 'Elke plaat op de goede plek is 1 punt. Alles goed levert 1 bonuspunt op.',
-  },
+    answerText: '1976, 1984, 1994, 2005',  },
   {
     id: 'q-hoes', round: 'kaarten', game: 'hoes', type: 'cover', seconds: 38, jaarNa: 1985, lead: 0,
     prompt: 'Welke hoes komt hier langzaam in beeld?',

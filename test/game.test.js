@@ -251,7 +251,7 @@ test('quizzen uit community en custom komen er vanzelf bij, ook met dezelfde bes
   const quiz = naam => `export { rounds, games } from '../spellen.js'; export const name = '${naam}', genres = 'alle', decennia = 'alle';
     export const questions = [{ id: 'a', round: 'r', game: 'g', type: 'choice', prompt: 'P', answerText: 'A', seconds: 9, options: ['A', 'B'], answer: 0 }];`;
   for (const m of ['packs', 'custom']) { await mkdir(path.join(dir, m)); await writeFile(path.join(dir, m, 'x.js'), quiz(m)); } // community ontbreekt
-  await writeFile(path.join(dir, 'custom/kapot.js'), 'export const questions = ['); await writeFile(path.join(dir, 'custom/LEESMIJ.txt'), 'uitleg');
+  await writeFile(path.join(dir, 'custom/kapot.js'), 'export const questions = ['); await writeFile(path.join(dir, 'custom/README.md'), 'uitleg');
   const fout = t.mock.method(console, 'error', () => {});
   assert.deepEqual((await loadAll(dir)).map(p => [p.id, p.name, p.soort]), [['x', 'packs', 'alle genres, alle decennia'], ['custom:x', 'custom', 'eigen quiz, alle genres, alle decennia']]);
   assert.match(fout.mock.calls[0].arguments[0], /custom.kapot\.js/);

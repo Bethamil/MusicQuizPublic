@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server/index.js",
     "demo": "node dev/start-demo.js",
+    "controle": "node --watch dev/start-controle.js",
     "test": "node --test"
   },
   "engines": {

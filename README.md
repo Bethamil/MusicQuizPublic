@@ -1,6 +1,6 @@
 # Plaat voor je kop
 
-Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Liever allemaal meespelen? Dat kan ook, dan loopt de quiz vanzelf. Een quiz duurt ongeveer een uur en er zitten er zes in.
+Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Liever allemaal meespelen? Dat kan ook, dan loopt de quiz vanzelf. Een quiz duurt ongeveer een uur en er zitten er zeven in.
 
 ## Zo werkt het
 
@@ -134,6 +134,15 @@ Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `
 - `jaar: 1984` geeft de vraag de stijl van dat decennium. Verklapt dat iets? Gebruik dan `jaarNa`.
 - Gedeelde rondes en spelregels staan in `content/spellen.js`, de bronnen in `content/BRONNEN.md`.
 - De muziek bij pauze, stand en code staat in `content/show.js`.
+
+## Een quiz nakijken
+
+Draai `npm run controle` en open `http://localhost:2005/controle`. Met `npm run controle 7-ruimte` wijst de link meteen naar die quiz. Het spel zelf hoeft niet te draaien.
+
+- Speel per vraag de clip of het fragment af, net als op de tv, en daarna de onthulling. Het antwoord blijft verborgen tot je op **Onthulling** klikt. Ook de naam van de vraag zie je dan pas, of als je een oordeel geeft, want die verklapt vaak al iets.
+- Bij Zing door speelt **Laatste 4 seconden** alleen het eind, om te horen of het fragment op de goede tel stopt. **Reserve** laat horen wat er klinkt als YouTube uitvalt.
+- Kies **Goed** of **Niet goed** en schrijf erbij wat er mis is. Je oordeel blijft in je browser staan. Verandert een vraag, dan moet je die opnieuw nakijken.
+- **Kopieer verslag** zet alle opmerkingen op een rij. Na een wijziging in een pakket hoef je alleen de pagina te vernieuwen. Dat geldt ook voor een nieuw pakket, of een pakket waar een fout in zat.
 
 ## Demo en testen
 

@@ -1,0 +1,11 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Quiz nakijken: Plaat voor je kop</title><meta name="viewport" content="width=device-width">
+<link rel="icon" href="/shared/icon.svg"><link rel="stylesheet" href="/shared/base.css"><link rel="stylesheet" href="/demo/controle.css"></head>
+<body><div class="juke"><div id="juke"></div></div>
+<aside><label>Quiz <select id="pakket"></select></label>
+<label>Toon <select id="filter"><option value="alles">Alle vragen</option><option value="open">Nog niet nagekeken</option><option value="clips">Clips en Zing door</option><option value="fout">Niet goed</option></select></label>
+<p id="stand" aria-live="polite"></p><nav id="lijst" aria-label="Vragen"></nav>
+<button id="verslag">Kopieer verslag</button><p id="gekopieerd" role="status"></p></aside>
+<main><section id="beeld"><div id="tube"><div id="yt-crop"><div id="yt"></div></div><div id="curtain"></div></div><div id="groot"></div><div id="plaatje"></div></section>
+<section id="vraag"></section>
+<section id="knoppen"></section></main>
+<script src="/vendor/gsap.min.js"></script><script type="module" src="/demo/controle.js"></script></body></html>

@@ -1,6 +1,6 @@
 # Bronnen bij de vragenpakketten
 
-Nagezocht op 22 december 2026: antwoord, jaartallen en achtergrondverhaal. De acht liedteksten van Zing door komen van lrclib.net.
+Nagezocht op 22 december 2026 (pakket 5 en 6 op 23 december): antwoord, jaartallen en achtergrondverhaal. De twaalf liedteksten van Zing door komen van lrclib.net.
 
 ## 1-vinyl
 
@@ -173,3 +173,89 @@ Nagezocht op 22 december 2026: antwoord, jaartallen en achtergrondverhaal. De ac
 - `4-celine`: https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1988 , https://en.wikipedia.org/wiki/Ne_partez_pas_sans_moi , https://en.wikipedia.org/wiki/United_Kingdom_in_the_Eurovision_Song_Contest_1988
 - `4-caroline`: https://www.itv.com/news/2021-06-30/how-did-sweet-caroline-become-a-favourite-among-england-fans
 - `4-creep`: https://faroutmagazine.co.uk/jonny-greenwood-ruin-radiohead-creep/ , https://en.wikipedia.org/wiki/Creep_(Radiohead_song)
+
+## 5-jukebox
+
+- `5-sweetdreams`: https://en.wikipedia.org/wiki/Sweet_Dreams_(Are_Made_of_This) , https://en.wikipedia.org/wiki/Eurythmics
+- `5-buddyholly`: https://en.wikipedia.org/wiki/Buddy_Holly_(song)
+- `5-badromance`: https://en.wikipedia.org/wiki/Bad_Romance , https://en.wikipedia.org/wiki/Meat_dress_of_Lady_Gaga
+- `5-itsmylife`: https://en.wikipedia.org/wiki/It's_My_Life_(Bon_Jovi_song) , https://lrclib.net/api/search?artist_name=Bon+Jovi&track_name=It%27s+My+Life
+- `5-brabant`: https://nl.wikipedia.org/wiki/Brabant_(lied) , https://nl.wikipedia.org/wiki/Guus_Meeuwis , https://lrclib.net/api/search?artist_name=Guus+Meeuwis&track_name=Brabant
+- `5-hotstuff`: https://en.wikipedia.org/wiki/Hot_Stuff_(Donna_Summer_song) , https://en.wikipedia.org/wiki/The_Full_Monty
+- `5-killing`: https://en.wikipedia.org/wiki/Killing_in_the_Name
+- `5-barbie`: https://en.wikipedia.org/wiki/Barbie_Girl , https://en.wikipedia.org/wiki/Mattel
+- `5-sweetchild`: https://en.wikipedia.org/wiki/Sweet_Child_o'_Mine
+- `5-blue`: https://en.wikipedia.org/wiki/Blue_(Da_Ba_Dee) , https://en.wikipedia.org/wiki/Eiffel_65
+- `5-sinds`: https://nl.wikipedia.org/wiki/Sinds_1_dag_of_2_(32_jaar) , https://nl.wikipedia.org/wiki/Skunk_(Doe_Maar) , https://www.radiocitydenhaag.nl/doe-maar-sinds-1-dag-of-2-1981/ , https://polderradio.nl/track/doe-maar-sinds-1-dag-of-2-32-jaar/ , https://lrclib.net/api/search?artist_name=Doe+Maar&track_name=Sinds+1+dag+of+2
+- `5-krezip`: https://en.wikipedia.org/wiki/Krezip , https://nl.wikipedia.org/wiki/Krezip , https://nl.wikipedia.org/wiki/I_Would_Stay
+- `5-onewaywind`: https://nl.wikipedia.org/wiki/The_Cats , https://nl.wikipedia.org/wiki/Palingsound , https://nl.wikipedia.org/wiki/Piet_Veerman
+- `5-birds`: https://en.wikipedia.org/wiki/Birds_(Anouk_song) , https://en.wikipedia.org/wiki/Netherlands_in_the_Eurovision_Song_Contest_2013 , https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2013 , https://en.wikipedia.org/wiki/The_Common_Linnets
+- `5-oerend`: https://nl.wikipedia.org/wiki/Oerend_hard_(nummer) , https://nl.wikipedia.org/wiki/Normaal_(popgroep) , https://lrclib.net/api/search?artist_name=Normaal&track_name=Oerend+hard
+- `5-j1983`: https://en.wikipedia.org/wiki/Karma_Chameleon , https://en.wikipedia.org/wiki/Let's_Dance_(David_Bowie_song) , https://en.wikipedia.org/wiki/Every_Breath_You_Take
+- `5-j1998`: https://en.wikipedia.org/wiki/Teardrop_(song) , https://en.wikipedia.org/wiki/Music_Sounds_Better_with_You , https://en.wikipedia.org/wiki/I_Don't_Want_to_Miss_a_Thing
+- `5-j1971`: https://en.wikipedia.org/wiki/Get_It_On_(T._Rex_song) , https://en.wikipedia.org/wiki/Maggie_May , https://en.wikipedia.org/wiki/What's_Going_On_(song)
+- `5-v1`: https://en.wikipedia.org/wiki/La_Bamba_(song) , https://en.wikipedia.org/wiki/Ritchie_Valens , https://en.wikipedia.org/wiki/My_Generation , https://en.wikipedia.org/wiki/Heart_of_Glass_(song) , https://en.wikipedia.org/wiki/Girls_Just_Want_to_Have_Fun
+- `5-v2`: https://en.wikipedia.org/wiki/Basket_Case_(song) , https://en.wikipedia.org/wiki/Clocks_(song) , https://en.wikipedia.org/wiki/Firework_(song) , https://en.wikipedia.org/wiki/Bad_Guy_(Billie_Eilish_song) , https://en.wikipedia.org/wiki/When_We_All_Fall_Asleep
+- `5-londoncalling`: https://en.wikipedia.org/wiki/London_Calling
+- `5-demondays`: https://en.wikipedia.org/wiki/Demon_Days , https://knowyourmeme.com/memes/gorillaz-demon-days-cover-parodies
+- `5-robbie`: https://en.wikipedia.org/wiki/Robbie_Williams , https://en.wikipedia.org/wiki/Better_Man_(2024_film) , https://en.wikipedia.org/wiki/Angels_(Robbie_Williams_song)
+- `5-degroot`: https://nl.wikipedia.org/wiki/Boudewijn_de_Groot , https://en.wikipedia.org/wiki/Boudewijn_de_Groot , https://nl.wikipedia.org/wiki/Avond_(lied) , https://nl.wikipedia.org/wiki/Een_meisje_van_16 , https://nl.wikipedia.org/wiki/Welterusten_mijnheer_de_president
+- `5-ozzy`: https://en.wikipedia.org/wiki/Ozzy_Osbourne , https://en.wikipedia.org/wiki/Back_to_the_Beginning , https://en.wikipedia.org/wiki/Crazy_Train
+- `5-hounddog`: https://en.wikipedia.org/wiki/Hound_Dog_(song) , https://en.wikipedia.org/wiki/Jerry_Leiber_and_Mike_Stoller
+- `5-faith`: https://en.wikipedia.org/wiki/Faith_(George_Michael_song) , https://en.wikipedia.org/wiki/Three_Dollar_Bill
+- `5-firstcut`: https://en.wikipedia.org/wiki/The_First_Cut_Is_the_Deepest , https://en.wikipedia.org/wiki/Cat_Stevens
+- `5-reallygotme`: https://en.wikipedia.org/wiki/You_Really_Got_Me
+- `5-nobody`: https://en.wikipedia.org/wiki/Nobody_Does_It_Better , https://en.wikipedia.org/wiki/The_Spy_Who_Loved_Me_(film) , https://lrclib.net/api/search?artist_name=Carly+Simon&track_name=Nobody+Does+It+Better
+- `5-timeoflife`: https://en.wikipedia.org/wiki/(I've_Had)_The_Time_of_My_Life , https://en.wikipedia.org/wiki/Dirty_Dancing
+- `5-borntobewild`: https://en.wikipedia.org/wiki/Born_to_Be_Wild , https://en.wikipedia.org/wiki/Easy_Rider , https://en.wikipedia.org/wiki/Bullitt , https://en.wikipedia.org/wiki/Midnight_Cowboy , https://en.wikipedia.org/wiki/Woodstock_(film)
+- `5-comeandget`: https://en.wikipedia.org/wiki/Come_and_Get_Your_Love , https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film) , https://en.wikipedia.org/wiki/Redbone_(band) , https://www.digitaltrends.com/movies/10-best-opening-scenes-in-superhero-movies-ranked/
+- `5-shaky`: https://en.wikipedia.org/wiki/Merry_Christmas_Everyone
+- `5-marysboychild`: https://en.wikipedia.org/wiki/Mary's_Boy_Child
+- `5-rudolph`: https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer , https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer_(song)
+- `5-letitsnow`: https://en.wikipedia.org/wiki/Let_It_Snow!_Let_It_Snow!_Let_It_Snow!
+- `5-ub40`: https://en.wikipedia.org/wiki/UB40 , https://en.wikipedia.org/wiki/Kingston_Town_(song)
+- `5-nightwish`: https://en.wikipedia.org/wiki/Nightwish , https://en.wikipedia.org/wiki/Floor_Jansen , https://en.wikipedia.org/wiki/Wish_I_Had_an_Angel
+- `5-johnyoko`: https://en.wikipedia.org/wiki/The_Ballad_of_John_and_Yoko , https://en.wikipedia.org/wiki/Bed-in , https://en.wikipedia.org/wiki/Yoko_Ono
+
+## 6-stream
+
+- `6-vogue`: https://en.wikipedia.org/wiki/Vogue_(Madonna_song) , https://en.wikipedia.org/wiki/Justify_My_Love , https://i.ytimg.com/vi/GuJQSAiODqI/hq1.jpg
+- `6-prettyfly`: https://en.wikipedia.org/wiki/Pretty_Fly_(for_a_White_Guy) , https://en.wikipedia.org/wiki/Rock_of_Ages_(Def_Leppard_song) , https://i.ytimg.com/vi/QtTR-_Klcq8/hq1.jpg
+- `6-rio`: https://en.wikipedia.org/wiki/Rio_(song) , https://en.wikipedia.org/wiki/Rio_(Duran_Duran_album) , https://en.wikipedia.org/wiki/Patrick_Nagel , https://i.ytimg.com/vi/nTizYn3-QN0/hq1.jpg
+- `6-nothingelse`: https://en.wikipedia.org/wiki/Nothing_Else_Matters , https://faroutmagazine.co.uk/the-one-metallica-song-that-left-james-hetfield-absolutely-terrified/ , https://lrclib.net/api/search?artist_name=Metallica&track_name=Nothing%20Else%20Matters
+- `6-vriendschap`: https://nl.wikipedia.org/wiki/Het_Goede_Doel , https://en.wikipedia.org/wiki/Het_Goede_Doel , https://dutchcharts.nl/showitem.asp?interpret=Het+Goede+Doel&titel=Vriendschap&cat=s , https://lrclib.net/api/search?artist_name=Het%20Goede%20Doel&track_name=Vriendschap
+- `6-rockinall`: https://en.wikipedia.org/wiki/Rockin'_All_Over_the_World
+- `6-mambo`: https://en.wikipedia.org/wiki/Mambo_No._5
+- `6-sickness`: https://en.wikipedia.org/wiki/Down_with_the_Sickness , https://www.yahoo.com/entertainment/dan-donegan-tells-warm-session-111327433.html
+- `6-shouldistay`: https://en.wikipedia.org/wiki/Should_I_Stay_or_Should_I_Go
+- `6-macarena`: https://en.wikipedia.org/wiki/Macarena_(song) , https://en.wikipedia.org/wiki/Los_del_R%C3%ADo , https://nl.wikipedia.org/wiki/Los_del_R%C3%ADo , https://es.wikipedia.org/wiki/Los_del_R%C3%ADo , https://www.wikidata.org/wiki/Special:EntityData/Q101093977.json
+- `6-jeloog`: https://nl.wikipedia.org/wiki/Je_loog_tegen_mij , https://nl.wikipedia.org/wiki/Drukwerk_(band) , https://nl.wikipedia.org/wiki/Harry_Slinger , https://www.top40.nl/top40-artiesten/drukwerk
+- `6-troubadour`: https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1969 , https://nl.wikipedia.org/wiki/Eurovisiesongfestival_1969 , https://nl.wikipedia.org/wiki/Lenny_Kuhr
+- `6-caro`: https://en.wikipedia.org/wiki/Caro_Emerald , https://en.wikipedia.org/wiki/Deleted_Scenes_from_the_Cutting_Room_Floor , https://en.wikipedia.org/wiki/Back_It_Up_(Caro_Emerald_song) , https://nl.wikipedia.org/wiki/Caro_Emerald
+- `6-mexico`: https://nl.wikipedia.org/wiki/Zangeres_Zonder_Naam , https://nl.wikipedia.org/wiki/Mexico_(Zangeres_Zonder_Naam) , https://www.paradiso.nl/programma/zangeres-zonder-naam-begeleid-door-het-orkest-koos-mark-o-l-v-ad-kraamer/169094 , https://onsamsterdam.nl/artikelen/paradiso-40-jaar
+- `6-racoon`: https://en.wikipedia.org/wiki/Racoon_(band) , https://nl.wikipedia.org/wiki/Racoon , https://en.wikipedia.org/wiki/Raccoon
+- `6-j2004`: https://en.wikipedia.org/wiki/Take_Me_Out_(song) , https://en.wikipedia.org/wiki/Yeah!_(Usher_song) , https://en.wikipedia.org/wiki/Left_Outside_Alone
+- `6-j1969`: https://en.wikipedia.org/wiki/Bad_Moon_Rising , https://en.wikipedia.org/wiki/Honky_Tonk_Women , https://en.wikipedia.org/wiki/Sugar
+- `6-j1990`: https://en.wikipedia.org/wiki/Enjoy_the_Silence , https://en.wikipedia.org/wiki/U_Can't_Touch_This , https://en.wikipedia.org/wiki/Nothing_Compares_2_U
+- `6-v1`: https://en.wikipedia.org/wiki/Tutti_Frutti_(song) , https://en.wikipedia.org/wiki/She_Loves_You , https://en.wikipedia.org/wiki/Born_to_Run_(Bruce_Springsteen_song) , https://en.wikipedia.org/wiki/Walk_Like_an_Egyptian , https://en.wikipedia.org/wiki/Born_to_Run
+- `6-v2`: https://en.wikipedia.org/wiki/Killing_Me_Softly_with_His_Song , https://en.wikipedia.org/wiki/Crazy_(Gnarls_Barkley_song) , https://en.wikipedia.org/wiki/Get_Lucky_(Daft_Punk_song) , https://en.wikipedia.org/wiki/Flowers_(Miley_Cyrus_song) , https://en.wikipedia.org/wiki/Nile_Rodgers
+- `6-sgtpepper`: https://en.wikipedia.org/wiki/Sgt._Pepper's_Lonely_Hearts_Club_Band
+- `6-toxicity`: https://en.wikipedia.org/wiki/Toxicity_(album) , https://en.wikipedia.org/wiki/System_of_a_Down , https://variety.com/2021/music/news/system-of-a-down-toxicity-album-oral-history-1235054344/
+- `6-rihanna`: https://en.wikipedia.org/wiki/Rihanna , https://en.wikipedia.org/wiki/Super_Bowl_LVII_halftime_show , https://en.wikipedia.org/wiki/Diamonds_(Rihanna_song)
+- `6-jansmit`: https://nl.wikipedia.org/wiki/Jan_Smit_(zanger) , https://nl.wikipedia.org/wiki/Ik_zing_dit_lied_voor_jou_alleen , https://nl.wikipedia.org/wiki/Laura_(Jan_Smit) , https://nl.wikipedia.org/wiki/Leef_nu_het_kan
+- `6-kiss`: https://en.wikipedia.org/wiki/Kiss_(band) , https://en.wikipedia.org/wiki/End_of_the_Road_World_Tour , https://en.wikipedia.org/wiki/I_Was_Made_for_Lovin'_You
+- `6-valerie`: https://en.wikipedia.org/wiki/Valerie_(Zutons_song) , https://en.wikipedia.org/wiki/The_Zutons
+- `6-heavensdoor`: https://en.wikipedia.org/wiki/Knockin'_on_Heaven's_Door , https://en.wikipedia.org/wiki/Pat_Garrett_and_Billy_the_Kid
+- `6-itsmylife`: https://en.wikipedia.org/wiki/It's_My_Life_(Talk_Talk_song) , https://i.ytimg.com/vi/cFH5JgyZK1I/hq1.jpg
+- `6-proudmary`: https://en.wikipedia.org/wiki/Proud_Mary , https://en.wikipedia.org/wiki/John_Fogerty
+- `6-loseyourself`: https://en.wikipedia.org/wiki/Lose_Yourself , https://www.xxlmag.com/today-in-hip-hop-history-eminem-wins-academy-award/
+- `6-theend`: https://en.wikipedia.org/wiki/The_End_(Doors_song) , https://en.wikipedia.org/wiki/Apocalypse_Now , https://en.wikipedia.org/wiki/Jim_Morrison , https://en.wikipedia.org/wiki/Francis_Ford_Coppola , https://theneedlefish.com/2023/09/30/great-movie-scenes-apocalypse-now-opening-scene/
+- `6-everybodystalkin`: https://en.wikipedia.org/wiki/Everybody's_Talkin' , https://en.wikipedia.org/wiki/Midnight_Cowboy , https://www.filmsite.org/midn.html , https://dallasvoice.com/looking-back-at-midnight-cowboy/ , https://faroutmagazine.co.uk/story-behind-im-walking-here-midnight-cowboy/
+- `6-runningup`: https://en.wikipedia.org/wiki/Running_Up_That_Hill , https://en.wikipedia.org/wiki/Dear_Billy , https://www.top40.nl/nieuws-nieuws-kate-bush-in-de-lift-dankzij-stranger-things
+- `6-santababy`: https://en.wikipedia.org/wiki/Santa_Baby , https://neonmusic.co.uk/santa-baby-meaning
+- `6-jinglebells`: https://en.wikipedia.org/wiki/Jingle_Bells , https://en.wikipedia.org/wiki/Gemini_6A
+- `6-wizzard`: https://en.wikipedia.org/wiki/I_Wish_It_Could_Be_Christmas_Everyday , https://en.wikipedia.org/wiki/Merry_Xmas_Everybody , https://www.goldradio.com/features/song-facts/wizzard-wish-it-could-be-christmas-everyday-facts-lyrics/ , https://christmasfm.com/i-wish-it-could-be-christmas-everyday-the-story-behind-wizzards-festive-favourite/
+- `6-ramones`: https://en.wikipedia.org/wiki/Joey_Ramone , https://en.wikipedia.org/wiki/Brain_Drain_(album)
+- `6-mms`: https://en.wikipedia.org/wiki/Van_Halen , https://en.wikipedia.org/wiki/Ain't_Talkin'_'bout_Love
+- `6-germanotta`: https://en.wikipedia.org/wiki/Lady_Gaga , https://en.wikipedia.org/wiki/Just_Dance_(song)
+- `6-weeps`: https://en.wikipedia.org/wiki/While_My_Guitar_Gently_Weeps , https://en.wikipedia.org/wiki/The_Beatles_(album) , https://www.songfacts.com/facts/the-beatles/while-my-guitar-gently-weeps

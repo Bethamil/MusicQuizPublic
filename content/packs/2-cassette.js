@@ -1,4 +1,4 @@
-// Vragenpakket 2 van 4, ongeveer een uur. De uitleg over het formaat staat bovenaan kerst-2026.js; rondes en spellen staan in ../spellen.js.
+// Vragenpakket 2 van 6, ongeveer een uur. De uitleg over het formaat staat bovenaan kerst-2026.js; rondes en spellen staan in ../spellen.js.
 
 export const name = 'Pakket 2: Cassette';
 export const title = 'Plaat voor je kop';

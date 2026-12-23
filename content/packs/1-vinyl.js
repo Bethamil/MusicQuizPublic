@@ -1,4 +1,4 @@
-// Vragenpakket 1 van 4, ongeveer een uur. De uitleg over het formaat staat bovenaan kerst-2026.js; rondes en spellen staan in ../spellen.js.
+// Vragenpakket 1 van 6, ongeveer een uur. De uitleg over het formaat staat bovenaan kerst-2026.js; rondes en spellen staan in ../spellen.js.
 
 export const name = 'Pakket 1: Vinyl';
 export const title = 'Plaat voor je kop';

@@ -46,7 +46,7 @@ const game = new Game(packs, { onChange: () => { broadcast(); persist(); }, onEv
 if (!DEMO) try { game.load(JSON.parse(readFileSync(save, 'utf8'))); console.log('Vorige stand geladen:', game.players.size, 'spelers'); } catch {}
 
 // ---- http
-const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', woff2: 'font/woff2', mjs: 'text/javascript; charset=utf-8', wasm: 'application/wasm' };
+const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', woff2: 'font/woff2', mjs: 'text/javascript; charset=utf-8', wasm: 'application/wasm', mp4: 'video/mp4' };
 const MOUNTS = [
   ['/vendor/', 'node_modules/gsap/dist', /^[\w.]+\.min\.js$/],
   ['/fonts/', 'node_modules/@fontsource-variable', /^[\w-]+\/files\/[\w-]+\.woff2$/],
@@ -55,7 +55,7 @@ const MOUNTS = [
   ['/avatars/', 'avatars', PHOTO],
   ['/fotos/', FOTOS, /^[0-9a-f]{32}\.jpg$/],
   ...(DEMO ? [['/demo/', 'dev', /^[\w-]+\.(js|css)$/]] : []),
-  ['/', 'public', /^[\w/-]+\.(js|css|svg|png|jpg|tflite)$/],
+  ['/', 'public', /^[\w/-]+\.(js|css|svg|png|jpg|tflite|mp4)$/],
 ];
 const PAGES = { '/': 'public/play/index.html', '/tv': 'public/tv/index.html', '/host': 'public/host/index.html', ...(DEMO && { '/demo': 'dev/demo.html', '/stijl': 'dev/stijl.html' }) };
 const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com; frame-src " + (DEMO ? "'self' " : '') + "https://www.youtube.com; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com; media-src 'self' blob:; connect-src 'self' ws: wss: https://*.itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors " + (DEMO ? "'self'" : "'none'");
@@ -182,7 +182,7 @@ const HOST = {
   kick: m => { game.kick(m.id); for (const ws of wss.clients) if (ws.pid === m.id) { send(ws, { t: 'denied', why: 'nieuw' }); ws.close(); } opruimen(); },
   adjust: m => game.adjust(m.id, m.d),
   mode: m => game.setAuto(m.auto === true),
-  verdict: m => game.verdict(m.id, m.ok ?? null),
+  verdict: m => game.verdict(m.id, m.ok ?? null, m.qi),
   show: m => { if (m.screen !== 'stil' || DEMO) game.show(m.screen ?? null); }, // 'stil' = beeld bevriezen, alleen voor de demo
   jump: m => game.toQuestion(m.i),
   reset: () => { game.reset(); game.changed(); opruimen(); },
@@ -221,8 +221,9 @@ wss.on('connection', (ws, req) => {
         else if (m.t === 'stake') game.setStake(ws.pid, m.value);
         else if (m.t === 'klaar') game.setReady(ws.pid, m.on === true);
         else if (m.t === 'pauze') game.pause(ws.pid, m.on === true);
+        else if (m.t === 'stand') game.pause(ws.pid, true, 'stand');
         else if (m.t === 'stop') { game.stop(ws.pid); opruimen(); }
-        else if (m.t === 'pack' && game.auto) game.choose(m.id);
+        else if (m.t === 'pack' && game.auto && ws.pid === game.kiezer) game.choose(m.id);
         else if (m.t === 'wissel' && game.phase === 'lobby') { ws.kaartje = randomBytes(18).toString('base64url'); send(ws, { ...await keuze(), t: 'wissel', kaartje: ws.kaartje }); }
         else if (m.t === 'avatar') { // andere kop of foto, alleen in de wachtkamer
           const avatar = String(m.avatar ?? ''), k = await keuze(), p = game.players.get(ws.pid); if (!p || game.phase !== 'lobby') return;

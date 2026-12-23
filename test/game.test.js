@@ -287,7 +287,47 @@ test('met quizmaster gaat niets vanzelf en is er geen weetje of pauzeknop', t =>
   t.mock.timers.enable({ apis: ['setTimeout'] }); const g = new Game([content]), p = g.join('A', 'b0');
   g.setReady(p.id, true); t.mock.timers.tick(60000); assert.equal(g.phase, 'lobby');
   g.toQuestion(0); t.mock.timers.tick(600000); assert.equal(g.phase, 'bumper'); g.pause(p.id, true); assert.equal(g.screen, null);
-  g.go('reveal'); g.next(); assert.equal(g.phase, 'scores'); g.stopTimers();
+  g.go('reveal'); assert.equal(g.view('host').hierna, 'vraag'); g.next(); assert.deepEqual([g.phase, g.qi], ['bumper', 1]); g.stopTimers();
+});
+
+test('de stand komt alleen aan het eind van een ronde, en na de laatste vraag volgt het podium', () => {
+  const g = new Game([content]), a = g.join('A', 'b0'), b = g.join('B', 'b1'), stand = [], qs = content.questions;
+  for (let i = 0; i < qs.length; i++) {
+    g.toQuestion(i); if (i === 1) { a.score = 5; assert.equal(a.prevRank, 1); } g.go('reveal'); const h = g.view('host').hierna; g.next();
+    assert.equal(h, { scores: 'stand', podium: 'podium' }[g.phase] ?? 'vraag', qs[i].id); if (g.phase === 'scores') stand.push(i);
+  }
+  assert.deepEqual(stand, qs.flatMap((q, i) => qs[i + 1] && qs[i + 1].round !== q.round ? [i] : [])); assert.equal(g.phase, 'podium');
+  g.reset(); g.toQuestion(0); b.score = 3; g.toQuestion(1); assert.equal(b.prevRank, 1); g.go('scores'); g.toQuestion(2); assert.deepEqual([a.prevRank, b.prevRank], [2, 1]); g.reset(); // plek telt vanaf de vorige stand
+});
+
+test('een speler kan de stand op tv zetten, en iedereen kan weer verder spelen', t => {
+  const { g, tik, tot, spelers: [a, b], begin } = zelf(t); g.pause(a.id, true, 'stand'); assert.equal(g.screen, null);
+  begin(); g.pause(a.id, true, 'stand'); assert.equal(g.screen, null); tot('open'); const over = g.view('tv').leftMs;
+  g.pause(a.id, true, 'stand'); g.pause(b.id, true); assert.deepEqual([g.screen, g.view('tv').pausedBy], ['stand', 'A']);
+  tik(600000); g.stop(b.id); assert.deepEqual([g.phase, g.view('tv').leftMs, g.answer(a.id, 1)], ['open', over, false]);
+  g.pause(b.id, false); assert.deepEqual([g.screen, g.phase, g.view('tv').leftMs], [null, 'open', over]); g.stopTimers();
+  const h = new Game([content]), c = h.join('C', 'b0'); h.toQuestion(0); h.pause(c.id, true, 'stand'); assert.equal(h.screen, null); h.reset(); // met quizmaster niet
+});
+
+test('de quizmaster kan de vorige vraag nog verbeteren, ook op het podium', () => {
+  const g = new Game([content]), a = g.join('A', 'b0'); g.toQuestion(2); g.next(); g.next(); g.answer(a.id, { artist: 'die van dat bed', title: '' });
+  g.go('locked'); g.next(); assert.ok(!g.view('host').vorige); g.toQuestion(4); assert.equal(g.view('host').vorige.zei[a.id], 'die van dat bed');
+  g.verdict(a.id, true, 2); g.verdict(a.id, true, 2); assert.equal(a.score, 4); g.verdict(a.id, null, 2); assert.equal(a.score, 0); g.verdict(a.id, true, 1); assert.equal(a.score, 0);
+  assert.ok(!('vorige' in g.view('player', a.id)) && !('vorige' in g.view('tv')));
+  const i = content.questions.length - 1; g.toQuestion(i); g.cue(); g.mediaStarted(); g.open(); g.answer(a.id, (content.questions[i].answer + 1) % 4); g.go('locked'); g.next(); const fout = a.score;
+  g.next(); assert.equal(g.phase, 'podium'); g.verdict(a.id, true); assert.ok(a.score > fout); const goed = a.score; g.verdict(a.id, true); assert.equal(a.score, goed); g.verdict(a.id, null); assert.equal(a.score, fout); g.reset(); assert.equal(g.vorige, null);
+});
+
+test('wie als eerste binnen was kiest het pakket, en is die weg dan de volgende', () => {
+  const g = new Game(packs), a = g.join('A', 'b0'), b = g.join('B', 'b1'); g.setAuto(true);
+  assert.deepEqual([g.kiezer, g.view('player', b.id).kiezer], [a.id, a.id]); a.online = false; assert.equal(g.kiezer, b.id); a.online = true; assert.equal(g.kiezer, a.id); g.stopTimers();
+});
+
+test('het weetje bij op volgorde gaat over de plaat die je dan hoort', () => {
+  for (const p of packs) for (const q of p.questions) if (q.type === 'order' && q.story) {
+    const i = q.shuffle[q.media.tracks.indexOf(q.reveal.track)]; assert.ok(q.items[i], q.id);
+    assert.ok([q.items[i].label, q.items[i].sub].some(x => q.story.includes(x)), q.id + ': ' + q.items[i].label);
+  }
 });
 
 test('iedereen kan pauzeren en verder spelen, en de rest van de stap blijft staan', t => {

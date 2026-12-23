@@ -11,32 +11,33 @@ function gate(msg = '') {
   $('#voet')?.remove();
   app.replaceChildren(h('form', { onsubmit: e => { e.preventDefault(); pin = i.value.trim(); net.send({ t: 'hello', role: 'host', pin }); } }, h('h1.big', 'Quizmaster'), i, h('p.fout', { role: 'alert' }, msg), h('button.door', 'Neem de leiding')));
 }
-const NEXT = { lobby: 'Start de show', opener: 'Naar ronde 1', stake: 'Sluit de inzet, start de vraag', cue: 'Clip laadt…', lead: 'Open de antwoorden nu', open: 'Sluit de antwoorden', locked: 'Onthul het antwoord', reveal: 'Toon de stand', weetje: 'Toon de stand', podium: 'Nog een quiz spelen' };
+const NEXT = { lobby: 'Start de show', opener: 'Naar ronde 1', stake: 'Sluit de inzet, start de vraag', cue: 'Clip laadt…', lead: 'Open de antwoorden nu', open: 'Sluit de antwoorden', locked: 'Onthul het antwoord', podium: 'Nog een quiz spelen' };
 function nextLabel() {
   if (S.screen) return S.screen === 'pauze' ? 'Pauze voorbij, speel verder' : 'Terug naar de quiz';
   if (S.auto && S.phase === 'lobby') return 'Start als iedereen klaar is: ' + S.klaar.n + ' van ' + S.klaar.van;
   if (S.phase === 'bumper') return S.q.stake ? 'Laat inzetten' : 'Start de vraag';
-  if (S.phase === 'scores') return S.qi + 1 < S.total ? 'Volgende: vraag ' + (S.qi + 2) : 'Naar het podium';
+  if (['reveal', 'weetje'].includes(S.phase) && ['weetje', 'stand'].includes(S.hierna)) return S.hierna === 'stand' ? 'Toon de stand' : 'Toon het weetje';
+  if (['reveal', 'weetje', 'scores'].includes(S.phase)) return S.qi + 1 < S.total ? 'Volgende: vraag ' + (S.qi + 2) : 'Naar het podium';
   if (S.phase === 'buzzed') return 'Er wordt getypt';
   return NEXT[S.phase];
 }
 const NAAM = { lobby: 'Wachtkamer', opener: 'Opening', bumper: 'Uitleg', stake: 'Inzetten', cue: 'Clip laadt', lead: 'Fragment speelt', open: 'Antwoorden open', buzzed: 'Er is gedrukt', locked: 'Gesloten', reveal: 'Onthulling', weetje: 'Weetje', scores: 'Stand', podium: 'Podium' };
 function said(id) {
-  const v = S.live?.[id]?.value, q = S.q; if (v === undefined) return S.phase === 'stake' || (q?.stake && S.stakes?.[id]) ? 'Inzet ' + (S.stakes[id] ?? 'nog niet gekozen') : '';
+  const v = S.phase === 'podium' ? undefined : S.live?.[id]?.value, q = S.q; if (v === undefined) return S.phase === 'stake' || (q?.stake && S.stakes?.[id]) ? 'Inzet ' + (S.stakes[id] ?? 'nog niet gekozen') : '';
   const st = S.stakes?.[id] ? ' (inzet ' + S.stakes[id] + ')' : '', sec = ' na ' + (S.live[id].at / 1000).toFixed(1) + ' s';
   const t = q.options ? q.options[v] : Array.isArray(v) ? v.map(i => q.items.find(x => x.i === i).label).join(' > ') : typeof v === 'object' ? [v.artist, v.title].filter(Boolean).join(' / ') : String(v);
   return t + st + sec;
 }
 function player(r) {
-  const p = S.players.find(x => x.id === r.id), telt = S.live?.[p.id] || S.verdicts?.[p.id] !== undefined || S.q?.type === 'buzzer' || ['locked', 'reveal', 'weetje', 'scores'].includes(S.phase), res = telt && S.verdictNow?.[p.id], can = S.q && S.q.type !== 'buzzer' && ['open', 'locked', 'reveal', 'weetje', 'scores'].includes(S.phase), v = S.verdicts?.[p.id];
-  const V = (ok, label, cls) => h('button' + cls + (v === ok ? '.kies' : ''), { onclick: () => act({ t: 'verdict', id: p.id, ok: v === ok ? null : ok }) }, label);
+  const p = S.players.find(x => x.id === r.id), telt = S.live?.[p.id] || S.verdicts?.[p.id] !== undefined || S.q?.type === 'buzzer' || ['locked', 'reveal', 'weetje', 'scores'].includes(S.phase), res = telt && S.verdictNow?.[p.id], can = S.q && S.q.type !== 'buzzer' && ['open', 'locked', 'reveal', 'weetje', 'scores'].includes(S.phase);
+  const V = (ok, label, cls, v = S.verdicts?.[p.id], qi = S.qi) => h('button' + cls + (v === ok ? '.kies' : ''), { onclick: () => act({ t: 'verdict', id: p.id, ok: v === ok ? null : ok, qi }) }, label), o = S.vorige;
   const A = d => h('button' + (d < 0 ? '.r' : ''), { onclick: () => act({ t: 'adjust', id: p.id, d }), 'aria-label': (d < 0 ? 'Straf ' : 'Bonus ') + Math.abs(d) }, (d > 0 ? '+' : '−') + Math.abs(d));
   return h('div.sp' + (p.online ? '' : '.off'), h('button', { 'aria-expanded': openId === p.id, onclick: () => { openId = openId === p.id ? null : p.id; draw(); } }, plaat(p.avatar), h('span', h('b', p.name), h('small', p.online ? said(p.id) || (S.phase === 'open' ? 'Denkt nog na' : '') : 'Niet verbonden')), res ? h('span.oor' + (res.ok ? '.ok' : '.nee'), (res.points > 0 ? '+' : res.points < 0 ? '−' : '') + Math.abs(res.points)) : h('span'), h('span.pt', p.score)),
-    openId === p.id && h('div.acties', can && h('div', V(true, 'Keur goed', '.g'), V(false, 'Keur af', '.r')), h('div', A(-3), A(-1), A(1), A(3)), h('button', { onclick: () => confirm(p.name + ' uit de quiz halen?') && act({ t: 'kick', id: p.id }) }, 'Haal uit de quiz')));
+    openId === p.id && h('div.acties', can && h('div', V(true, 'Keur goed', '.g'), V(false, 'Keur af', '.r')), o && h('p', 'Vraag ' + (o.qi + 1) + ': ' + (o.zei[p.id] ?? 'geen antwoord')), o && h('div', V(true, 'Toch goed', '.g', o.verdicts[p.id], o.qi), V(false, 'Toch fout', '.r', o.verdicts[p.id], o.qi)), h('div', A(-3), A(-1), A(1), A(3)), h('button', { onclick: () => confirm(p.name + ' uit de quiz halen?') && act({ t: 'kick', id: p.id }) }, 'Haal uit de quiz')));
 }
 function draw() {
   if (held) { dirty = true; return; } dirty = false; if (!S) return;
-  const c = S.card, before = ['lobby', 'opener', 'scores'].includes(S.phase), up = before && S.upcoming, show = x => () => act({ t: 'show', screen: S.screen === x ? null : x });
+  const c = S.card, before = ['lobby', 'opener', 'scores'].includes(S.phase) || (S.phase === 'reveal' && S.hierna === 'vraag'), up = before && S.upcoming, show = x => () => act({ t: 'show', screen: S.screen === x ? null : x });
   const { phase, qi } = S; // zoals getekend: verspringt het spel tijdens je tik, dan geldt de tik voor de oude knop
   app.replaceChildren(...[
     h('div.bar', h('span', S.screen ? { pauze: 'Pauze', stand: 'Stand in beeld', code: 'Code in beeld', stil: 'Demo gepauzeerd' }[S.screen] : NAAM[S.phase]), S.qi >= 0 && h('span', 'vraag ' + (S.qi + 1) + ' van ' + S.total), h('span.t')),

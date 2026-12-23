@@ -313,7 +313,7 @@ export const questions = [
     media: { track: 1622368875 },
     reveal: { track: 1622368875, song: '9pRGoSbYHQE', at: 30 },
     answerText: 'Apocalypse Now',
-    story: 'Je ziet palmbomen in brand vliegen en hoort helikopters. Regisseur Francis Ford Coppola zat op dezelfde filmopleiding als zanger Jim Morrison.',
+    story: 'De film begint met palmbomen die in brand vliegen en het geluid van helikopters. Regisseur Francis Ford Coppola zat op dezelfde filmopleiding als zanger Jim Morrison.',
   },
   {
     id: '6-everybodystalkin', round: 'film', game: 'film', type: 'choice', seconds: 28, jaar: 1969, lead: 7,

@@ -110,7 +110,7 @@ async function fase(k) {
   }
   if (ph === 'scores') {
     const top = S.ranking[0], n = S.players.find(p => p.id === top.id).name; say('De stand: ' + n + ' op kop met ' + top.score); if (!await rest(5 * t, k)) return;
-    if (q.id === 'q-1991') { say('Iemand moet naar de wc: plaspauze'); await tap(frames.host, knop('.rij3 button', 'Plaspauze')); if (!await rest(5 * t, k)) return; await door(); if (!await rest(1.2, k)) return; }
+    if (q.id === 'q-volgorde') { say('Iemand moet naar de wc: plaspauze'); await tap(frames.host, knop('.rij3 button', 'Plaspauze')); if (!await rest(5 * t, k)) return; await door(); if (!await rest(1.2, k)) return; }
     await door();
   }
   if (ph === 'podium') { if (!await rest(6, k)) return; const n = S.players.find(p => p.id === S.ranking[0].id).name; say(n + ' wint de quiz!'); aan = false; bezig = false; $('#speel').textContent = 'Speel opnieuw'; return 'klaar'; }

@@ -22,7 +22,7 @@ body{background:#000;cursor:none}body.wake{cursor:auto}
 .pl .pt{position:absolute;top:-10px;right:2px;min-width:42px;height:42px;padding:0 10px;border-radius:21px;background:#fff;color:var(--ink);font:900 24px/42px var(--kop);text-align:center;z-index:2}
 .pl.done .plaat{transform:translateY(-16px)}
 .pl.off{opacity:.5}.pl.out .plaat{filter:grayscale(1)}
-.pl .plus{position:absolute;top:-70px;font:900 58px/1 var(--kop);color:var(--acc);z-index:3;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+.pl .plus{position:absolute;top:-78px;padding:8px 18px 10px;background:var(--ink);font:900 48px/1 var(--kop);color:var(--acc);white-space:nowrap;z-index:3;will-change:transform} /* een blokje, geen omlijnde letters: die laten bij het opspringen stekels en vegen achter */
 #rail.many{gap:8px}#rail.many .pl{width:92px}#rail.many .plaat{width:78px}#rail.many .nm{font-size:17px;max-width:92px}
 
 /* draaitafel; --k schaalt mee via gsap */
@@ -48,7 +48,7 @@ body{background:#000;cursor:none}body.wake{cursor:auto}
 .opt.goed .bol{--h:#fff}.opt.af .bol{--h:#8d8996}
 .opt .wie{position:absolute;right:-34px;top:-38px;display:flex;flex-direction:row-reverse}.opt .wie .plaat{width:64px;margin-left:-20px}
 .opt.klinkt{outline:8px solid var(--acc);outline-offset:4px}
-.opt .jr{margin-left:auto;font:900 44px/1 var(--kop)}
+.opt>span:not(.jr){min-width:0}.opt .jr{flex:none;margin-left:auto;padding-right:.12em;font:900 44px/1 var(--kop)}
 .opt small{display:block;font-size:24px;font-weight:500;opacity:.75}
 .uitslag{position:absolute;left:40px;top:752px;width:1080px;z-index:14}
 .uitslag span{display:inline-block;background:var(--ink);color:#fff;padding:16px 30px;font:900 52px/1.08 var(--kop);font-style:var(--stijl);text-transform:var(--kast);}
@@ -84,9 +84,9 @@ body{background:#000;cursor:none}body.wake{cursor:auto}
 .inz h2{position:absolute;left:90px;top:120px;font-size:112px;width:1740px}.inz p{position:absolute;left:96px;top:330px;font-size:44px;font-weight:600}
 .inz .drie{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;gap:70px}.inz .drie .plaat{width:400px}.inz .drie .label{inset:22%;color:var(--ink);font:900 170px/1 var(--kop)}
 /* stand */
-.stand h2{position:absolute;left:90px;top:64px;font-size:110px}.rijen{position:absolute;left:90px;right:90px;top:200px}
+.stand h2{position:absolute;left:90px;top:64px;font-size:110px}.verder{position:absolute;right:90px;top:92px;margin:0;padding:12px 22px;background:var(--ink);color:#fff;font-weight:700;font-size:32px}.rijen{position:absolute;left:90px;right:90px;top:200px}
 .rij{will-change:transform;position:absolute;left:0;right:0;height:92px;display:flex;align-items:center;gap:26px;font-size:42px;font-weight:700}
-.rij .rk{width:80px;font:900 56px/1 var(--kop);text-align:right}.rij .plaat{width:88px}.rij .staaf{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;min-width:380px;white-space:nowrap;gap:30px}
+.rij .rk{width:80px;font:900 56px/1 var(--kop);text-align:right}.rij .plaat{width:88px}.rij .staaf{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;width:380px;min-width:max-content;flex:none;white-space:nowrap;gap:30px}
 .rij .staaf b{font:900 46px/1 var(--kop)}.rij.een .staaf{--vel:var(--acc)}
 .twee .rij{width:47%}
 /* podium */

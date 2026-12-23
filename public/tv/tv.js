@@ -19,7 +19,7 @@ const fit = () => {
 };
 addEventListener('resize', fit); fit();
 
-let net, info = {}, S = null, scene = null, sceneKey = '', bed = null, bedBefore = null, before = {}, railEls = new Map();
+let net, info = {}, S = null, scene = null, sceneKey = '', bed = null, bedBefore = null, before = null, railEls = new Map();
 const audio = new Deck(), juke = new Jukebox('juke'); // de vraag
 const audio2 = new Deck(), juke2 = new Jukebox('juke2'); // pauze, stand en code, zodat de vraag blijft staan waar hij was
 const playBed = kind => { if (bed?.kind === kind) return; bed?.stop(); bed = kind ? { kind, stop: loop(kind) } : null; };
@@ -81,8 +81,11 @@ gsap.ticker.add(() => {
 const D = { rec: h('div.plaat', h('div.draai', h('div.groef'), h('div.label')), h('div.glans')), num: h('div.cijfer'), arm: h('div.arm', svg('<svg viewBox="0 0 180 640" width="180" height="640"><circle cx="90" cy="90" r="58" fill="#fff"/><circle cx="90" cy="90" r="34" fill="#0b0a0d"/><rect x="70" y="6" width="40" height="46" rx="8" fill="#0b0a0d"/><path d="M90 90v390" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M64 462h52l-8 88H72z" fill="#fff"/><path d="M78 550h24v18H78z" fill="#ff4655"/></svg>')) };
 E.deck.append(D.rec, D.num, D.arm);
 const ARM = { rust: 0, buiten: 13.6, binnen: 37.2 };
-let clock = null, turn = null;
-const spin = speed => { turn ??= gsap.to($('.draai', D.rec), { rotation: '+=360', duration: 1.8, ease: 'none', repeat: -1 }); gsap.to(turn, { timeScale: speed, duration: .6, overwrite: true }); };
+let clock = null;
+// De plaat draait op zijn eigen teller. Niet met timeScale op een eindeloze tween: afgeremd tot bijna 0 krijgt die een starttijd ver in het verleden, en dan zet GSAP de klok van álle bewegingen miljarden seconden vooruit. Zo'n groot getal kent alleen nog stappen van seconden en alles schokt.
+const rol = { v: 0, hoek: 0 }, draai = gsap.quickSetter($('.draai', D.rec), 'rotation', 'deg');
+gsap.ticker.add((t, dt) => { if (!rol.v || over.stil) return; rol.hoek = (rol.hoek + rol.v * Math.min(dt, 100) * .2) % 360; draai(rol.hoek); });
+const spin = speed => gsap.to(rol, { v: speed, duration: .6, overwrite: true });
 const deckAt = (x, y, k, now) => gsap.to(E.deck, { x, y, scale: k, autoAlpha: 1, duration: now ? 0 : .8, ease: 'power3.inOut' });
 const deckOff = () => gsap.to(E.deck, { autoAlpha: 0, scale: .2, duration: .35, ease: 'power2.in', overwrite: true });
 function runClock(left, total) {
@@ -118,7 +121,7 @@ function rail(s) {
 function pops(results) {
   for (const [id, r] of Object.entries(results ?? {})) {
     const el = railEls.get(id); if (!el || !r.points) continue;
-    const t = h('div.plus', (r.points > 0 ? '+' : '−') + Math.abs(r.points)); el.append(t);
+    $('.plus', el)?.remove(); const t = h('div.plus', (r.points > 0 ? '+' : '−') + Math.abs(r.points)); el.append(t);
     gsap.timeline({ onComplete: () => t.remove() }).from(t, { y: 80, scale: 0, duration: .6, ease: 'back.out(2.4)', delay: Math.random() * .3 }).to(t, { y: -40, autoAlpha: 0, duration: .4 }, '+=2');
   }
 }
@@ -126,6 +129,7 @@ function pops(results) {
 // ---- scènes
 const scenes = {
   lobby(root) {
+    before = null;
     const t = S.title.split(' ');
     const lines = [t.slice(0, 1), t.slice(1, 3), t.slice(3)].map(x => x.join(' ')).filter(Boolean);
     const h1 = h('h1.big', lines.map(l => h('span', [...l].map(c => c === ' ' ? ' ' : h('i', { style: { display: 'inline-block', fontStyle: 'normal' } }, c)))));
@@ -187,7 +191,7 @@ const scenes = {
   },
   question: questionScene,
   scores(root) {
-    theme(S.era, S.round.palette, .42); centre(.95, 1); sfx.score(); root.append(standView(S, before)); before = scoresOf(S);
+    theme(S.era, S.round.palette, .42); centre(.95, 1); sfx.score(); root.append(standView(S, before ?? {})); before = scoresOf(S); // telt op vanaf de vorige stand
     let left = false; songBelow(S.reveal, () => left);
     return { leave() { left = true; audio.stop(); tube.stop(); juke.stop(); } };
   },
@@ -240,7 +244,7 @@ async function songBelow(m, gone) {
 
 function questionScene(root) {
   const q = S.q, media = S.media ?? {}, isTube = !!media.yt; let gone = false, track = -1, phase = '', run = S.mediaRun, cards = 0, coverTl = null, shownPicks = '';
-  let tijd = S.era; theme(tijd, S.round.palette, .4); setBed(null); before = scoresOf(S);
+  let tijd = S.era; theme(tijd, S.round.palette, .4); setBed(null); before ??= scoresOf(S);
   const right = h('div.qr', h('h2.prompt.big')), opts = h('div.opts'); right.append(opts); root.append(right);
   words($('.prompt', right), q.prompt); D.num.textContent = S.qi + 1; D.num.classList.toggle('smal', S.qi > 8); stopClock(); restArm();
   const layout = { cover: [860, 600, .34], memory: [1400, 560, .34] }[q.type] ?? (isTube ? [910, 600, .34] : [200, 80, 1]);
@@ -406,7 +410,7 @@ function over(s) {
   if (s.screen === 'pauze') {
     box.className = 'dicht era-nu pauze pal-roze'; const h2 = h('h2.big', h('span', 'Plas-'), h('span', 'pauze')), rec = h('div.plaat.aan', h('div.draai', h('div.groef'), h('div.label', svg('<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><path d="M58 40h54v52H58z" fill="#c81a78" stroke="#0b0a0d" stroke-width="7"/><path d="M46 98h108q0 38-36 46v24H74v-28q-28-12-28-42z" fill="#fff" stroke="#0b0a0d" stroke-width="7" stroke-linejoin="round"/><path d="M40 94h120" stroke="#0b0a0d" stroke-width="12" stroke-linecap="round"/></svg>'))), h('div.glans'));
     rec.classList.remove('aan'); box.append(h2, h('p', s.auto ? (s.pausedBy ? s.pausedBy + ' drukte op pauze. ' : '') + 'Tik op je telefoon op Speel verder.' : 'De plaat staat even stil. De klok ook.'), rec); gsap.to($('.draai', rec), { rotation: 14, duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true, startAt: { rotation: -14 } }); gsap.from(h2.children, { x: -1400, stagger: .1, duration: .8, ease: 'power4.out' });
-  } else if (s.screen === 'stand') { box.className = 'dicht vol era-' + (s.era ?? 'nu'); box.append(standView(s, scoresOf(s))); sfx.score(); }
+  } else if (s.screen === 'stand') { box.className = 'dicht vol era-' + (s.era ?? 'nu'); box.append(standView(s, scoresOf(s)), s.auto ? h('p.verder', 'Tik op je telefoon op Speel verder.') : ''); sfx.score(); }
   else if (s.screen === 'code') {
     box.className = 'dicht era-nu code pal-blauw'; box.append(h('h2.big', 'Doe je nog mee?'), h('p', h('b', info.url), h('br'), 'Wachtwoord: ', h('b', info.password)), h('div.plaat.aan', h('div.draai', h('div.groef')), h('div.glans'), h('div.label'), h('div.qrc', svg(info.qr))));
   } else {
@@ -435,7 +439,7 @@ const kindOf = s => ['cue', 'lead', 'open', 'buzzed', 'locked', 'reveal', 'weetj
 function onState(s) {
   const first = !S, onthult = s.phase === 'reveal' && S?.phase !== 'reveal'; if (S?.pack !== s.pack) for (const id of info.packTracks?.[s.pack] ?? []) if (info.tracks[id]) load(info.tracks[id].url).catch(() => {});
   S = s; rail(s);
-  const kind = kindOf(s), key = kind + (['lobby', 'opener', 'podium'].includes(kind) ? '' : s.qi);
+  const kind = kindOf(s), key = kind + (kind === 'podium' ? s.ranking.slice(0, 3).map(r => r.id + r.score) /* nog een punt verbeterd: dan opnieuw de goede winnaar */ : ['lobby', 'opener'].includes(kind) ? '' : s.qi);
   if (key !== sceneKey) {
     sceneKey = key;
     const dicht = ['bumper', 'podium', 'stake', 'opener'].includes(kind); // achter de reuzenplaat ziet niemand het bouwen
@@ -445,7 +449,7 @@ function onState(s) {
       const bouw = () => { scene = scenes[kind](E.scene) ?? {}; scene.update?.(); }; dicht ? bouw() : straks(bouw);
       if (S.screen && S.screen !== 'stil') scene.freeze?.(true);
     };
-    if (first) swap(); else if (dicht) wipe(swap); else { scene?.leave?.(); scene = null; gsap.to(E.scene, { autoAlpha: 0, duration: .25, onComplete: swap }); }
+    if (first) swap(); else if (dicht) { if (scene) scene.update = null; /* de oude vraag krijgt de nieuwe stand niet meer: die zou zijn clip opnieuw starten */ wipe(swap); } else { scene?.leave?.(); scene = null; gsap.to(E.scene, { autoAlpha: 0, duration: .25, onComplete: swap }); }
   } else if (onthult) straks(() => scene?.update?.()); else scene?.update?.();
   over(s);
 }

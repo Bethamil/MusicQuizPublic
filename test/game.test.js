@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { loadPacks, check, soort } from '../server/packs.js';
+import { loadPacks, loadAll, check, soort } from '../server/packs.js';
 import { score, matches } from '../server/scoring.js';
 import { Game, era } from '../server/game.js';
 
@@ -240,6 +240,23 @@ test('elk pakket zegt voor welke genres en decennia het is', () => {
   for (const p of packs) assert.equal(p.soort, 'alle genres, alle decennia', p.id);
   assert.equal(soort({ genres: ['metal'], decennia: ['80', '90'] }), 'metal, jaren 80, 90');
   assert.throws(() => soort({ genres: 'alle' }), /decennia/); assert.throws(() => soort({ genres: [], decennia: 'alle' }), /genres/);
+});
+
+test('quizzen uit community en custom komen er vanzelf bij, ook met dezelfde bestandsnaam', async t => {
+  const { mkdtemp, mkdir, rm, writeFile } = await import('node:fs/promises'), { tmpdir } = await import('node:os');
+  const dir = await mkdtemp(path.join(tmpdir(), 'plaat-')); t.after(() => rm(dir, { recursive: true, force: true }));
+  await assert.rejects(loadAll(dir), /Geen speelbaar/);
+  await writeFile(path.join(dir, 'package.json'), '{"type":"module"}');
+  await writeFile(path.join(dir, 'spellen.js'), "export const rounds = { r: { title: 'R' } }, games = { g: { title: 'G', rule: 'Kies.' } };");
+  const quiz = naam => `export { rounds, games } from '../spellen.js'; export const name = '${naam}', genres = 'alle', decennia = 'alle';
+    export const questions = [{ id: 'a', round: 'r', game: 'g', type: 'choice', prompt: 'P', answerText: 'A', seconds: 9, options: ['A', 'B'], answer: 0 }];`;
+  for (const m of ['packs', 'custom']) { await mkdir(path.join(dir, m)); await writeFile(path.join(dir, m, 'x.js'), quiz(m)); } // community ontbreekt
+  await writeFile(path.join(dir, 'custom/kapot.js'), 'export const questions = ['); await writeFile(path.join(dir, 'custom/LEESMIJ.txt'), 'uitleg');
+  const fout = t.mock.method(console, 'error', () => {});
+  assert.deepEqual((await loadAll(dir)).map(p => [p.id, p.name, p.soort]), [['x', 'packs', 'alle genres, alle decennia'], ['custom:x', 'custom', 'eigen quiz, alle genres, alle decennia']]);
+  assert.match(fout.mock.calls[0].arguments[0], /custom.kapot\.js/);
+  await mkdir(path.join(dir, 'community')); await writeFile(path.join(dir, 'community/x.js'), quiz('community'));
+  assert.deepEqual((await loadAll(dir)).map(p => p.id), ['x', 'community:x', 'custom:x']);
 });
 
 test('elke kaart heeft een eigen tekening', async () => {

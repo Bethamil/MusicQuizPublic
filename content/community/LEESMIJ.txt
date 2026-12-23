@@ -1,0 +1,2 @@
+Quizzen van anderen. Elk .js-bestand hier is een hele quiz en verschijnt vanzelf in de lijst.
+Een quiz delen? Zet hem hier neer en stuur een pull request. Hoe je er een maakt, staat in README.md onder "Zelf vragen maken".

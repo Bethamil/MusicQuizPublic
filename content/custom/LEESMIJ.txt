@@ -1,0 +1,2 @@
+Zet hier je eigen quizzen. Elk .js-bestand is een hele quiz en verschijnt na een herstart vanzelf in de lijst.
+Begin met een kopie van ../packs/kerst-2026.js. Git slaat deze map over, dus je quizzen gaan niet mee naar GitHub.

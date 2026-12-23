@@ -1,4 +1,4 @@
-// Vragenpakketten: elk .js-bestand in content/packs is een hele quiz.
+// Vragenpakketten: elk .js-bestand in content/packs, content/community en content/custom is een hele quiz.
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -35,16 +35,26 @@ export function soort({ genres, decennia }) {
   return [genres === 'alle' ? 'alle genres' : genres.join(', '), decennia === 'alle' ? 'alle decennia' : 'jaren ' + decennia.join(', ')].join(', ');
 }
 
-/** Een pakket met een fout slaan we over, zodat de andere gewoon speelbaar blijven. */
-export async function loadPacks(dir) {
-  const packs = [];
-  for (const f of (await readdir(dir)).filter(f => f.endsWith('.js')).sort()) {
+/** Een pakket met een fout slaan we over, zodat de andere gewoon speelbaar blijven. Een map die er niet is, telt als leeg. */
+export async function loadPacks(dir, { voor = '', label = '' } = {}) {
+  const packs = [], files = await readdir(dir).catch(e => { if (e.code === 'ENOENT') return []; throw e; });
+  for (const f of files.filter(f => f.endsWith('.js')).sort()) {
     try {
-      const m = await import(pathToFileURL(path.join(dir, f)).href), id = f.slice(0, -3);
+      const m = await import(pathToFileURL(path.join(dir, f)).href), id = voor + f.slice(0, -3);
       check(m);
-      packs.push({ id, name: m.name ?? id, soort: soort(m), title: m.title ?? 'Plaat voor je kop', subtitle: m.subtitle ?? '', rounds: m.rounds, games: m.games, questions: m.questions });
-    } catch (e) { console.error('Pakket ' + f + ' overgeslagen:', e.message); }
+      packs.push({ id, name: m.name ?? id, soort: label + soort(m), title: m.title ?? 'Plaat voor je kop', subtitle: m.subtitle ?? '', rounds: m.rounds, games: m.games, questions: m.questions });
+    } catch (e) { console.error('Pakket ' + path.join(path.basename(dir), f) + ' overgeslagen:', e.message); }
   }
-  if (!packs.length) throw new Error('Geen speelbaar vragenpakket in ' + dir);
+  return packs;
+}
+
+/** Alle quizzen bij elkaar. Het voorvoegsel houdt een kopie met dezelfde bestandsnaam uit elkaar, het label staat bij het kiezen onder de naam. */
+export async function loadAll(content) {
+  const packs = [
+    ...await loadPacks(path.join(content, 'packs')),
+    ...await loadPacks(path.join(content, 'community'), { voor: 'community:', label: 'community, ' }),
+    ...await loadPacks(path.join(content, 'custom'), { voor: 'custom:', label: 'eigen quiz, ' }),
+  ];
+  if (!packs.length) throw new Error('Geen speelbaar vragenpakket in ' + content);
   return packs;
 }

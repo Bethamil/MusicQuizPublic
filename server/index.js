@@ -9,7 +9,7 @@ import { WebSocketServer } from 'ws';
 import QRCode from 'qrcode';
 import { screens } from '../content/show.js';
 import { Game } from './game.js';
-import { loadPacks } from './packs.js';
+import { loadAll } from './packs.js';
 import { resolveTracks, wanted } from './media.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,7 +29,7 @@ const lan = () => Object.values(networkInterfaces()).flat().filter(a => a.family
   .sort((a, b) => b.startsWith('192.168.') - a.startsWith('192.168.'));
 
 await mkdir(FOTOS, { recursive: true });
-const packs = await loadPacks(path.join(ROOT, 'content/packs'));
+const packs = await loadAll(path.join(ROOT, 'content'));
 const tracks = await resolveTracks([...packs.flatMap(p => p.questions), ...Object.values(screens).map(s => ({ media: s }))], path.join(DATA, 'tracks.json'));
 
 // ---- avatars: ingebouwde koppen plus alles wat in /avatars staat

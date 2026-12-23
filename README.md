@@ -125,7 +125,17 @@ Een eigen server kan ook: `npm ci && npm start` achter een proxy met https die W
 
 ## Zelf vragen maken
 
-Elk bestand in `content/packs/` is een hele quiz. Kopieer `kerst-2026.js`, pas `name`, `genres`, `decennia` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
+Elk `.js`-bestand in deze mappen is een hele quiz. Het spel vindt ze vanzelf bij het starten:
+
+| Map | Voor | In git |
+|---|---|---|
+| `content/packs/` | de quizzen die bij het spel horen | ja |
+| `content/community/` | quizzen van anderen, via een pull request | ja |
+| `content/custom/` | je eigen quizzen | nee |
+
+Kopieer `content/packs/kerst-2026.js` naar `content/custom/`, pas `name`, `genres`, `decennia` en de vragen aan en start het spel opnieuw. Bovenaan dat bestand staat hoe een vraag eruitziet. Zit er een fout in, dan staat die in de terminal en blijven de andere quizzen speelbaar.
+
+Een quiz is code die op je computer draait. Zet dus alleen bestanden in deze mappen van mensen die je vertrouwt.
 
 - Soorten vragen: `choice`, `cover`, `typed`, `buzzer`, `year`, `order`, `memory`. Met `stake` wordt er eerst ingezet.
 - `genres` en `decennia` zijn `'alle'` of een lijst, zoals `['metal']` of `['80', '90']`. Ze staan bij het kiezen onder de naam.
